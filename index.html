@@ -27,19 +27,20 @@ body { margin: 0; }
   --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
   --font-body: 'Inter', system-ui, sans-serif;
   --surface-2: #f5f7fa; --accent-soft: #dce8f7; --gold: #8a5a00; --gold-soft: #fbeccb; --ok-soft: #dcf1e3;
+  --bad: #a32020; --bad-soft: #f9dcdc; --r1: #1f4e8c; --r2: #8a5a00; --r3: #1d7a3e; --r4: #8a2f6f;
   --font-ar: 'Noto Sans Arabic', 'Inter', system-ui, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #0f1722; --surface: #172233; --fg: #e8eef6; --muted: #9db0c6; --line: #2a3a50;
     --accent: #6fa8f0; --accent-fg: #0b1624; --accent-hover: #8cbaf5; --focus: #f2c14e; --veil: rgba(15,23,34,0.78); --ok: #6fd08c; --err: #ff8a80; --warn: #ffcc66;
-    --surface-2: #1c2a3e; --accent-soft: #1f3550; --gold: #f2c14e; --gold-soft: #3a2f12; --ok-soft: #173325; color-scheme: dark;
+    --surface-2: #1c2a3e; --accent-soft: #1f3550; --gold: #f2c14e; --gold-soft: #3a2f12; --ok-soft: #173325; --bad: #f08a8a; --bad-soft: #3a1b1b; --r1: #6fa8f0; --r2: #f2c14e; --r3: #6fd08c; --r4: #e48fcf; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #0f1722; --surface: #172233; --fg: #e8eef6; --muted: #9db0c6; --line: #2a3a50;
   --accent: #6fa8f0; --accent-fg: #0b1624; --accent-hover: #8cbaf5; --focus: #f2c14e; --veil: rgba(15,23,34,0.78); --ok: #6fd08c; --err: #ff8a80; --warn: #ffcc66;
-  --surface-2: #1c2a3e; --accent-soft: #1f3550; --gold: #f2c14e; --gold-soft: #3a2f12; --ok-soft: #173325; color-scheme: dark;
+  --surface-2: #1c2a3e; --accent-soft: #1f3550; --gold: #f2c14e; --gold-soft: #3a2f12; --ok-soft: #173325; --bad: #f08a8a; --bad-soft: #3a1b1b; --r1: #6fa8f0; --r2: #f2c14e; --r3: #6fd08c; --r4: #e48fcf; color-scheme: dark;
 }
 body {
   background: var(--bg); color: var(--fg); font-family: var(--font-body);
@@ -160,20 +161,80 @@ footer { color: var(--muted); font-size: 0.85rem; line-height: 1.5; }
 #reg .seg button[aria-selected="true"] { background: var(--accent); color: var(--accent-fg); }
 #reg .seg button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 #reg .votes td.t { width: auto; }
+#view-kvk .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 4px; gap: 4px; }
+#view-kvk .seg button { border: 0; background: none; color: var(--muted); font: inherit; font-weight: 600; font-size: 0.88rem; padding: 10px 4px; border-radius: 9px; cursor: pointer; min-height: 44px; }
+#view-kvk .seg button[aria-selected="true"] { background: var(--accent); color: var(--accent-fg); }
+#view-kvk .chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
+#view-kvk .chip.ok { background: var(--ok-soft); color: var(--ok); }
+#view-kvk .chip.bad { background: var(--bad-soft); color: var(--bad); }
+#view-kvk .chip.gold { background: var(--gold-soft); color: var(--gold); }
+#view-kvk .chip.solid { background: var(--accent); color: var(--accent-fg); }
+#view-kvk .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+#view-kvk .tile { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: grid; gap: 6px; }
+#view-kvk .tile b { font-family: var(--font-display); font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+#view-kvk .bar { height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; }
+#view-kvk .bar i { display: block; height: 100%; background: var(--ok); }
+#view-kvk table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+#view-kvk th,#view-kvk td { text-align: left; padding: 9px 8px; border-top: 1px solid var(--line); }
+#view-kvk th { color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: .05em; border-top: 0; }
+#view-kvk .scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+#view-kvk .scroll table { min-width: 460px; }
+#view-kvk .scroll td:first-child,#view-kvk .scroll th:first-child { position: sticky; left: 0; background: var(--surface); }
+#view-kvk .cell { display: inline-flex; width: 28px; height: 28px; border-radius: 8px; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; color: var(--bg); }
+#view-kvk .c1 { background: var(--r1); }
+#view-kvk .c2 { background: var(--r2); }
+#view-kvk .c3 { background: var(--r3); }
+#view-kvk .c4 { background: var(--r4); }
+#view-kvk .cell.res { background: var(--surface-2); color: var(--muted); border: 1px dashed var(--line); }
+#view-kvk .cell.off { background: none; color: var(--muted); }
+#view-kvk .cards { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+#view-kvk .rc { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); }
+#view-kvk .rc h3 { padding: 10px 14px; background: var(--surface-2); border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 8px; font-size: 0.95rem; }
+#view-kvk .rc ul { list-style: none; margin: 0; padding: 6px 0; }
+#view-kvk .rc li { padding: 6px 14px; display: flex; justify-content: space-between; }
+#view-kvk .rc li + li { border-top: 1px solid var(--line); }
+#view-kvk .me { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+#view-kvk .me .head { background: var(--accent); color: var(--accent-fg); padding: 12px 14px; font-family: var(--font-display); font-weight: 700; }
+#view-kvk .row { display: grid; grid-template-columns: 64px 1fr; gap: 10px; padding: 11px 14px; align-items: center; }
+#view-kvk .row + .row { border-top: 1px solid var(--line); }
+#view-kvk .row b { font-size: 0.85rem; }
+#view-kvk .pill { padding: 4px 10px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); font-size: 0.82rem; }
+#view-kvk .wrap { display: flex; flex-wrap: wrap; gap: 6px; }
+#view-kvk section { display: grid; gap: 12px; }
+#view-kvk input[type="text"] { width: 100%; box-sizing: border-box; min-height: 48px; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font: inherit; font-size: 1rem; }
+#view-kvk button:focus-visible, #view-kvk input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+#view-kvk h2 { font-family: var(--font-display); font-size: 1.15rem; margin: 0; }
+#view-kvk p { margin: 0; }
+#view-kvk .muted { color: var(--muted); font-size: 0.88rem; }
+#view-kvk .tp { display: flex; align-items: center; gap: 8px; }
+#kvk-note { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: 0.9rem; line-height: 1.5; margin: 0; }
+#kvk-msg { background: var(--surface); border: 1px dashed var(--line); border-radius: 10px; padding: 12px 14px; }
+#view-kvk .chip { white-space: nowrap; }
+#kvk-status .scroll table { min-width: 0; }
+#view-kvk section > *, #view-kvk .scroll { min-width: 0; }
+#kvk-mine-box, #kvk-hour-box, #kvk-mx-box { display: grid; gap: 12px; min-width: 0; }
+#view-kvk .scroll { background: var(--surface); }
+.wip .go { color: var(--gold); display: inline-flex; }
+.wip small { color: var(--gold); }
 </style>
 </head>
 <body>
 
 <main>
   <div class="hero" role="img" aria-label="Kingshot characters in front of a castle"></div>
+  <p id="cfg-warn" class="msg err" hidden>Leadership: config.js was not found next to index.html, so the form links are missing.</p>
   <section id="view-home">
     <header>
-      <h1>Alliance sign-up</h1>
-      <p class="sub">Choose your alliance.</p>
+      <h1>Sign-up</h1>
+      <p class="sub">Both alliances play KvK. For the rest, choose your alliance.</p>
     </header>
     <ul class="list">
-      <li><button class="btn" type="button" data-go="ice"><span>ICE</span><span class="go">Choose →</span></button></li>
-      <li><button class="btn" type="button" data-go="val"><span>VAL</span><span class="go">Choose →</span></button></li>
+      <li><button class="btn" type="button" data-go="kvk"><span>KvK<small>Kingdom vs Kingdom · ICE and VAL</small></span><span class="go">Open →</span></button></li>
+    </ul>
+    <p class="sub" style="margin-top:6px">Choose your alliance</p>
+    <ul class="list">
+      <li><button class="btn wip" type="button" aria-disabled="true"><span>ICE<small>Work in progress</small></span><span class="go"><svg viewBox="0 0 44 28" width="44" height="28" role="img" aria-label="Work in progress"><rect x="2" y="4" width="40" height="12" rx="2" fill="var(--gold-soft)" stroke="currentColor" stroke-width="2"/><path d="M10 4l-6 12M20 4l-6 12M30 4l-6 12M40 4l-6 12" stroke="currentColor" stroke-width="3"/><path d="M8 16v10M36 16v10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span></button></li>
+      <li><button class="btn" type="button" data-go="val"><span>VAL<small>Swordland · Buffs Poll</small></span><span class="go">Choose →</span></button></li>
     </ul>
   </section>
 
@@ -181,22 +242,61 @@ footer { color: var(--muted); font-size: 0.85rem; line-height: 1.5; }
     <button class="back" type="button" data-go="">← Back</button>
     <header>
       <h2 id="events-title">Alliance</h2>
-      <p class="sub">Choose the event you want to send your information for.</p>
+      <p class="sub">Choose what you need.</p>
     </header>
     <ul class="list">
-      <li><button class="btn" type="button" id="btn-kvk"><span>KvK<small>Kingdom vs Kingdom</small></span><span class="go">Choose →</span></button></li>
       <li id="li-buffs"><button class="btn" type="button" id="btn-buffs"><span>Buffs Poll<small>Vote for the weekly buff rotation</small></span><span class="go">Choose →</span></button></li>
       <li id="li-swordland"><button class="btn" type="button" id="btn-swordland"><span>Swordland<small>English · Español · Italiano · العربية</small></span><span class="go">Choose →</span></button></li>
     </ul>
   </section>
 
   <section id="view-kvk" hidden>
-    <button class="back" type="button" id="back-kvk">← Back</button>
+    <button class="back" type="button" data-go="">← Back</button>
     <header>
       <h2>KvK</h2>
-      <p class="sub">What do you want to send?</p>
+      <p class="sub">Send your information, then check the list and the rallies here.</p>
     </header>
     <ul class="list" id="list-kvk"></ul>
+    <p id="kvk-note" hidden>The rallies are ready, so the forms are closed. Find your rallies below.</p>
+    <p class="muted tp" id="kvk-stamp"></p>
+    <p class="muted" id="kvk-msg" hidden></p>
+
+    <section id="kvk-status" hidden>
+      <h2>Who has answered</h2>
+      <div class="tiles" id="kvk-tiles"></div>
+      <div class="seg" id="kvk-al" role="tablist" aria-label="Alliance">
+        <button type="button" role="tab" data-al="All" aria-selected="true">All</button>
+        <button type="button" role="tab" data-al="VAL" aria-selected="false">VAL</button>
+        <button type="button" role="tab" data-al="ICE" aria-selected="false">ICE</button>
+      </div>
+      <div class="seg" id="kvk-miss" role="tablist" aria-label="Filter">
+        <button type="button" role="tab" data-m="0" aria-selected="true">Everyone</button>
+        <button type="button" role="tab" data-m="1" aria-selected="false">Still missing</button>
+      </div>
+      <input type="text" id="kvk-q" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Search a name" aria-label="Search a name">
+      <div class="scroll"><table><thead><tr><th>Player</th><th>Troops</th><th>Availability</th></tr></thead><tbody id="kvk-table"></tbody></table></div>
+    </section>
+
+    <section id="kvk-plan" hidden>
+      <h2>Rallies</h2>
+      <div class="seg" id="kvk-tabs" role="tablist" aria-label="View"></div>
+      <div id="kvk-mine-box">
+        <label for="kvk-mine" class="muted">Find your name</label>
+        <input type="text" id="kvk-mine" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Your in-game name">
+        <div id="kvk-mine-out"></div>
+      </div>
+      <div id="kvk-hour-box" hidden>
+        <div class="seg" id="kvk-hours" role="tablist" aria-label="Hour"></div>
+        <div class="cards" id="kvk-cards"></div>
+        <h3 id="kvk-res-t"></h3>
+        <div class="wrap" id="kvk-res"></div>
+      </div>
+      <div id="kvk-mx-box" hidden>
+        <div class="wrap" id="kvk-legend"></div>
+        <div class="scroll"><table id="kvk-matrix"></table></div>
+        <p class="muted">Letters show the rally by its leader’s first letter, so the table also works without colors. ★ = rally leader.</p>
+      </div>
+    </section>
   </section>
 
   <section id="view-swordland" hidden>
@@ -217,6 +317,7 @@ footer { color: var(--muted); font-size: 0.85rem; line-height: 1.5; }
     <ul class="list" id="list-swordland"></ul>
     <section id="reg" hidden>
       <h2>Registered players</h2>
+      <p class="muted" id="reg-msg" hidden></p>
       <div class="seg" role="tablist" id="reg-tabs" aria-label="Legion"></div>
       <div class="votes">
         <h3><span id="reg-title" style="color:inherit;font-weight:600"></span><span id="reg-count"></span></h3>
@@ -289,6 +390,13 @@ footer { color: var(--muted); font-size: 0.85rem; line-height: 1.5; }
 
 <script src="config.js"></script>
 <script>
+/* If config.js is missing or misnamed, the page still works (buttons, navigation) and shows a notice. */
+if (typeof LINKS === 'undefined') { window.CONFIG_MISSING = true; window.LINKS = { kvk: {}, swordland: {} }; window.POLL_URL = ''; window.TEAMS_URL = ''; }
+if (typeof POLL_URL === 'undefined') window.POLL_URL = '';
+if (typeof TEAMS_URL === 'undefined') window.TEAMS_URL = '';
+if (typeof KVK_URL === 'undefined') window.KVK_URL = '';
+</script>
+<script>
 
 
 const ITEMS = {
@@ -334,7 +442,7 @@ let teamsJson = '';        // last answer, to redraw only when something changed
 let teamsChecked = null;
 let teamsTimer = null;
 let legionIdx = 0, planView = null, query = '';
-let registered = null, regIdx = 0;
+let registered = null, regIdx = 0, regMsg = '';
 const TOP = ['Swordshrine', 'Hall of Reformation', 'Mercenary Camp'];
 
 function norm(s) { return String(s).toLowerCase().replace(/[^\p{L}\p{N}]/gu, ''); }
@@ -467,8 +575,14 @@ function renderPlan() {
 function renderReg() {
   const box = document.getElementById('reg');
   const list = registered && registered.legions ? registered.legions : [];
-  box.hidden = !!teams || !list.length;
-  if (box.hidden) return;
+  const msg = document.getElementById('reg-msg');
+  const show = !teams && (regMsg || list.length);
+  box.hidden = !show;
+  msg.hidden = !regMsg;
+  msg.textContent = regMsg;
+  document.getElementById('reg-tabs').hidden = !!regMsg || !list.length;
+  document.querySelector('#reg .votes').hidden = !!regMsg || !list.length;
+  if (!show || regMsg || !list.length) return;
   if (regIdx >= list.length) regIdx = 0;
   const tabs = document.getElementById('reg-tabs'); tabs.textContent = '';
   list.forEach(function (lg, i) {
@@ -504,11 +618,12 @@ function applyForms() {
 }
 
 function loadTeams() {
-  if (!TEAMS_URL) return Promise.resolve();
+  if (!TEAMS_URL) { regMsg = 'The registered players are not set up yet. Leadership: add TEAMS_URL in config.js.'; renderReg(); return Promise.resolve(); }
   return fetch(TEAMS_URL + (TEAMS_URL.indexOf('?') === -1 ? '?' : '&') + 'action=teams&t=' + Date.now())
     .then(function (r) { return r.json(); })
     .then(function (res) {
-      if (!res || !res.ok) return;
+      if (!res || !res.ok) { regMsg = 'Could not load the registered players. Leadership: check the Swordland web app.'; renderReg(); return; }
+      regMsg = '';
       teamsChecked = new Date();
       const j = JSON.stringify(res);
       const changed = j !== teamsJson;
@@ -518,12 +633,199 @@ function loadTeams() {
       applyForms();
       if (changed) { renderMe(); renderPlan(); renderReg(); }
       renderStamp();
-    }).catch(function () { /* keep what is shown */ });
+    }).catch(function () { if (!registered) { regMsg = 'Could not load the registered players. Try again in a moment.'; renderReg(); } });
 }
 function startTeams() { loadTeams(); if (!teamsTimer) teamsTimer = setInterval(function () { if (!document.hidden) loadTeams(); }, 60000); }
 function stopTeams() { if (teamsTimer) { clearInterval(teamsTimer); teamsTimer = null; } }
 document.getElementById('plan-q').addEventListener('input', function (e) { query = e.target.value; renderMe(); });
 applyForms(); renderPlan(); renderReg();
+if (window.CONFIG_MISSING) document.getElementById('cfg-warn').hidden = false;
+
+/* ---------------- KvK: who has answered while players register, the rallies once published ---------------- */
+let kvk = null, kvkTimer = null, kvkChecked = null, kvkMsg = '';
+let kvkTab = 'mine', kvkHour = 0, kvkAlliance = 'All', kvkMissing = false;
+const KVK_TABS = [['mine', 'My rallies'], ['hour', 'By hour'], ['matrix', 'Matrix']];
+
+function kvkData() { return kvk && kvk.published && kvk.data ? kvk.data : null; }
+/* Where is this player in this hour? {r: rally, lead} | {reserve} | {off: text} */
+function kvkWhere(name, h) {
+  const d = kvkData(), k = norm(name);
+  const lead = d.rallies.filter(function (r) { return norm(r.name) === k; })[0];
+  if (lead) return lead.run[h] ? { r: lead, lead: true } : { off: 'Your rally is not running' };
+  const slots = d.plan[h].slots;
+  for (let i = 0; i < d.rallies.length; i++) {
+    const r = d.rallies[i];
+    if ((slots[r.name] || []).some(function (n) { return norm(n) === k; })) return { r: r };
+  }
+  if (d.plan[h].reserve.some(function (n) { return norm(n) === k; })) return { reserve: true };
+  return { off: 'Not available' };
+}
+function kvkCell(w) {
+  if (w.r) return el('span', 'cell c' + ((w.r.k - 1) % 4 + 1), w.r.name.charAt(0).toUpperCase());
+  if (w.reserve) return el('span', 'cell res', 'R');
+  return el('span', 'cell off', '–');
+}
+function kvkAllianceOf(d, name) {
+  const p = d.players.filter(function (x) { return norm(x.n) === norm(name); })[0];
+  return p ? p.a : '';
+}
+
+function drawKvkStatus() {
+  const all = kvk.status.players;
+  const answeredT = all.filter(function (p) { return p.t; }).length;
+  const answeredA = all.filter(function (p) { return p.h !== null || p.np; }).length;
+  const tiles = document.getElementById('kvk-tiles'); tiles.textContent = '';
+  [['Troops answered', answeredT], ['Availability answered', answeredA]].forEach(function (x) {
+    const t = el('div', 'tile'); t.appendChild(el('span', 'muted', x[0]));
+    t.appendChild(el('b', '', x[1] + ' / ' + all.length));
+    const bar = el('div', 'bar'); const i = el('i'); i.style.width = (all.length ? Math.round(100 * x[1] / all.length) : 0) + '%'; bar.appendChild(i); t.appendChild(bar); tiles.appendChild(t);
+  });
+  const q = norm(document.getElementById('kvk-q').value);
+  const list = all.filter(function (p) {
+    if (kvkAlliance !== 'All' && p.a !== kvkAlliance) return false;
+    if (q && norm(p.n).indexOf(q) === -1) return false;
+    if (kvkMissing && p.t && (p.h !== null || p.np)) return false;
+    return true;
+  }).sort(function (a, b) {
+    const ma = (!a.t || (a.h === null && !a.np)) ? 0 : 1, mb = (!b.t || (b.h === null && !b.np)) ? 0 : 1;
+    return (ma - mb) || a.n.localeCompare(b.n);
+  });
+  const body = document.getElementById('kvk-table'); body.textContent = '';
+  if (!list.length) { const tr = el('tr'); const td = el('td', 'muted', 'Nobody found.'); td.colSpan = 3; tr.appendChild(td); body.appendChild(tr); return; }
+  list.forEach(function (p) {
+    const tr = el('tr'); const nm = el('td'); nm.appendChild(el('div', '', p.n)); nm.appendChild(el('span', 'muted', p.a)); tr.appendChild(nm);
+    const c = el('td'); c.appendChild(el('span', 'chip ' + (p.t ? 'ok' : 'bad'), p.t ? '✓ Done' : 'Missing')); tr.appendChild(c);
+    const d = el('td');
+    if (p.np) d.appendChild(el('span', 'chip gold', 'Not present'));
+    else if (p.h === null) d.appendChild(el('span', 'chip bad', 'Missing'));
+    else { const n = p.h.reduce(function (s, x) { return s + x; }, 0); d.appendChild(el('span', 'chip ' + (n ? 'ok' : 'gold'), n ? '✓ ' + n + ' h' : 'No hours')); }
+    tr.appendChild(d); body.appendChild(tr);
+  });
+}
+
+function drawKvkMine() {
+  const out = document.getElementById('kvk-mine-out'); out.textContent = '';
+  const d = kvkData(), name = document.getElementById('kvk-mine').value;
+  const k = norm(name); if (!k) return;
+  const known = d.players.filter(function (x) { return norm(x.n) === k; })[0];
+  if (!known) { out.appendChild(el('p', 'muted', 'No player with this name in the rallies. Check the spelling. If you changed your in-game name, search the old one. Players who are not present are not listed.')); return; }
+  const box = el('div', 'me'); box.appendChild(el('div', 'head', known.n + (known.a ? ' · ' + known.a : '')));
+  for (let h = 0; h < d.hours; h++) {
+    const w = kvkWhere(known.n, h); const row = el('div', 'row'); row.appendChild(el('b', '', 'Hour ' + (h + 1)));
+    const c = el('div', 'wrap'); c.style.alignItems = 'center'; c.appendChild(kvkCell(w));
+    if (w.r) { c.appendChild(el('span', '', (w.lead ? 'You lead ' : 'Join ') + w.r.name + '’s rally')); c.appendChild(el('span', 'chip ' + (w.r.type === 'Castle' ? 'gold' : ''), w.r.type)); }
+    else if (w.reserve) c.appendChild(el('span', '', 'Reserve: be ready in case a place opens'));
+    else c.appendChild(el('span', 'muted', w.off));
+    row.appendChild(c); box.appendChild(row);
+  }
+  out.appendChild(box);
+}
+
+function drawKvkHour() {
+  const d = kvkData();
+  if (kvkHour >= d.hours) kvkHour = 0;
+  const seg = document.getElementById('kvk-hours'); seg.textContent = '';
+  for (let h = 0; h < d.hours; h++) {
+    const b = el('button', '', 'H' + (h + 1)); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(h === kvkHour));
+    b.addEventListener('click', function () { kvkHour = h; drawKvkHour(); }); seg.appendChild(b);
+  }
+  const cards = document.getElementById('kvk-cards'); cards.textContent = '';
+  d.rallies.forEach(function (r) {
+    const c = el('div', 'rc'); const h = el('h3', '', r.name + ' · ' + r.type);
+    if (!r.run[kvkHour]) { h.appendChild(el('span', 'chip bad', 'Not running')); c.appendChild(h); cards.appendChild(c); return; }
+    const m = d.plan[kvkHour].slots[r.name] || []; h.appendChild(el('span', 'chip ok', m.length + ' joiners')); c.appendChild(h);
+    const ul = el('ul'); const l = el('li'); l.appendChild(el('span', '', r.name)); l.appendChild(el('span', 'chip gold', '★ Leader')); ul.appendChild(l);
+    m.forEach(function (n) { const li = el('li'); li.appendChild(el('span', '', n)); li.appendChild(el('span', 'muted', kvkAllianceOf(d, n))); ul.appendChild(li); });
+    c.appendChild(ul); cards.appendChild(c);
+  });
+  const rs = d.plan[kvkHour].reserve;
+  document.getElementById('kvk-res-t').textContent = 'Reserve (' + rs.length + ')';
+  const w = document.getElementById('kvk-res'); w.textContent = '';
+  if (!rs.length) w.appendChild(el('span', 'muted', 'Nobody in reserve this hour.'));
+  rs.forEach(function (n) { w.appendChild(el('span', 'pill', n)); });
+}
+
+function drawKvkMatrix() {
+  const d = kvkData();
+  const leg = document.getElementById('kvk-legend'); leg.textContent = '';
+  d.rallies.forEach(function (r) { const s = el('span', 'chip'); s.appendChild(el('span', 'cell c' + ((r.k - 1) % 4 + 1), r.name.charAt(0).toUpperCase())); s.appendChild(document.createTextNode(r.name + ' · ' + r.type)); leg.appendChild(s); });
+  leg.appendChild(el('span', 'chip', 'R = reserve'));
+  const t = document.getElementById('kvk-matrix'); t.textContent = '';
+  const hd = el('tr'); hd.appendChild(el('th', '', 'Player'));
+  for (let h = 1; h <= d.hours; h++) hd.appendChild(el('th', '', 'H' + h)); t.appendChild(hd);
+  const leads = d.rallies.map(function (r) { return norm(r.name); });
+  d.players.slice().sort(function (a, b) {
+    return ((leads.indexOf(norm(b.n)) !== -1 ? 1 : 0) - (leads.indexOf(norm(a.n)) !== -1 ? 1 : 0)) || a.n.localeCompare(b.n);
+  }).forEach(function (p) {
+    const tr = el('tr'); tr.appendChild(el('td', '', p.n + (leads.indexOf(norm(p.n)) !== -1 ? ' ★' : '')));
+    for (let h = 0; h < d.hours; h++) { const td = el('td'); td.appendChild(kvkCell(kvkWhere(p.n, h))); tr.appendChild(td); }
+    t.appendChild(tr);
+  });
+}
+
+function renderKvk() {
+  const d = kvkData();
+  const msg = document.getElementById('kvk-msg');
+  msg.hidden = !kvkMsg; msg.textContent = kvkMsg;
+  document.getElementById('kvk-note').hidden = !d;
+  document.getElementById('kvk-status').hidden = !!d || !kvk;
+  document.getElementById('kvk-plan').hidden = !d;
+  const st = document.getElementById('kvk-stamp');
+  st.textContent = !kvk ? '' : (d ? 'Rallies published ' + d.published : 'Rallies not published yet') + ' · checking for updates every minute' + (kvkChecked ? ' · last checked ' + kvkChecked.toUTCString().slice(17, 22) + ' UTC' : '');
+  if (!kvk) return;
+  if (!d) { drawKvkStatus(); return; }
+  const seg = document.getElementById('kvk-tabs'); seg.textContent = '';
+  KVK_TABS.forEach(function (t) {
+    const b = el('button', '', t[1]); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(t[0] === kvkTab));
+    b.addEventListener('click', function () { kvkTab = t[0]; renderKvk(); }); seg.appendChild(b);
+  });
+  document.getElementById('kvk-mine-box').hidden = kvkTab !== 'mine';
+  document.getElementById('kvk-hour-box').hidden = kvkTab !== 'hour';
+  document.getElementById('kvk-mx-box').hidden = kvkTab !== 'matrix';
+  if (kvkTab === 'mine') drawKvkMine(); else if (kvkTab === 'hour') drawKvkHour(); else drawKvkMatrix();
+}
+
+/* Forms are open until leadership publishes the rallies, then they close. */
+function applyKvkForms() {
+  const closed = !!kvkData();
+  Array.prototype.forEach.call(document.querySelectorAll('#list-kvk a.btn'), function (a) {
+    const url = LINKS.kvk[a.getAttribute('data-key')];
+    const go = a.querySelector('.go');
+    if (closed || !url) { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); go.textContent = closed ? 'Closed' : '…'; }
+    else { a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.removeAttribute('aria-disabled'); go.textContent = a.getAttribute('data-go-text'); }
+  });
+}
+
+function loadKvk() {
+  if (!KVK_URL) { kvkMsg = 'The KvK list is not set up yet. Leadership: add KVK_URL in config.js.'; renderKvk(); return Promise.resolve(); }
+  return fetch(KVK_URL + (KVK_URL.indexOf('?') === -1 ? '?' : '&') + 'action=kvk&t=' + Date.now())
+    .then(function (r) { return r.json(); })
+    .then(function (res) {
+      if (!res || !res.ok || !res.status || !Array.isArray(res.status.players)) { kvkMsg = 'Could not load the KvK list. Leadership: check the KvK web app.'; renderKvk(); return; }
+      kvkMsg = ''; kvkChecked = new Date();
+      kvk = res;
+      applyKvkForms();
+      renderKvk();
+    }).catch(function () { if (!kvk) { kvkMsg = 'Could not load the KvK list. Try again in a moment.'; renderKvk(); } });
+}
+function startKvk() { loadKvk(); if (!kvkTimer) kvkTimer = setInterval(function () { if (!document.hidden) loadKvk(); }, 60000); }
+function stopKvk() { if (kvkTimer) { clearInterval(kvkTimer); kvkTimer = null; } }
+document.getElementById('kvk-q').addEventListener('input', function () { if (kvk) drawKvkStatus(); });
+document.getElementById('kvk-mine').addEventListener('input', function () { if (kvkData()) drawKvkMine(); });
+Array.prototype.forEach.call(document.querySelectorAll('#kvk-al button'), function (b) {
+  b.addEventListener('click', function () {
+    kvkAlliance = b.getAttribute('data-al');
+    Array.prototype.forEach.call(document.querySelectorAll('#kvk-al button'), function (x) { x.setAttribute('aria-selected', String(x === b)); });
+    if (kvk) drawKvkStatus();
+  });
+});
+Array.prototype.forEach.call(document.querySelectorAll('#kvk-miss button'), function (b) {
+  b.addEventListener('click', function () {
+    kvkMissing = b.getAttribute('data-m') === '1';
+    Array.prototype.forEach.call(document.querySelectorAll('#kvk-miss button'), function (x) { x.setAttribute('aria-selected', String(x === b)); });
+    if (kvk) drawKvkStatus();
+  });
+});
 
 /* ---------------- Buffs Poll ---------------- */
 const ERRORS = {
@@ -572,10 +874,14 @@ function renderVotes(res) {
   const box = document.getElementById('vote-list');
   box.textContent = '';
   const count = document.getElementById('vote-count');
-  if (!res || !res.ok) {
+  if (!res || !res.ok || !Array.isArray(res.names) || typeof res.open !== 'boolean') {
+    // No valid answer from the Buffs Poll web app: voting stays closed until the server says it is open.
     count.textContent = '';
+    document.getElementById('vote-btn').disabled = true;
+    document.getElementById('vote-name').disabled = true;
     const p = document.createElement('p'); p.className = 'empty';
-    p.textContent = POLL_URL ? 'Could not load the list. Try again in a moment.' : 'The poll is not set up yet.';
+    p.textContent = !POLL_URL ? 'The poll is not set up yet.'
+      : (res && res.ok ? 'The poll address in config.js is not the Buffs Poll web app. Leadership: check POLL_URL.' : 'Could not load the poll. Try again in a moment.');
     box.appendChild(p); return;
   }
   current = res;
@@ -611,6 +917,7 @@ function loadVotes() {
 }
 function startPoll() {
   if (pollTimer) return;
+  if (!current) { document.getElementById('vote-btn').disabled = true; document.getElementById('vote-name').disabled = true; }   // closed until the server answers
   if (!POLL_URL) { setMsg('vote-msg', 'The poll is not set up yet.', 'err'); document.getElementById('vote-btn').disabled = true; }
   loadVotes();
   pollTimer = setInterval(loadVotes, 30000);
@@ -699,7 +1006,7 @@ document.getElementById('lead-save').addEventListener('click', function () {
 
 /* Routes (kept in the address after #): ""=alliance, ice / val = events of that alliance,
    ice-kvk, val-kvk, val-swordland, val-buffs = the forms and the poll. ICE has KvK only. VAL has KvK and Swordland. */
-const ALLIANCES = { ice: { name: 'ICE', events: ['kvk'] }, val: { name: 'VAL', events: ['kvk', 'swordland', 'buffs'] } };
+const ALLIANCES = { ice: { name: 'ICE', events: [] }, val: { name: 'VAL', events: ['swordland', 'buffs'] } };
 
 function setHash(h) { try { location.hash = h; } catch (err) { /* ignore */ } }
 
@@ -708,7 +1015,8 @@ function route() {
   const parts = h.split('-');
   const al = ALLIANCES[parts[0]];
   let view = 'home';
-  if (al) {
+  if (parts[0] === 'kvk' || parts[1] === 'kvk') view = 'kvk';   // KvK is shared by both alliances (old links ice-kvk / val-kvk still work)
+  else if (al && al.events.length) {
     view = 'events';
     if (parts[1] && al.events.indexOf(parts[1]) !== -1) view = parts[1];
     if (view === 'swordland' && parts[2] === 'plan') view = 'plan';
@@ -716,20 +1024,19 @@ function route() {
   ['home', 'events', 'kvk', 'swordland', 'plan', 'buffs'].forEach(function (v) {
     document.getElementById('view-' + v).hidden = (v !== view);
   });
-  if (al) {
+  if (al && al.events.length) {
     document.getElementById('events-title').textContent = al.name;
     document.getElementById('li-swordland').hidden = al.events.indexOf('swordland') === -1;
     document.getElementById('li-buffs').hidden = al.events.indexOf('buffs') === -1;
-    document.getElementById('btn-kvk').setAttribute('data-go', parts[0] + '-kvk');
     document.getElementById('btn-swordland').setAttribute('data-go', parts[0] + '-swordland');
     document.getElementById('btn-buffs').setAttribute('data-go', parts[0] + '-buffs');
     document.getElementById('back-buffs').setAttribute('data-go', parts[0]);
-    document.getElementById('back-kvk').setAttribute('data-go', parts[0]);
     document.getElementById('back-swordland').setAttribute('data-go', parts[0]);
     document.getElementById('back-plan').setAttribute('data-go', parts[0] + '-swordland');
   }
   if (view === 'buffs') startPoll(); else { stopPoll(); }
   if (view === 'swordland' || view === 'plan') startTeams(); else stopTeams();
+  if (view === 'kvk') startKvk(); else stopKvk();
 }
 document.addEventListener('click', function (e) {
   const b = e.target.closest('[data-go]');
