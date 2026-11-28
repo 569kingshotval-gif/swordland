@@ -21,3 +21,6 @@ const POLL_URL = 'https://script.google.com/macros/s/AKfycbwpT3BmI4UaDMl1wruQSlE
 
 /* LEADERSHIP: address of the Swordland web app (Swordland sheet > Apps Script > Deploy > Web app, ends with /exec). */
 const TEAMS_URL = 'https://script.google.com/macros/s/AKfycbzvlocTMiz3xZk404rmSnEWsW7EFqCcL39FZGqixSh3csegA8jw7acDak17d2V8gbA/exec';
+
+/* LEADERSHIP: address of the KvK web app (KvK sheet > Apps Script > Deploy > Web app, ends with /exec). */
+const KVK_URL = 'https://script.google.com/macros/s/AKfycby-sV_m_JE8_C1SpdR4Z2bt86KwmxDAkPmsPwI24IZpZZiyVnczMQJ63Zaz8MQCUa1bag/exec';
