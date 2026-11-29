@@ -44,4 +44,5 @@ document.addEventListener('click', function (e) {
 });
 window.addEventListener('hashchange', route);
 route();
+applyButtonPictures();
 if (window.CONFIG_MISSING) document.getElementById('cfg-warn').hidden = false;

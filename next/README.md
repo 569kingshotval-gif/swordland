@@ -7,7 +7,7 @@ Static site (GitHub Pages). No build step: edit a file, upload it, done.
 | I want to change | File |
 |---|---|
 | Form links, Buffs / Swordland / KvK web-app URLs | `config.js` (**your own copy, never overwrite**) |
-| A picture (home, KvK, ...), its crop or its shape | `config-images.js` (+ the file in `images/`) |
+| A picture (home, KvK, the ICE / VAL buttons...), its crop or its shape | `config-images.js` (+ the file in `images/`) |
 | Colors, fonts, buttons, banner (all pages) | `css/base.css` |
 | KvK look / KvK behaviour | `css/kvk.css` / `js/kvk.js` |
 | Swordland look / behaviour | `css/swordland.css` / `js/swordland.js` |
@@ -18,9 +18,12 @@ Static site (GitHub Pages). No build step: edit a file, upload it, done.
 
 ## Changing a picture
 1. Put the new image in `images/` (JPG, ~50 KB is ideal).
-2. In `config-images.js` change `file`, and `ratio` (width / height, e.g. `'902 / 375'`) so the banner is not cropped wrongly.
+2. In `config-images.js` change `file`, and `ratio` (width / height, e.g. `'2172 / 724'`) so the banner is not cropped wrongly.
 3. `focus` chooses which part stays visible when cropped (`'center top'`, `'center'`...).
 Places available: default, kvk (and commented examples for home, events, swordland, buffs). A page without its own entry uses `default`.
 
 ## Order the scripts load (index.html)
 config.js -> config-images.js -> js/core.js -> js/swordland.js -> js/kvk.js -> js/buffs.js -> js/main.js
+
+## Google Apps Script (.gs files)
+Not part of the site; they live in the Google Sheets. Unchanged by this reorganization.

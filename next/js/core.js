@@ -34,7 +34,7 @@ function renderList(event, items) {
 }
 
 /* Page pictures. They come from config-images.js (IMAGES). A page without its own picture uses its parent's, then "default". */
-const DEFAULT_IMAGES = { default: { file: 'images/kingshot.jpg', ratio: '902 / 375' } };
+const DEFAULT_IMAGES = { default: { file: 'images/kingshot.jpg', ratio: '2172 / 724' } };
 const IMAGE_PARENT = { plan: 'swordland' };
 const imageSizes = {};   // natural ratio of each picture, found once loaded
 
@@ -55,4 +55,21 @@ function applyImages(view) {
   const img = new Image();
   img.onload = function () { imageSizes[url] = img.naturalWidth + ' / ' + img.naturalHeight; if (imageEntry(document.body.getAttribute('data-view') || 'home') === e) root.setProperty('--hero-ratio', imageSizes[url]); };
   img.src = url;
+}
+
+/* Buttons that are a picture (ICE, VAL on the first page). The pictures come from IMAGES.buttons in config-images.js.
+   A button without a picture there stays a normal text button. */
+function applyButtonPictures() {
+  const set = (typeof IMAGES !== 'undefined' && IMAGES && IMAGES.buttons) ? IMAGES.buttons : {};
+  document.querySelectorAll('[data-picture]').forEach(function (b) {
+    const file = set[b.getAttribute('data-picture')];
+    if (!file || b.querySelector('img.btnpic')) return;
+    const text = b.textContent.replace(/\s+/g, ' ').trim();
+    const img = document.createElement('img');
+    img.className = 'btnpic'; img.alt = text; img.src = file; img.draggable = false;
+    img.onerror = function () { img.remove(); b.classList.remove('imgbtn'); };   // picture missing: show the text button
+    b.classList.add('imgbtn');
+    b.insertBefore(img, b.firstChild);
+    b.setAttribute('aria-label', text);
+  });
 }
