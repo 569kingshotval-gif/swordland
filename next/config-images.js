@@ -1,0 +1,26 @@
+/* config-images.js - the pictures of the site.
+
+   HOW TO CHANGE A PICTURE
+   1. Put the new picture in the "images" folder (a .jpg or .png, ideally under 200 KB).
+   2. Write its name below, in the place where you want it.
+
+   Each place can be a simple name:   kvk: 'images/my-new-picture.jpg'
+   or a name plus options:            kvk: { file: 'images/kvk.jpg', ratio: '532 / 290', focus: 'center top' }
+
+   file   the picture. It is the banner at the top AND the blurred background of that page.
+   ratio  the shape of the banner, width / height. Make the second number smaller for a shorter banner
+          (532 / 250 is shorter than 532 / 290). If you leave it out, the banner has the picture's own shape.
+   focus  which part of the picture stays visible when the banner crops it: 'center', 'center top', 'center bottom'.
+
+   Places: default = every page without its own picture. Then you can give a picture to a page:
+   home (first page), events (the VAL menu), kvk, swordland (forms and the plan), buffs.
+*/
+const IMAGES = {
+  default: { file: 'images/kingshot.jpg', ratio: '902 / 375' },
+  kvk:     { file: 'images/kvk.jpg', ratio: '532 / 290', focus: 'center top' }
+
+  // home:      'images/....jpg',
+  // events:    'images/....jpg',
+  // swordland: 'images/....jpg',
+  // buffs:     'images/....jpg',
+};

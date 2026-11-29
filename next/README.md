@@ -1,0 +1,26 @@
+# Kingshot alliances site
+
+Static site (GitHub Pages). No build step: edit a file, upload it, done.
+
+## Where do I change...?
+
+| I want to change | File |
+|---|---|
+| Form links, Buffs / Swordland / KvK web-app URLs | `config.js` (**your own copy, never overwrite**) |
+| A picture (home, KvK, ...), its crop or its shape | `config-images.js` (+ the file in `images/`) |
+| Colors, fonts, buttons, banner (all pages) | `css/base.css` |
+| KvK look / KvK behaviour | `css/kvk.css` / `js/kvk.js` |
+| Swordland look / behaviour | `css/swordland.css` / `js/swordland.js` |
+| Buffs Poll look / behaviour | `css/buffs.css` / `js/buffs.js` |
+| Page texts, buttons, the order of the views | `index.html` |
+| Helpers shared by all pages, config fallbacks | `js/core.js` |
+| Which page opens for which address (#kvk, #val...) | `js/main.js` |
+
+## Changing a picture
+1. Put the new image in `images/` (JPG, ~50 KB is ideal).
+2. In `config-images.js` change `file`, and `ratio` (width / height, e.g. `'902 / 375'`) so the banner is not cropped wrongly.
+3. `focus` chooses which part stays visible when cropped (`'center top'`, `'center'`...).
+Places available: default, kvk (and commented examples for home, events, swordland, buffs). A page without its own entry uses `default`.
+
+## Order the scripts load (index.html)
+config.js -> config-images.js -> js/core.js -> js/swordland.js -> js/kvk.js -> js/buffs.js -> js/main.js

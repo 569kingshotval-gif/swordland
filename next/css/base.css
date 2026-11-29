@@ -1,0 +1,98 @@
+/* base.css - what every page shares: colors (light and dark), page layout, banner, buttons, forms, messages.
+   Colors live at the top as variables; change them here and the whole site follows. */
+body { margin: 0; }
+[hidden] { display: none !important; }
+:root {
+  --bg: #eef1f5;
+  --surface: #ffffff;
+  --fg: #14202e;
+  --muted: #55657a;
+  --line: #cdd5e0;
+  --accent: #1f4e8c;
+  --accent-fg: #ffffff;
+  --accent-hover: #173d6f;
+  --focus: #e0a100;
+  --ok: #1d7a3e;
+  --warn: #9a5b00;
+  --err: #b3261e;
+  --veil: rgba(238,241,245,0.70);
+  /* Page pictures are set from config-images.js (see js/core.js): --art, --hero-ratio, --hero-focus */
+  --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --surface-2: #f5f7fa; --accent-soft: #dce8f7; --gold: #8a5a00; --gold-soft: #fbeccb; --ok-soft: #dcf1e3;
+  --bad: #a32020; --bad-soft: #f9dcdc; --r1: #1f4e8c; --r2: #8a5a00; --r3: #1d7a3e; --r4: #8a2f6f;
+  --font-ar: 'Noto Sans Arabic', 'Inter', system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1722; --surface: #172233; --fg: #e8eef6; --muted: #9db0c6; --line: #2a3a50;
+    --accent: #6fa8f0; --accent-fg: #0b1624; --accent-hover: #8cbaf5; --focus: #f2c14e; --veil: rgba(15,23,34,0.78); --ok: #6fd08c; --err: #ff8a80; --warn: #ffcc66;
+    --surface-2: #1c2a3e; --accent-soft: #1f3550; --gold: #f2c14e; --gold-soft: #3a2f12; --ok-soft: #173325; --bad: #f08a8a; --bad-soft: #3a1b1b; --r1: #6fa8f0; --r2: #f2c14e; --r3: #6fd08c; --r4: #e48fcf; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1722; --surface: #172233; --fg: #e8eef6; --muted: #9db0c6; --line: #2a3a50;
+  --accent: #6fa8f0; --accent-fg: #0b1624; --accent-hover: #8cbaf5; --focus: #f2c14e; --veil: rgba(15,23,34,0.78); --ok: #6fd08c; --err: #ff8a80; --warn: #ffcc66;
+  --surface-2: #1c2a3e; --accent-soft: #1f3550; --gold: #f2c14e; --gold-soft: #3a2f12; --ok-soft: #173325; --bad: #f08a8a; --bad-soft: #3a1b1b; --r1: #6fa8f0; --r2: #f2c14e; --r3: #6fd08c; --r4: #e48fcf; color-scheme: dark;
+}
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--font-body);
+  padding-block: 40px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+/* The game art is the page background: blurred and veiled so the text stays readable, and sharp at the top as a banner. */
+body::after { content: ""; position: fixed; inset: -24px; z-index: -1; background: linear-gradient(var(--veil), var(--veil)), var(--art) center / cover no-repeat; filter: blur(8px); }
+.hero { aspect-ratio: var(--hero-ratio, 902 / 375); width: 100%; border-radius: 14px; background: var(--art) var(--hero-focus, center) / cover no-repeat; box-shadow: 0 6px 24px rgba(10,20,40,.28); }
+main { max-width: 440px; margin: 0 auto; display: grid; gap: 28px; }
+h1 { font-family: var(--font-display); font-size: 2rem; line-height: 1.1; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+h2 { font-family: var(--font-display); font-size: 1.5rem; line-height: 1.15; margin: 0; }
+.sub { margin: 0; color: var(--muted); font-size: 0.95rem; line-height: 1.6; }
+.sub span { display: block; }
+.sub .ar { font-family: var(--font-ar); direction: rtl; }
+section { display: grid; gap: 20px; }
+header { display: grid; gap: 10px; }
+.list { display: grid; gap: 12px; padding: 0; margin: 0; list-style: none; }
+.btn {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; box-sizing: border-box;
+  min-height: 64px; padding: 14px 20px; border-radius: 10px; text-decoration: none; border: 0; cursor: pointer; text-align: start;
+  background: var(--accent); color: var(--accent-fg); font: inherit; font-weight: 700; font-size: 1.2rem;
+  transition: background-color .15s;
+}
+.btn:hover { background: var(--accent-hover); }
+.btn:focus-visible, .back:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.btn small { display: block; font-weight: 400; font-size: 0.82rem; opacity: .9; margin-top: 2px; }
+.btn .go { font-weight: 600; font-size: 0.85rem; opacity: .85; white-space: nowrap; }
+.btn.ar { font-family: var(--font-ar); direction: rtl; }
+.btn[aria-disabled="true"] {
+  background: var(--surface); color: var(--muted); border: 1px dashed var(--line); cursor: not-allowed; pointer-events: none;
+}
+.back { justify-self: start; background: none; border: 0; color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; padding: 4px 0; }
+input[type="text"], input[type="password"] {
+  width: 100%; box-sizing: border-box; min-height: 52px; padding: 12px 14px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--fg);
+  font: inherit; font-size: 1rem;   /* 16px keeps phones from zooming in */
+}
+input[type="text"]:focus-visible, input[type="password"]:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+label { font-weight: 600; font-size: 0.95rem; }
+.form { display: grid; gap: 10px; }
+.btn[disabled] { opacity: .6; cursor: wait; }
+.btn.center { justify-content: center; }
+.msg { margin: 0; min-height: 1.4em; font-size: 0.95rem; line-height: 1.4; }
+.msg.ok { color: var(--ok); }
+.msg.err { color: var(--err); }
+.msg.warn { color: var(--warn); font-weight: 600; }
+.votes { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.votes h3 { margin: 0; padding: 12px 16px; font-size: 0.95rem; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 12px; }
+.votes h3 span { color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; }
+.votes table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.votes td { padding: 9px 16px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.votes tr:last-child td { border-bottom: 0; }
+.votes td.n { width: 52px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.votes td.t { width: 118px; text-align: end; }
+.votes .empty { padding: 16px; color: var(--muted); font-size: 0.95rem; }
+footer { color: var(--muted); font-size: 0.85rem; line-height: 1.5; }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+.btn[aria-disabled="true"] small { opacity: .8; }
+.wip .go { color: var(--gold); display: inline-flex; }
+.wip small { color: var(--gold); }

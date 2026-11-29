@@ -1,0 +1,58 @@
+/* core.js - used by every part of the site: fallbacks for the config files, small helpers,
+   the lists of form buttons and the page pictures. */
+
+/* If config.js is missing or misnamed, the page still works (buttons, navigation) and shows a notice. */
+if (typeof LINKS === 'undefined') { window.CONFIG_MISSING = true; window.LINKS = { kvk: {}, swordland: {} }; }
+if (typeof POLL_URL === 'undefined') window.POLL_URL = '';
+if (typeof TEAMS_URL === 'undefined') window.TEAMS_URL = '';
+if (typeof KVK_URL === 'undefined') window.KVK_URL = '';
+
+/* Small helpers */
+function norm(s) { return String(s).toLowerCase().replace(/[^\p{L}\p{N}]/gu, ''); }   // names compared without case, spaces or symbols
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+/* A list of big buttons that open a form. items = [{ key, name, note, go, cls }], links come from LINKS[event][key]. */
+function renderList(event, items) {
+  const ul = document.getElementById('list-' + event);
+  items.forEach(function (it) {
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.className = 'btn' + (it.cls ? ' ' + it.cls : '');
+    a.setAttribute('data-key', it.key); a.setAttribute('data-go-text', it.go);
+    const url = LINKS[event][it.key];
+    if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; }
+    else { a.setAttribute('aria-disabled', 'true'); }
+    const left = document.createElement('span');
+    left.appendChild(document.createTextNode(it.name));
+    if (it.note) { const s = document.createElement('small'); s.textContent = it.note; left.appendChild(s); }
+    const g = document.createElement('span');
+    g.className = 'go';
+    g.textContent = url ? it.go : '…';
+    a.appendChild(left); a.appendChild(g);
+    li.appendChild(a); ul.appendChild(li);
+  });
+}
+
+/* Page pictures. They come from config-images.js (IMAGES). A page without its own picture uses its parent's, then "default". */
+const DEFAULT_IMAGES = { default: { file: 'images/kingshot.jpg', ratio: '902 / 375' } };
+const IMAGE_PARENT = { plan: 'swordland' };
+const imageSizes = {};   // natural ratio of each picture, found once loaded
+
+function imageEntry(view) {
+  const set = (typeof IMAGES !== 'undefined' && IMAGES) ? IMAGES : DEFAULT_IMAGES;
+  let e = set[view] || set[IMAGE_PARENT[view]] || set['default'] || DEFAULT_IMAGES['default'];
+  if (typeof e === 'string') e = { file: e };
+  return e;
+}
+function applyImages(view) {
+  const e = imageEntry(view), root = document.documentElement.style;
+  const url = new URL(e.file, document.baseURI).href;
+  root.setProperty('--art', 'url("' + url + '")');
+  root.setProperty('--hero-focus', e.focus || 'center');
+  // Banner shape: "ratio" in config-images.js (width / height), otherwise the picture's own shape.
+  if (e.ratio) { root.setProperty('--hero-ratio', e.ratio); return; }
+  if (imageSizes[url]) { root.setProperty('--hero-ratio', imageSizes[url]); return; }
+  const img = new Image();
+  img.onload = function () { imageSizes[url] = img.naturalWidth + ' / ' + img.naturalHeight; if (imageEntry(document.body.getAttribute('data-view') || 'home') === e) root.setProperty('--hero-ratio', imageSizes[url]); };
+  img.src = url;
+}
