@@ -13,7 +13,12 @@ const LINKS = {
     es: 'https://docs.google.com/forms/d/e/1FAIpQLSf9NEFrcNCD5l_Ybrw1MYdVxWn_dE7fKfHRCMjYWrHKVJMIsg/viewform',
     it: 'https://docs.google.com/forms/d/e/1FAIpQLSeL9PzjaJ6EWoZ_mVxil4OuBwkLKGpRZCDFi2WXIIr0W-pjFg/viewform',
     ar: 'https://docs.google.com/forms/d/e/1FAIpQLSdgKTSzdlHplCmQF79zcjsyO-Dctzsm--IKGFn6AjyFeLQKSQ/viewform'
-  }
+  },
+   swordlandIce: { 
+      en: 'https://docs.google.com/forms/d/e/1FAIpQLSfCypU8vwveXzRgz5JluqSlfCnPBRfCfMnUasovG2QzJnr0Yg/viewform', 
+      zh: 'https://docs.google.com/forms/d/e/1FAIpQLSeeERtsBA4ZCmGb6ecD6CixuiTi27bpMWUmnWnyAkANcJHogA/viewform', 
+      th: 'https://docs.google.com/forms/d/e/1FAIpQLScrbWDcx4v3tpiMOgOLiDy3ICooMTJQASUg8EoiVK7TOB32fw/viewform' 
+   }
 };
 
 /* LEADERSHIP: address of the Buffs Poll web app (Apps Script > Deploy > Web app, ends with /exec). */
