@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kingshot Sign-up</title>
+<title>Kingshot 569</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Arabic:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap">
-<link rel="stylesheet" href="css/base.css?v=20261130a">
-<link rel="stylesheet" href="css/kvk.css?v=20261130a">
-<link rel="stylesheet" href="css/swordland.css?v=20261130a">
-<link rel="stylesheet" href="css/buffs.css?v=20261130a">
+<link rel="stylesheet" href="css/base.css?v=20261130c">
+<link rel="stylesheet" href="css/kvk.css?v=20261130c">
+<link rel="stylesheet" href="css/swordland.css?v=20261130c">
+<link rel="stylesheet" href="css/buffs.css?v=20261130c">
 </head>
 <body>
 
@@ -25,7 +25,7 @@
     </ul>
     <p class="sub" style="margin-top:6px">Choose your alliance</p>
     <ul class="list">
-      <li><button class="btn wip" type="button" aria-disabled="true" data-picture="ice"><span>ICE<small>Work in progress</small></span><span class="go"><svg viewBox="0 0 44 28" width="44" height="28" role="img" aria-label="Work in progress"><rect x="2" y="4" width="40" height="12" rx="2" fill="var(--gold-soft)" stroke="currentColor" stroke-width="2"/><path d="M10 4l-6 12M20 4l-6 12M30 4l-6 12M40 4l-6 12" stroke="currentColor" stroke-width="3"/><path d="M8 16v10M36 16v10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span></button></li>
+      <li><button class="btn" type="button" data-go="ice" data-picture="ice"><span>ICE<small>Swordland</small></span><span class="go">Choose →</span></button></li>
       <li><button class="btn" type="button" data-go="val" data-picture="val"><span>VAL<small>Swordland · Buffs Poll</small></span><span class="go">Choose →</span></button></li>
     </ul>
   </section>
@@ -94,15 +94,18 @@
   <section id="view-swordland" hidden>
     <button class="back" type="button" id="back-swordland">← Back</button>
     <header>
-      <h2>Swordland</h2>
+      <h2 id="sw-title">Swordland</h2>
       <p class="sub">
         <span>Choose your language to sign up.</span>
-        <span>Elige tu idioma para inscribirte.</span>
-        <span>Scegli la tua lingua per iscriverti.</span>
-        <span class="ar">اختار لغتك حتى تسجّل.</span>
+        <span data-for="val">Elige tu idioma para inscribirte.</span>
+        <span data-for="val">Scegli la tua lingua per iscriverti.</span>
+        <span data-for="val" class="ar">اختار لغتك حتى تسجّل.</span>
+        <span data-for="ice" hidden>选择你的语言进行报名。</span>
+        <span data-for="ice" hidden>เลือกภาษาของคุณเพื่อลงทะเบียน</span>
       </p>
     </header>
     <ul class="langs" id="list-swordland"></ul>
+    <ul class="langs" id="list-swordlandIce" hidden></ul>
     <p id="forms-note" hidden>The teams are ready, so the sign-up forms are closed. Open Swordland Plan to see your team and buildings.</p>
     <ul class="list">
       <li><button class="btn planbtn" type="button" id="btn-plan" data-go="val-swordland-plan" aria-disabled="true">
@@ -118,7 +121,7 @@
         <table><tbody id="reg-body"></tbody></table>
       </div>
     </section>
-    <footer>All event times are UTC. · Todas las horas son UTC. · Tutti gli orari sono UTC. · كل الأوقات حسب UTC</footer>
+    <footer><span>All event times are UTC.</span> <span data-for="val">· Todas las horas son UTC. · Tutti gli orari sono UTC. · كل الأوقات حسب UTC</span><span data-for="ice" hidden>· 所有活动时间均为 UTC。 · เวลาทั้งหมดของกิจกรรมเป็น UTC</span></footer>
   </section>
 
   <section id="view-buffs" hidden>
@@ -156,7 +159,7 @@
   <section id="view-plan" hidden>
     <button class="back" type="button" id="back-plan">← Back</button>
     <header>
-      <h2>Swordland plan</h2>
+      <h2 id="plan-title">Swordland plan</h2>
       <p class="sub tp-stamp"><span class="dot" aria-hidden="true"></span><span id="plan-stamp"></span></p>
     </header>
     <p class="empty" id="plan-empty">The teams are not published yet. Come back when leadership has built them.</p>
@@ -184,13 +187,13 @@
 
 <!-- Settings you edit: links (config.js) and pictures (config-images.js). -->
 <script src="config.js"></script>
-<script src="config-images.js?v=20261130a"></script>
+<script src="config-images.js?v=20261130c"></script>
 <!-- The code, one file per theme. -->
-<script src="js/core.js?v=20261130a"></script>
-<script src="js/swordland.js?v=20261130a"></script>
-<script src="js/kvk.js?v=20261130a"></script>
-<script src="js/buffs.js?v=20261130a"></script>
-<script src="js/main.js?v=20261130a"></script>
+<script src="js/core.js?v=20261130c"></script>
+<script src="js/swordland.js?v=20261130c"></script>
+<script src="js/kvk.js?v=20261130c"></script>
+<script src="js/buffs.js?v=20261130c"></script>
+<script src="js/main.js?v=20261130c"></script>
 
 </body>
 </html>

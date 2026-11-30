@@ -31,3 +31,11 @@ Not part of the site; they live in the Google Sheets. Unchanged by this reorgani
 ## After changing css/js/images files
 Browsers keep old copies of these files. In `index.html` every css/js file ends with `?v=...` (for example `css/base.css?v=20261130a`).
 When you upload a new version of any of them, change that text (for example to `?v=20261201a`) in all those lines, so everybody gets the new files at once.
+
+## ICE alliance (Swordland)
+Same pages as VAL, with the forms in English, Chinese and Thai. In your own `config.js` add:
+
+    LINKS.swordlandIce = { en: '…', zh: '…', th: '…' };   // or put swordlandIce: { … } inside LINKS
+    const TEAMS_URL_ICE = 'https://script.google.com/macros/s/…/exec';   // web app of the ICE Swordland sheet
+
+Routes: `#ice` (ICE menu), `#ice-swordland`, `#ice-swordland-plan`.

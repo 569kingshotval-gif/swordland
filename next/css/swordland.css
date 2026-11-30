@@ -86,3 +86,4 @@
 .btn.planbtn[aria-disabled="true"] small { opacity: 1; color: #c8d0e8; }
 .btn.planbtn[aria-disabled="true"] .nm { color: #ffd75a; }
 .tile[aria-disabled="true"] { pointer-events: none; }
+#list-swordlandIce { grid-template-columns: repeat(3, 1fr); }   /* ICE has three languages */
