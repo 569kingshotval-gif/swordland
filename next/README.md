@@ -27,3 +27,7 @@ config.js -> config-images.js -> js/core.js -> js/swordland.js -> js/kvk.js -> j
 
 ## Google Apps Script (.gs files)
 Not part of the site; they live in the Google Sheets. Unchanged by this reorganization.
+
+## After changing css/js/images files
+Browsers keep old copies of these files. In `index.html` every css/js file ends with `?v=...` (for example `css/base.css?v=20261130a`).
+When you upload a new version of any of them, change that text (for example to `?v=20261201a`) in all those lines, so everybody gets the new files at once.
