@@ -2,8 +2,8 @@
    Data comes from the KvK web app (KVK_URL in config.js). */
 
 const KVK_FORMS = [
-  { key: 'troops', name: 'Troops information', note: 'Your troop types and levels', go: 'Open form' },
-  { key: 'availability', name: 'Availability information', note: 'When you can play during the event', go: 'Open form' }
+  { key: 'troops', picture: 'kvk-troops', name: 'Troops information', note: 'Your troop types and levels', go: 'Open form' },
+  { key: 'availability', picture: 'kvk-availability', name: 'Availability information', note: 'When you can play during the event', go: 'Open form' }
 ];
 renderList('kvk', KVK_FORMS);
 

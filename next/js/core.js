@@ -18,6 +18,7 @@ function renderList(event, items) {
     const li = document.createElement('li');
     const a = document.createElement('a');
     a.className = 'btn' + (it.cls ? ' ' + it.cls : '');
+    if (it.picture) a.setAttribute('data-picture', it.picture);
     a.setAttribute('data-key', it.key); a.setAttribute('data-go-text', it.go);
     const url = LINKS[event][it.key];
     if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; }
