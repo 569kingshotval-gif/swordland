@@ -1,8 +1,8 @@
 /* main.js - which page is shown. Loaded last: it connects the parts (core, Swordland, KvK, Buffs). */
 
 /* Routes (kept in the address after #): ""=alliance, ice / val = events of that alliance,
-   ice-kvk, val-kvk, val-swordland, val-buffs = the forms and the poll. ICE has KvK only. VAL has KvK and Swordland. */
-const ALLIANCES = { ice: { name: 'ICE', events: [] }, val: { name: 'VAL', events: ['swordland', 'buffs'] } };
+   ice-swordland, val-swordland, val-buffs = the forms and the poll. ICE has Swordland. VAL has Swordland and Buffs Poll. KvK is shared. */
+const ALLIANCES = { ice: { name: 'ICE', events: ['swordland'] }, val: { name: 'VAL', events: ['swordland', 'buffs'] } };
 
 function setHash(h) { try { location.hash = h; } catch (err) { /* ignore */ } }
 
@@ -30,10 +30,11 @@ function route() {
     document.getElementById('btn-buffs').setAttribute('data-go', parts[0] + '-buffs');
     document.getElementById('back-buffs').setAttribute('data-go', parts[0]);
     document.getElementById('back-swordland').setAttribute('data-go', parts[0]);
+    document.getElementById('btn-plan').setAttribute('data-go', parts[0] + '-swordland-plan');
     document.getElementById('back-plan').setAttribute('data-go', parts[0] + '-swordland');
   }
   if (view === 'buffs') startPoll(); else { stopPoll(); }
-  if (view === 'swordland' || view === 'plan') startTeams(); else stopTeams();
+  if (view === 'swordland' || view === 'plan') { setSwordlandAlliance(parts[0]); startTeams(); } else stopTeams();
   if (view === 'kvk') startKvk(); else stopKvk();
 }
 document.addEventListener('click', function (e) {

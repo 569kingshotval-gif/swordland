@@ -8,6 +8,31 @@ const SWORDLAND_FORMS = [
   { key: 'ar', code: 'ع', name: 'العربية (العراق)', go: '← افتح الاستمارة', cls: 'ar' }
 ];
 renderList('swordland', SWORDLAND_FORMS);
+/* ICE alliance: forms in English, Chinese and Thai (links in LINKS.swordlandIce, web app in TEAMS_URL_ICE). */
+const SWORDLAND_FORMS_ICE = [
+  { key: 'en', code: 'EN', name: 'English', go: 'Open form →' },
+  { key: 'zh', code: '中', name: '中文', go: '打开表单 →' },
+  { key: 'th', code: 'ไทย', name: 'ภาษาไทย', go: 'เปิดแบบฟอร์ม →' }
+];
+renderList('swordlandIce', SWORDLAND_FORMS_ICE);
+
+/* Which alliance's Swordland is on screen: 'val' or 'ice'. The same pages (forms, registered, plan) are used for both. */
+let swAl = 'val';
+function swUrl() { return swAl === 'ice' ? TEAMS_URL_ICE : TEAMS_URL; }
+function setSwordlandAlliance(al) {
+  al = al === 'ice' ? 'ice' : 'val';
+  const label = al === 'ice' ? 'ICE' : 'VAL';
+  document.getElementById('list-swordland').hidden = al !== 'val';
+  document.getElementById('list-swordlandIce').hidden = al !== 'ice';
+  Array.prototype.forEach.call(document.querySelectorAll('#view-swordland [data-for]'), function (e) { e.hidden = e.getAttribute('data-for') !== al; });
+  document.getElementById('sw-title').textContent = 'Swordland · ' + label;
+  document.getElementById('plan-title').textContent = 'Swordland plan · ' + label;
+  if (al === swAl) return;
+  swAl = al;
+  // other alliance: forget the data of the first one until the new answer arrives
+  teams = null; teamsJson = ''; teamsChecked = null; registered = null; regMsg = ''; legionIdx = 0; planView = null; regIdx = 0;
+  applyForms(); renderMe(); renderPlan(); renderReg(); renderStamp();
+}
 
 /* ---------------- Swordland Plan (teams published by leadership) ---------------- */
 
@@ -194,8 +219,8 @@ function applyForms() {
   plan.querySelector('small').textContent = published ? 'Teams are ready · updated live' : 'Available when leadership publishes the teams';
   plan.classList.toggle('on', published);
   document.getElementById('forms-note').hidden = !published;
-  Array.prototype.forEach.call(document.querySelectorAll('#list-swordland a'), function (a) {
-    const url = LINKS.swordland[a.getAttribute('data-key')];
+  Array.prototype.forEach.call(document.querySelectorAll('#list-swordland a, #list-swordlandIce a'), function (a) {
+    const url = LINKS[a.closest('ul').id === 'list-swordlandIce' ? 'swordlandIce' : 'swordland'][a.getAttribute('data-key')];
     const go = a.querySelector('.go');
     if (published || !url) { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); go.textContent = published ? 'Closed' : '…'; }
     else { a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.removeAttribute('aria-disabled'); go.textContent = a.getAttribute('data-go-text'); }
@@ -203,10 +228,12 @@ function applyForms() {
 }
 
 function loadTeams() {
-  if (!TEAMS_URL) { regMsg = 'The registered players are not set up yet. Leadership: add TEAMS_URL in config.js.'; renderReg(); return Promise.resolve(); }
-  return fetch(TEAMS_URL + (TEAMS_URL.indexOf('?') === -1 ? '?' : '&') + 'action=teams&t=' + Date.now())
+  const al = swAl, url = swUrl();
+  if (!url) { regMsg = 'The registered players are not set up yet. Leadership: add ' + (al === 'ice' ? 'TEAMS_URL_ICE' : 'TEAMS_URL') + ' in config.js.'; renderReg(); return Promise.resolve(); }
+  return fetch(url + (url.indexOf('?') === -1 ? '?' : '&') + 'action=teams&t=' + Date.now())
     .then(function (r) { return r.json(); })
     .then(function (res) {
+      if (al !== swAl) return;   // the person switched alliance while waiting
       if (!res || !res.ok) { regMsg = 'Could not load the registered players. Leadership: check the Swordland web app.'; renderReg(); return; }
       regMsg = '';
       teamsChecked = new Date();
@@ -218,7 +245,7 @@ function loadTeams() {
       applyForms();
       if (changed) { renderMe(); renderPlan(); renderReg(); }
       renderStamp();
-    }).catch(function () { if (!registered) { regMsg = 'Could not load the registered players. Try again in a moment.'; renderReg(); } });
+    }).catch(function () { if (al === swAl && !registered) { regMsg = 'Could not load the registered players. Try again in a moment.'; renderReg(); } });
 }
 function startTeams() { loadTeams(); if (!teamsTimer) teamsTimer = setInterval(function () { if (!document.hidden) loadTeams(); }, 60000); }
 function stopTeams() { if (teamsTimer) { clearInterval(teamsTimer); teamsTimer = null; } }

@@ -5,6 +5,8 @@
 if (typeof LINKS === 'undefined') { window.CONFIG_MISSING = true; window.LINKS = { kvk: {}, swordland: {} }; }
 if (typeof POLL_URL === 'undefined') window.POLL_URL = '';
 if (typeof TEAMS_URL === 'undefined') window.TEAMS_URL = '';
+if (typeof TEAMS_URL_ICE === 'undefined') window.TEAMS_URL_ICE = '';   // ICE Swordland web app (new in config.js)
+if (!LINKS.swordlandIce) LINKS.swordlandIce = {};                       // ICE Swordland forms (new in config.js)
 if (typeof KVK_URL === 'undefined') window.KVK_URL = '';
 
 /* Small helpers */
