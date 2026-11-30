@@ -1,0 +1,7 @@
+/* buffs.css - the Buffs Poll page: vote box, travel ticks, leadership panel. */
+.tag { color: var(--ok); font-weight: 600; font-size: 0.85rem; white-space: nowrap; }
+.votes input[type="checkbox"] { width: 24px; height: 24px; vertical-align: middle; accent-color: var(--accent); }
+.votes label.chk { font-weight: 400; font-size: 0.85rem; display: inline-flex; gap: 8px; align-items: center; }
+.linkbtn { background: none; border: 0; padding: 4px 0; color: var(--muted); font: inherit; font-size: 0.85rem; text-decoration: underline; cursor: pointer; justify-self: start; }
+.linkbtn:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.lead { display: grid; gap: 10px; }

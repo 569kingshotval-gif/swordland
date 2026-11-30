@@ -1,0 +1,48 @@
+/* main.js - which page is shown. Loaded last: it connects the parts (core, Swordland, KvK, Buffs). */
+
+/* Routes (kept in the address after #): ""=alliance, ice / val = events of that alliance,
+   ice-kvk, val-kvk, val-swordland, val-buffs = the forms and the poll. ICE has KvK only. VAL has KvK and Swordland. */
+const ALLIANCES = { ice: { name: 'ICE', events: [] }, val: { name: 'VAL', events: ['swordland', 'buffs'] } };
+
+function setHash(h) { try { location.hash = h; } catch (err) { /* ignore */ } }
+
+function route() {
+  const h = (location.hash || '').replace('#', '').toLowerCase();
+  const parts = h.split('-');
+  const al = ALLIANCES[parts[0]];
+  let view = 'home';
+  if (parts[0] === 'kvk' || parts[1] === 'kvk') view = 'kvk';   // KvK is shared by both alliances (old links ice-kvk / val-kvk still work)
+  else if (al && al.events.length) {
+    view = 'events';
+    if (parts[1] && al.events.indexOf(parts[1]) !== -1) view = parts[1];
+    if (view === 'swordland' && parts[2] === 'plan') view = 'plan';
+  }
+  document.body.setAttribute('data-view', view);
+  applyImages(view);
+  ['home', 'events', 'kvk', 'swordland', 'plan', 'buffs'].forEach(function (v) {
+    document.getElementById('view-' + v).hidden = (v !== view);
+  });
+  if (al && al.events.length) {
+    document.getElementById('events-title').textContent = al.name;
+    document.getElementById('li-swordland').hidden = al.events.indexOf('swordland') === -1;
+    document.getElementById('li-buffs').hidden = al.events.indexOf('buffs') === -1;
+    document.getElementById('btn-swordland').setAttribute('data-go', parts[0] + '-swordland');
+    document.getElementById('btn-buffs').setAttribute('data-go', parts[0] + '-buffs');
+    document.getElementById('back-buffs').setAttribute('data-go', parts[0]);
+    document.getElementById('back-swordland').setAttribute('data-go', parts[0]);
+    document.getElementById('back-plan').setAttribute('data-go', parts[0] + '-swordland');
+  }
+  if (view === 'buffs') startPoll(); else { stopPoll(); }
+  if (view === 'swordland' || view === 'plan') startTeams(); else stopTeams();
+  if (view === 'kvk') startKvk(); else stopKvk();
+}
+document.addEventListener('click', function (e) {
+  const b = e.target.closest('[data-go]');
+  if (!b || b.getAttribute('aria-disabled') === 'true') return;
+  setHash(b.getAttribute('data-go'));
+  route();
+});
+window.addEventListener('hashchange', route);
+route();
+applyButtonPictures();
+if (window.CONFIG_MISSING) document.getElementById('cfg-warn').hidden = false;
