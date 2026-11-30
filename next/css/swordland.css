@@ -53,3 +53,36 @@
 #reg .seg button[aria-selected="true"] { background: var(--accent); color: var(--accent-fg); }
 #reg .seg button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 #reg .votes td.t { width: auto; }
+
+/* Swordland page: language row (4 small tiles) and the Swordland Plan banner */
+.langs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 0; margin: 0 0 12px; list-style: none; }
+.langs li { min-width: 0; }
+.tile { position: relative; display: block; text-align: center; padding: 10px 2px 9px; border-radius: 14px; text-decoration: none; color: #fff; border: 3px solid #3a4a72;
+  background: linear-gradient(#26345f, #162042); box-shadow: 0 0 0 1px #0a0f24, 0 3px 8px rgba(0,0,0,.35); transition: transform .15s; }
+.tile:hover { transform: translateY(-2px); }
+.tile:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.tile .code { display: block; font-family: var(--font-display); font-weight: 900; font-size: 1.3rem; line-height: 1.3; color: #ffd75a; text-shadow: 0 2px 0 #5a3a00; }
+.tile small { display: block; font-size: 0.68rem; color: #c8d0e8; overflow-wrap: anywhere; }
+.tile.ar small { font-family: var(--font-ar); }
+.tile .go { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.tile[aria-disabled="true"] { filter: grayscale(.7) brightness(.8); cursor: not-allowed; }
+.tile[aria-disabled="true"]:hover { transform: none; }
+.planbtn { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 3px solid #3a4a72; border-radius: 14px; color: #fff;
+  background: linear-gradient(90deg, #1b2a5e, #2d3f86); box-shadow: 0 0 0 1px #0a0f24, 0 3px 10px rgba(0,0,0,.4); text-align: left; }
+.planbtn:hover { background: linear-gradient(90deg, #1b2a5e, #2d3f86); }
+.planbtn .sword { width: 30px; height: 30px; flex: none; }
+.planbtn .t { flex: 1; min-width: 0; }
+.planbtn .nm { display: block; font-family: var(--font-display); font-weight: 800; font-size: 1.35rem; color: #ffd75a; text-shadow: 0 2px 0 #5a3a00; }
+.planbtn small { color: #c8d0e8; opacity: 1; }
+.planbtn .go { background: #0a0f24; color: #ffd75a; padding: 3px 10px; border-radius: 999px; font-size: 0.75rem; opacity: 1; }
+.planbtn[aria-disabled="true"] { filter: grayscale(.7) brightness(.8); cursor: not-allowed; }
+.planbtn.on { background: linear-gradient(90deg, #6b4a00, #c9962a 55%, #8a5a00); border-color: #ffd75a; box-shadow: 0 0 14px rgba(255,200,60,.55); }
+.planbtn.on:hover { background: linear-gradient(90deg, #6b4a00, #c9962a 55%, #8a5a00); transform: translateY(-2px); }
+.planbtn.on .nm { color: #fff; text-shadow: 0 2px 0 #5a3a00; }
+.planbtn.on small { color: #2b1a00; font-weight: 600; }
+.planbtn.on .go { background: #2b1a00; }
+@media (prefers-reduced-motion: reduce) { .tile, .planbtn.on:hover { transition: none; transform: none; } }
+.btn.planbtn[aria-disabled="true"] { background: linear-gradient(90deg, #1b2a5e, #2d3f86); color: #fff; border: 3px solid #3a4a72; opacity: 1; filter: grayscale(.7) brightness(.8); }
+.btn.planbtn[aria-disabled="true"] small { opacity: 1; color: #c8d0e8; }
+.btn.planbtn[aria-disabled="true"] .nm { color: #ffd75a; }
+.tile[aria-disabled="true"] { pointer-events: none; }

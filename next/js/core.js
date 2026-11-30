@@ -17,12 +17,18 @@ function renderList(event, items) {
   items.forEach(function (it) {
     const li = document.createElement('li');
     const a = document.createElement('a');
-    a.className = 'btn' + (it.cls ? ' ' + it.cls : '');
+    a.className = (it.code ? 'tile' : 'btn') + (it.cls ? ' ' + it.cls : '');
     if (it.picture) a.setAttribute('data-picture', it.picture);
     a.setAttribute('data-key', it.key); a.setAttribute('data-go-text', it.go);
     const url = LINKS[event][it.key];
     if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; }
     else { a.setAttribute('aria-disabled', 'true'); }
+    if (it.code) {   // small tile (code + name), used for the language row
+      a.appendChild(el('span', 'code', it.code)); a.appendChild(el('small', '', it.name));
+      a.setAttribute('aria-label', it.name);
+      const g0 = el('span', 'go', url ? it.go : '…'); a.appendChild(g0);
+      li.appendChild(a); ul.appendChild(li); return;
+    }
     const left = document.createElement('span');
     left.appendChild(document.createTextNode(it.name));
     if (it.note) { const s = document.createElement('small'); s.textContent = it.note; left.appendChild(s); }

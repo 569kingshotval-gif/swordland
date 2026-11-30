@@ -102,11 +102,13 @@
         <span class="ar">اختار لغتك حتى تسجّل.</span>
       </p>
     </header>
-    <ul class="list">
-      <li><button class="btn" type="button" id="btn-plan" data-go="val-swordland-plan" aria-disabled="true"><span>Swordland Plan<small>Available when leadership publishes the teams</small></span><span class="go">…</span></button></li>
-    </ul>
+    <ul class="langs" id="list-swordland"></ul>
     <p id="forms-note" hidden>The teams are ready, so the sign-up forms are closed. Open Swordland Plan to see your team and buildings.</p>
-    <ul class="list" id="list-swordland"></ul>
+    <ul class="list">
+      <li><button class="btn planbtn" type="button" id="btn-plan" data-go="val-swordland-plan" aria-disabled="true">
+        <svg class="sword" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l3 3-1 14h-4L13 5z" fill="#dfe6f5"/><rect x="9" y="19" width="14" height="3" rx="1" fill="#ffd75a"/><rect x="14.5" y="22" width="3" height="6" fill="#8a5a24"/><circle cx="16" cy="29" r="2" fill="#ffd75a"/></svg>
+        <span class="t"><span class="nm">Swordland Plan</span><small>Available when leadership publishes the teams</small></span><span class="go">Locked</span></button></li>
+    </ul>
     <section id="reg" hidden>
       <h2>Registered players</h2>
       <p class="muted" id="reg-msg" hidden></p>

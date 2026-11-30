@@ -7,10 +7,10 @@ Static site (GitHub Pages). No build step: edit a file, upload it, done.
 | I want to change | File |
 |---|---|
 | Form links, Buffs / Swordland / KvK web-app URLs | `config.js` (**your own copy, never overwrite**) |
-| A picture (home, KvK, the ICE / VAL buttons...), its crop or its shape | `config-images.js` (+ the file in `images/`) |
+| A picture (home, KvK, buttons...), its crop or its shape | `config-images.js` (+ the file in `images/`) |
 | Colors, fonts, buttons, banner (all pages) | `css/base.css` |
 | KvK look / KvK behaviour | `css/kvk.css` / `js/kvk.js` |
-| Swordland look / behaviour | `css/swordland.css` / `js/swordland.js` |
+| Swordland look (language tiles, Plan banner) / behaviour | `css/swordland.css` / `js/swordland.js` |
 | Buffs Poll look / behaviour | `css/buffs.css` / `js/buffs.js` |
 | Page texts, buttons, the order of the views | `index.html` |
 | Helpers shared by all pages, config fallbacks | `js/core.js` |

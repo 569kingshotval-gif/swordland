@@ -2,10 +2,10 @@
    (teams published by leadership). Data comes from the Swordland web app (TEAMS_URL in config.js). */
 
 const SWORDLAND_FORMS = [
-  { key: 'en', name: 'English', go: 'Open form →' },
-  { key: 'es', name: 'Español', go: 'Abrir formulario →' },
-  { key: 'it', name: 'Italiano', go: 'Apri il modulo →' },
-  { key: 'ar', name: 'العربية (العراق)', go: '← افتح الاستمارة', cls: 'ar' }
+  { key: 'en', code: 'EN', name: 'English', go: 'Open form →' },
+  { key: 'es', code: 'ES', name: 'Español', go: 'Abrir formulario →' },
+  { key: 'it', code: 'IT', name: 'Italiano', go: 'Apri il modulo →' },
+  { key: 'ar', code: 'ع', name: 'العربية (العراق)', go: '← افتح الاستمارة', cls: 'ar' }
 ];
 renderList('swordland', SWORDLAND_FORMS);
 
@@ -190,10 +190,11 @@ function applyForms() {
   const published = !!teams;
   const plan = document.getElementById('btn-plan');
   plan.setAttribute('aria-disabled', String(!published));
-  plan.querySelector('.go').textContent = published ? 'Open →' : '…';
-  plan.querySelector('small').textContent = published ? 'Your team and buildings, updated live' : 'Available when leadership publishes the teams';
+  plan.querySelector('.go').textContent = published ? 'Open →' : 'Locked';
+  plan.querySelector('small').textContent = published ? 'Teams are ready · updated live' : 'Available when leadership publishes the teams';
+  plan.classList.toggle('on', published);
   document.getElementById('forms-note').hidden = !published;
-  Array.prototype.forEach.call(document.querySelectorAll('#list-swordland a.btn'), function (a) {
+  Array.prototype.forEach.call(document.querySelectorAll('#list-swordland a'), function (a) {
     const url = LINKS.swordland[a.getAttribute('data-key')];
     const go = a.querySelector('.go');
     if (published || !url) { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); go.textContent = published ? 'Closed' : '…'; }
