@@ -1,0 +1,26 @@
+/* schedule.css - the Schedule page (VAL): week and day tabs, event cards, leadership form. */
+#view-schedule .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 4px; gap: 4px; margin-bottom: 10px; }
+#view-schedule .seg button { border: 0; background: none; color: var(--muted); font: inherit; font-weight: 600; font-size: 0.88rem; padding: 8px 4px; border-radius: 9px; cursor: pointer; min-height: 44px; position: relative; }
+#view-schedule .seg button small { display: block; font-weight: 400; font-size: 0.7rem; opacity: .85; }
+#view-schedule .seg button[aria-selected="true"] { background: var(--accent); color: var(--accent-fg); }
+#view-schedule .seg button:focus-visible, #view-schedule .linkbtn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+#view-schedule .days button { font-size: 0.8rem; padding: 8px 0 12px; }
+#view-schedule .days button.has::after { content: ""; position: absolute; left: 50%; bottom: 5px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: var(--focus); }
+#view-schedule .days button.today { box-shadow: inset 0 0 0 2px var(--focus); }
+#sch-dayhead { margin: 6px 0 8px; font-size: 1.1rem; }
+#sch-dayhead small { font-weight: 400; color: var(--muted); font-size: .85rem; }
+.evcard { background: var(--surface); border: 1px solid var(--line); border-inline-start: 5px solid var(--focus); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; }
+.evcard .top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.evcard .nm { font-weight: 700; overflow-wrap: anywhere; }
+.evcard .tm { font-weight: 700; color: var(--accent); white-space: nowrap; direction: ltr; }
+.evcard .ds { margin: 4px 0 0; color: var(--muted); font-size: .9rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.evcard .tag { display: inline-block; margin-top: 6px; font-size: .75rem; font-weight: 600; color: var(--gold); background: var(--gold-soft); border-radius: 999px; padding: 2px 8px; }
+.evcard .acts { display: flex; gap: 8px; margin-top: 8px; }
+.evcard .acts button { border: 1px solid var(--line); background: var(--surface-2); color: var(--fg); font: inherit; font-size: .85rem; border-radius: 8px; padding: 6px 12px; cursor: pointer; min-height: 36px; }
+.evcard .acts button.del { color: var(--bad); }
+#view-schedule select, #view-schedule textarea { width: 100%; box-sizing: border-box; min-height: 52px; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font: inherit; font-size: 1rem; }
+#view-schedule textarea { min-height: 90px; resize: vertical; }
+#view-schedule select:focus-visible, #view-schedule input:focus-visible, #view-schedule textarea:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+#view-schedule label.chk { font-weight: 400; display: inline-flex; gap: 8px; align-items: center; }
+#view-schedule input[type="checkbox"] { width: 24px; height: 24px; accent-color: var(--accent); }
+#view-schedule #sch-form { border-top: 1px solid var(--line); padding-top: 12px; }

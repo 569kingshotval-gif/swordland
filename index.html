@@ -3,82 +3,92 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kingshot 569</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Arabic:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap">
-<link rel="stylesheet" href="css/base.css?v=20261130c">
-<link rel="stylesheet" href="css/kvk.css?v=20261130c">
-<link rel="stylesheet" href="css/swordland.css?v=20261130c">
-<link rel="stylesheet" href="css/buffs.css?v=20261130c">
+<title>Kingshot Sign-up</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Arabic:wght@500;700&family=Noto+Sans+Thai:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap">
+<link rel="stylesheet" href="css/base.css?v=20261201c">
+<link rel="stylesheet" href="css/kvk.css?v=20261201c">
+<link rel="stylesheet" href="css/swordland.css?v=20261201c">
+<link rel="stylesheet" href="css/buffs.css?v=20261201c">
+<link rel="stylesheet" href="css/schedule.css?v=20261201c">
 </head>
 <body>
 
 <main>
-  <div class="hero" role="img" aria-label="Kingshot characters in front of a castle"></div>
-  <p id="cfg-warn" class="msg err" hidden>Leadership: config.js was not found next to index.html, so the form links are missing.</p>
+  <div class="hero" role="img" aria-label="Kingshot characters in front of a castle" data-i18n-attr="aria-label:heroAlt"></div>
+  <nav class="langbar" dir="ltr" aria-label="Language" data-i18n-attr="aria-label:ariaLanguage">
+    <button type="button" data-l="en"><b>EN</b><small>English</small></button>
+    <button type="button" data-l="it"><b>IT</b><small>Italiano</small></button>
+    <button type="button" data-l="es"><b>ES</b><small>Español</small></button>
+    <button type="button" data-l="th"><b>ไทย</b><small>ภาษาไทย</small></button>
+    <button type="button" data-l="zh"><b>中</b><small>中文</small></button>
+    <button type="button" data-l="ar"><b>ع</b><small>العراقية</small></button>
+  </nav>
+  <p id="cfg-warn" class="msg err" hidden data-i18n="cfgWarn">Leadership: config.js was not found next to index.html, so the form links are missing.</p>
   <section id="view-home">
     <header>
-      <h1>Sign-up</h1>
-      <p class="sub">Both alliances play KvK. For the rest, choose your alliance.</p>
+      <h1 data-i18n="homeTitle">Sign-up</h1>
+      <p class="sub" data-i18n="homeSub">Both alliances play KvK. For the rest, choose your alliance.</p>
     </header>
     <ul class="list">
-      <li><button class="btn" type="button" data-go="kvk" data-picture="kvk"><span>KvK<small>Kingdom vs Kingdom · ICE and VAL</small></span><span class="go">Open →</span></button></li>
+      <li><button class="btn" type="button" data-go="kvk" data-picture="kvk"><span>KvK<small data-i18n="kvkNote0">Kingdom vs Kingdom · ICE and VAL</small></span><span class="go" data-i18n="openArrow">Open →</span></button></li>
     </ul>
-    <p class="sub" style="margin-top:6px">Choose your alliance</p>
+    <p class="sub" style="margin-top:6px" data-i18n="chooseAlliance">Choose your alliance</p>
     <ul class="list">
-      <li><button class="btn" type="button" data-go="ice" data-picture="ice"><span>ICE<small>Swordland</small></span><span class="go">Choose →</span></button></li>
-      <li><button class="btn" type="button" data-go="val" data-picture="val"><span>VAL<small>Swordland · Buffs Poll</small></span><span class="go">Choose →</span></button></li>
+      <li><button class="btn" type="button" data-go="ice" data-picture="ice"><span>ICE<small data-i18n="iceNote">Swordland</small></span><span class="go" data-i18n="chooseArrow">Choose →</span></button></li>
+      <li><button class="btn" type="button" data-go="val" data-picture="val"><span>VAL<small data-i18n="valNote">Swordland · Buffs Poll</small></span><span class="go" data-i18n="chooseArrow">Choose →</span></button></li>
     </ul>
   </section>
 
   <section id="view-events" hidden>
-    <button class="back" type="button" data-go="">← Back</button>
+    <button class="back" type="button" data-go="" data-i18n="back">← Back</button>
     <header>
       <h2 id="events-title">Alliance</h2>
-      <p class="sub">Choose what you need.</p>
+      <p class="sub" data-i18n="eventsSub">Choose what you need.</p>
     </header>
     <ul class="list">
-      <li id="li-buffs"><button class="btn" type="button" id="btn-buffs" data-picture="buffs"><span>Buffs Poll<small>Vote for the weekly buff rotation</small></span><span class="go">Choose →</span></button></li>
-      <li id="li-swordland"><button class="btn" type="button" id="btn-swordland" data-picture="swordland"><span>Swordland<small>English · Español · Italiano · العربية</small></span><span class="go">Choose →</span></button></li>
+      <li id="li-schedule"><button class="btn" type="button" id="btn-schedule" data-picture="schedule"><span><span data-i18n="schedName">Schedule</span><small data-i18n="schedNote">What is planned this week</small></span><span class="go" data-i18n="chooseArrow">Choose →</span></button></li>
+      <li id="li-buffs"><button class="btn" type="button" id="btn-buffs" data-picture="buffs"><span><span data-i18n="buffsName">Buffs Poll</span><small data-i18n="buffsNote">Vote for the weekly buff rotation</small></span><span class="go" data-i18n="chooseArrow">Choose →</span></button></li>
+      <li id="li-swordland"><button class="btn" type="button" id="btn-swordland" data-picture="swordland"><span>Swordland<small data-i18n="swordlandNote">Sign-up forms and team plan</small></span><span class="go" data-i18n="chooseArrow">Choose →</span></button></li>
     </ul>
   </section>
 
   <section id="view-kvk" hidden>
-    <button class="back" type="button" data-go="">← Back</button>
+    <button class="back" type="button" data-go="" data-i18n="back">← Back</button>
     <header>
       <h2>KvK</h2>
-      <p class="sub">Send your information, then check the list and the rallies here.</p>
+      <p class="sub" data-i18n="kvkSub">Send your information, then check the list and the rallies here.</p>
     </header>
     <ul class="list" id="list-kvk"></ul>
-    <p id="kvk-note" hidden>The rallies are ready, so the forms are closed. Find your rallies below.</p>
+    <p id="kvk-note" hidden data-i18n="kvkFormsClosed">The rallies are ready, so the forms are closed. Find your rallies below.</p>
     <p class="muted tp" id="kvk-stamp"></p>
     <p class="muted" id="kvk-msg" hidden></p>
 
     <section id="kvk-status" hidden>
-      <h2>Who has answered</h2>
+      <h2 data-i18n="whoAnswered">Who has answered</h2>
       <div class="tiles" id="kvk-tiles"></div>
-      <div class="seg" id="kvk-al" role="tablist" aria-label="Alliance">
-        <button type="button" role="tab" data-al="All" aria-selected="true">All</button>
+      <div class="seg" id="kvk-al" role="tablist" aria-label="Alliance" data-i18n-attr="aria-label:ariaAlliance">
+        <button type="button" role="tab" data-al="All" aria-selected="true" data-i18n="all">All</button>
         <button type="button" role="tab" data-al="VAL" aria-selected="false">VAL</button>
         <button type="button" role="tab" data-al="ICE" aria-selected="false">ICE</button>
       </div>
-      <div class="seg" id="kvk-miss" role="tablist" aria-label="Filter">
-        <button type="button" role="tab" data-m="0" aria-selected="true">Everyone</button>
-        <button type="button" role="tab" data-m="1" aria-selected="false">Still missing</button>
+      <div class="seg" id="kvk-miss" role="tablist" aria-label="Filter" data-i18n-attr="aria-label:ariaFilter">
+        <button type="button" role="tab" data-m="0" aria-selected="true" data-i18n="everyone">Everyone</button>
+        <button type="button" role="tab" data-m="1" aria-selected="false" data-i18n="stillMissing">Still missing</button>
       </div>
-      <input type="text" id="kvk-q" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Search a name" aria-label="Search a name">
-      <div class="scroll"><table><thead><tr><th>Player</th><th>Troops</th><th>Availability</th></tr></thead><tbody id="kvk-table"></tbody></table></div>
+      <input type="text" id="kvk-q" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Search a name" aria-label="Search a name" data-i18n-attr="placeholder:searchName;aria-label:searchName">
+      <div class="scroll"><table><thead><tr><th data-i18n="thPlayer">Player</th><th data-i18n="thTroops">Troops</th><th data-i18n="thAvail">Availability</th></tr></thead><tbody id="kvk-table"></tbody></table></div>
     </section>
 
     <section id="kvk-plan" hidden>
-      <h2>Rallies</h2>
-      <div class="seg" id="kvk-tabs" role="tablist" aria-label="View"></div>
+      <h2 data-i18n="rallies">Rallies</h2>
+      <div class="seg" id="kvk-tabs" role="tablist" aria-label="View" data-i18n-attr="aria-label:ariaView"></div>
       <div id="kvk-mine-box">
-        <label for="kvk-mine" class="muted">Find your name</label>
-        <input type="text" id="kvk-mine" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Your in-game name">
+        <label for="kvk-mine" class="muted" data-i18n="findName">Find your name</label>
+        <input type="text" id="kvk-mine" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Your in-game name" data-i18n-attr="placeholder:yourName">
         <div id="kvk-mine-out"></div>
       </div>
       <div id="kvk-hour-box" hidden>
-        <div class="seg" id="kvk-hours" role="tablist" aria-label="Hour"></div>
+        <div class="seg" id="kvk-hours" role="tablist" aria-label="Hour" data-i18n-attr="aria-label:ariaHour"></div>
         <div class="cards" id="kvk-cards"></div>
         <h3 id="kvk-res-t"></h3>
         <div class="wrap" id="kvk-res"></div>
@@ -86,114 +96,164 @@
       <div id="kvk-mx-box" hidden>
         <div class="wrap" id="kvk-legend"></div>
         <div class="scroll"><table id="kvk-matrix"></table></div>
-        <p class="muted">Letters show the rally by its leader’s first letter, so the table also works without colors. ★ = rally leader.</p>
+        <p class="muted" data-i18n="matrixNote">Letters show the rally by its leader’s first letter, so the table also works without colors. ★ = rally leader.</p>
       </div>
     </section>
   </section>
 
   <section id="view-swordland" hidden>
-    <button class="back" type="button" id="back-swordland">← Back</button>
+    <button class="back" type="button" id="back-swordland" data-i18n="back">← Back</button>
     <header>
       <h2 id="sw-title">Swordland</h2>
-      <p class="sub">
-        <span>Choose your language to sign up.</span>
-        <span data-for="val">Elige tu idioma para inscribirte.</span>
-        <span data-for="val">Scegli la tua lingua per iscriverti.</span>
-        <span data-for="val" class="ar">اختار لغتك حتى تسجّل.</span>
-        <span data-for="ice" hidden>选择你的语言进行报名。</span>
-        <span data-for="ice" hidden>เลือกภาษาของคุณเพื่อลงทะเบียน</span>
-      </p>
+      <p class="sub" data-i18n="swIntro">Choose your language to sign up.</p>
     </header>
     <ul class="langs" id="list-swordland"></ul>
     <ul class="langs" id="list-swordlandIce" hidden></ul>
-    <p id="forms-note" hidden>The teams are ready, so the sign-up forms are closed. Open Swordland Plan to see your team and buildings.</p>
+    <p id="forms-note" hidden data-i18n="swFormsClosed">The teams are ready, so the sign-up forms are closed. Open Swordland Plan to see your team and buildings.</p>
     <ul class="list">
       <li><button class="btn planbtn" type="button" id="btn-plan" data-go="val-swordland-plan" aria-disabled="true">
         <svg class="sword" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l3 3-1 14h-4L13 5z" fill="#dfe6f5"/><rect x="9" y="19" width="14" height="3" rx="1" fill="#ffd75a"/><rect x="14.5" y="22" width="3" height="6" fill="#8a5a24"/><circle cx="16" cy="29" r="2" fill="#ffd75a"/></svg>
-        <span class="t"><span class="nm">Swordland Plan</span><small>Available when leadership publishes the teams</small></span><span class="go">Locked</span></button></li>
+        <span class="t"><span class="nm" data-i18n="planName">Swordland Plan</span><small data-i18n="planLockedNote">Available when leadership publishes the teams</small></span><span class="go" data-i18n="locked">Locked</span></button></li>
     </ul>
     <section id="reg" hidden>
-      <h2>Registered players</h2>
+      <h2 data-i18n="registeredPlayers">Registered players</h2>
       <p class="muted" id="reg-msg" hidden></p>
-      <div class="seg" role="tablist" id="reg-tabs" aria-label="Legion"></div>
+      <div class="seg" role="tablist" id="reg-tabs" aria-label="Legion" data-i18n-attr="aria-label:ariaLegion"></div>
       <div class="votes">
         <h3><span id="reg-title" style="color:inherit;font-weight:600"></span><span id="reg-count"></span></h3>
         <table><tbody id="reg-body"></tbody></table>
       </div>
     </section>
-    <footer><span>All event times are UTC.</span> <span data-for="val">· Todas las horas son UTC. · Tutti gli orari sono UTC. · كل الأوقات حسب UTC</span><span data-for="ice" hidden>· 所有活动时间均为 UTC。 · เวลาทั้งหมดของกิจกรรมเป็น UTC</span></footer>
+    <footer data-i18n="footerUtc">All event times are UTC.</footer>
+  </section>
+
+  <section id="view-schedule" hidden>
+    <button class="back" type="button" id="back-schedule" data-i18n="back">← Back</button>
+    <header>
+      <h2 data-i18n="schedName">Schedule</h2>
+      <p class="sub" data-i18n="schedSub">Events of the week. All times are UTC.</p>
+    </header>
+    <p class="msg err" id="sch-msg" role="status" aria-live="polite" hidden></p>
+    <div class="seg" id="sch-weeks" role="tablist" aria-label="Week" data-i18n-attr="aria-label:ariaWeek"></div>
+    <div class="seg days" id="sch-days" role="tablist" aria-label="Day" dir="ltr" data-i18n-attr="aria-label:ariaDay"></div>
+    <h3 id="sch-dayhead"></h3>
+    <div id="sch-list"><p class="empty" data-i18n="loading">Loading…</p></div>
+    <div class="lead">
+      <button type="button" class="linkbtn" id="sch-lead-toggle" data-i18n="leadership">Leadership</button>
+      <form class="form" id="sch-lead-form" hidden autocomplete="off">
+        <label for="sch-lead-code" data-i18n="leadCode">Leadership code</label>
+        <input type="password" id="sch-lead-code" autocomplete="off">
+        <button class="btn center" type="submit" id="sch-lead-btn" data-i18n="unlock">Unlock</button>
+      </form>
+      <div class="form" id="sch-lead-on" hidden>
+        <p class="sub" data-i18n="schedLeadNote">Leadership mode. Add, change or delete events below.</p>
+        <form class="form" id="sch-form" autocomplete="off">
+          <h3 id="sch-form-title" data-i18n="schedEditTitle">Add or edit an event</h3>
+          <label for="sch-f-day" data-i18n="fDay">Day</label>
+          <select id="sch-f-day"></select>
+          <label for="sch-f-time" data-i18n="fTime">Time (UTC)</label>
+          <input type="text" id="sch-f-time" value="12:00" maxlength="5" placeholder="18:00" inputmode="numeric" autocomplete="off">
+          <label for="sch-f-title" data-i18n="fTitle">Title</label>
+          <input type="text" id="sch-f-title" maxlength="80" autocomplete="off">
+          <label for="sch-f-desc" data-i18n="fDesc">Description</label>
+          <textarea id="sch-f-desc" rows="3" maxlength="500"></textarea>
+          <label class="chk"><input type="checkbox" id="sch-f-repeat"> <span data-i18n="fRepeat">Repeats every week</span></label>
+          <button class="btn center" type="submit" id="sch-save" data-i18n="saveEvent">Save event</button>
+          <button class="linkbtn" type="button" id="sch-cancel" hidden data-i18n="cancelEdit">Cancel</button>
+          <p class="msg" id="sch-form-msg" role="status" aria-live="polite"></p>
+        </form>
+        <button class="linkbtn" type="button" id="sch-lead-lock" data-i18n="lockLead">Lock leadership mode</button>
+      </div>
+      <p class="msg" id="sch-lead-msg" role="status" aria-live="polite"></p>
+    </div>
   </section>
 
   <section id="view-buffs" hidden>
-    <button class="back" type="button" id="back-buffs">← Back</button>
+    <button class="back" type="button" id="back-buffs" data-i18n="back">← Back</button>
     <header>
       <h2>Buffs Poll</h2>
-      <p class="sub">Write your in-game name and press Vote if you can travel for this week's buff rotation. One vote per name.</p>
+      <p class="sub" data-i18n="buffsSub">Write your in-game name and press Vote if you can travel for this week's buff rotation. One vote per name.</p>
     </header>
     <form class="form" id="vote-form" autocomplete="off">
-      <label for="vote-name">In-game name</label>
+      <label for="vote-name" data-i18n="inGameName">In-game name</label>
       <input type="text" id="vote-name" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false">
-      <button class="btn center" type="submit" id="vote-btn">Vote</button>
+      <button class="btn center" type="submit" id="vote-btn" data-i18n="vote">Vote</button>
       <p class="msg" id="vote-msg" role="status" aria-live="polite"></p>
     </form>
     <div class="votes">
-      <h3>Voted so far <span id="vote-count"></span></h3>
-      <div id="vote-list"><p class="empty">Loading…</p></div>
+      <h3><span data-i18n="votedSoFar">Voted so far</span> <span id="vote-count"></span></h3>
+      <div id="vote-list"><p class="empty" data-i18n="loading">Loading…</p></div>
     </div>
     <div class="lead">
-      <button type="button" class="linkbtn" id="lead-toggle">Leadership</button>
+      <button type="button" class="linkbtn" id="lead-toggle" data-i18n="leadership">Leadership</button>
       <form class="form" id="lead-form" hidden autocomplete="off">
-        <label for="lead-code">Leadership code</label>
+        <label for="lead-code" data-i18n="leadCode">Leadership code</label>
         <input type="password" id="lead-code" autocomplete="off">
-        <button class="btn center" type="submit" id="lead-btn">Unlock</button>
+        <button class="btn center" type="submit" id="lead-btn" data-i18n="unlock">Unlock</button>
       </form>
       <div class="form" id="lead-on" hidden>
-        <p class="sub">Leadership mode. Tick the players who travelled, then press Save.</p>
-        <button class="btn center" type="button" id="lead-save">Save travel</button>
-        <button class="linkbtn" type="button" id="lead-lock">Lock leadership mode</button>
+        <p class="sub" data-i18n="leadMode">Leadership mode. Tick the players who travelled, then press Save.</p>
+        <button class="btn center" type="button" id="lead-save" data-i18n="saveTravel">Save travel</button>
+        <div id="picks" class="picks">
+          <h3 data-i18n="picksTitle">Chosen players</h3>
+          <p class="sub" id="picks-note"></p>
+          <div id="picks-inputs"></div>
+          <button class="btn center" type="button" id="picks-save" data-i18n="savePicks">Save chosen players</button>
+          <p class="msg" id="picks-msg" role="status" aria-live="polite"></p>
+        </div>
+        <button class="linkbtn" type="button" id="lead-lock" data-i18n="lockLead">Lock leadership mode</button>
       </div>
       <p class="msg" id="lead-msg" role="status" aria-live="polite"></p>
     </div>
   </section>
 
   <section id="view-plan" hidden>
-    <button class="back" type="button" id="back-plan">← Back</button>
+    <button class="back" type="button" id="back-plan" data-i18n="back">← Back</button>
     <header>
       <h2 id="plan-title">Swordland plan</h2>
       <p class="sub tp-stamp"><span class="dot" aria-hidden="true"></span><span id="plan-stamp"></span></p>
     </header>
-    <p class="empty" id="plan-empty">The teams are not published yet. Come back when leadership has built them.</p>
+    <p class="empty" id="plan-empty" data-i18n="planEmpty">The teams are not published yet. Come back when leadership has built them.</p>
     <div id="plan-content" hidden>
       <section class="search">
-        <label for="plan-q">Find your name</label>
-        <input type="text" id="plan-q" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Your in-game name">
+        <label for="plan-q" data-i18n="findName">Find your name</label>
+        <input type="text" id="plan-q" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Your in-game name" data-i18n-attr="placeholder:yourName">
         <div id="plan-me"></div>
       </section>
       <section class="controls">
-        <h2>Full plan</h2>
-        <div class="seg" role="tablist" id="plan-legions" aria-label="Legion"></div>
+        <h2 data-i18n="fullPlan">Full plan</h2>
+        <div class="seg" role="tablist" id="plan-legions" aria-label="Legion" data-i18n-attr="aria-label:ariaLegion"></div>
         <div class="legion-head" id="plan-legion-head"></div>
-        <div class="seg" role="tablist" id="plan-plans" aria-label="Plan"></div>
+        <div class="seg" role="tablist" id="plan-plans" aria-label="Plan" data-i18n-attr="aria-label:ariaPlan"></div>
         <p class="note" id="plan-note"></p>
         <div class="grid" id="plan-groups"></div>
         <div id="plan-extra"></div>
       </section>
-      <footer>All times are UTC. The event clock counts down from 60: "min 58" means the building opens when 58 minutes are left.</footer>
+      <footer data-i18n="planFooter">All times are UTC. The event clock counts down from 60: "min 58" means the building opens when 58 minutes are left.</footer>
     </div>
   </section>
 
-  <footer>Unofficial page of our alliances. Not affiliated with the game or its publisher.</footer>
+  <footer data-i18n="globalFooter">Unofficial page of our alliances. Not affiliated with the game or its publisher.</footer>
 </main>
 
 <!-- Settings you edit: links (config.js) and pictures (config-images.js). -->
 <script src="config.js"></script>
-<script src="config-images.js?v=20261130c"></script>
+<script src="config-images.js?v=20261201c"></script>
 <!-- The code, one file per theme. -->
-<script src="js/core.js?v=20261130c"></script>
-<script src="js/swordland.js?v=20261130c"></script>
-<script src="js/kvk.js?v=20261130c"></script>
-<script src="js/buffs.js?v=20261130c"></script>
-<script src="js/main.js?v=20261130c"></script>
+<!-- Languages: one file per language (texts), then the small engine. -->
+<script src="lang/en.js?v=20261201c"></script>
+<script src="lang/it.js?v=20261201c"></script>
+<script src="lang/es.js?v=20261201c"></script>
+<script src="lang/th.js?v=20261201c"></script>
+<script src="lang/zh.js?v=20261201c"></script>
+<script src="lang/ar.js?v=20261201c"></script>
+<script src="js/i18n.js?v=20261201c"></script>
+<script src="js/core.js?v=20261201c"></script>
+<script src="js/swordland.js?v=20261201c"></script>
+<script src="js/kvk.js?v=20261201c"></script>
+<script src="js/buffs.js?v=20261201c"></script>
+<script src="js/schedule.js?v=20261201c"></script>
+<script src="js/main.js?v=20261201c"></script>
 
 </body>
 </html>

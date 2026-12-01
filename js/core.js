@@ -8,12 +8,13 @@ if (typeof TEAMS_URL === 'undefined') window.TEAMS_URL = '';
 if (typeof TEAMS_URL_ICE === 'undefined') window.TEAMS_URL_ICE = '';   // ICE Swordland web app (new in config.js)
 if (!LINKS.swordlandIce) LINKS.swordlandIce = {};                       // ICE Swordland forms (new in config.js)
 if (typeof KVK_URL === 'undefined') window.KVK_URL = '';
+if (typeof SCHEDULE_URL === 'undefined') window.SCHEDULE_URL = '';   // VAL Schedule web app (new in config.js)
 
 /* Small helpers */
 function norm(s) { return String(s).toLowerCase().replace(/[^\p{L}\p{N}]/gu, ''); }   // names compared without case, spaces or symbols
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
-/* A list of big buttons that open a form. items = [{ key, name, note, go, cls }], links come from LINKS[event][key]. */
+/* A list of big buttons that open a form. items = [{ key, nameKey, noteKey, goKey, cls }] (texts come from lang/*.js); language tiles use { code, name, go } as they are (native names), links come from LINKS[event][key]. */
 function renderList(event, items) {
   const ul = document.getElementById('list-' + event);
   items.forEach(function (it) {
@@ -32,11 +33,11 @@ function renderList(event, items) {
       li.appendChild(a); ul.appendChild(li); return;
     }
     const left = document.createElement('span');
-    left.appendChild(document.createTextNode(it.name));
-    if (it.note) { const s = document.createElement('small'); s.textContent = it.note; left.appendChild(s); }
+    const nm = el('span', '', t(it.nameKey)); nm.setAttribute('data-i18n', it.nameKey); left.appendChild(nm);
+    if (it.noteKey) { const s = el('small', '', t(it.noteKey)); s.setAttribute('data-i18n', it.noteKey); left.appendChild(s); }
     const g = document.createElement('span');
     g.className = 'go';
-    g.textContent = url ? it.go : '…';
+    g.textContent = url ? t(it.goKey) : '…';
     a.appendChild(left); a.appendChild(g);
     li.appendChild(a); ul.appendChild(li);
   });
@@ -68,6 +69,14 @@ function applyImages(view) {
 
 /* Buttons that are a picture (ICE, VAL on the first page). The pictures come from IMAGES.buttons in config-images.js.
    A button without a picture there stays a normal text button. */
+function refreshButtonAlts() {   // after a language change the picture buttons get the new text as their alt/label
+  document.querySelectorAll('.imgbtn').forEach(function (b) {
+    const clone = b.cloneNode(true); const im = clone.querySelector('img.btnpic'); if (im) im.remove();
+    const text = clone.textContent.replace(/\s+/g, ' ').trim();
+    const img = b.querySelector('img.btnpic'); if (img) img.alt = text;
+    b.setAttribute('aria-label', text);
+  });
+}
 function applyButtonPictures() {
   const set = (typeof IMAGES !== 'undefined' && IMAGES && IMAGES.buttons) ? IMAGES.buttons : {};
   document.querySelectorAll('[data-picture]').forEach(function (b) {
