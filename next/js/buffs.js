@@ -4,9 +4,9 @@
 /* ---------------- Buffs Poll ---------------- */
 const ERRORS = {   // server error code -> text key in lang/*.js
   closed: 'err_closed', empty: 'err_empty', too_long: 'err_too_long', full: 'err_full', no_poll: 'err_no_poll',
-  bad_code: 'err_bad_code', locked: 'err_locked', no_code: 'err_no_code', server: 'err_server'
+  bad_code: 'err_bad_code', locked: 'err_locked', no_code: 'err_no_code', server: 'err_server', too_many: 'err_too_many'
 };
-function errText(code) { return t(ERRORS[code] || ERRORS.server); }
+function errText(code, vars) { return t(ERRORS[code] || ERRORS.server, vars); }
 let pollTimer = null;
 let leadCode = '';      // kept in memory only, never stored
 let dirty = false;      // leadership ticked something that is not saved yet
@@ -142,6 +142,7 @@ document.getElementById('lead-form').addEventListener('submit', function (e) {
       document.getElementById('lead-code').value = '';
       setMsg('lead-msg', '');
       leadUi(true);
+      loadPicks();
       if (current) renderVotes(current);
     } else {
       setMsg('lead-msg', errText(res && res.error), 'err');
@@ -149,7 +150,7 @@ document.getElementById('lead-form').addEventListener('submit', function (e) {
   }).catch(function () { setMsg('lead-msg', errText('server'), 'err'); }).then(function () { btn.disabled = !POLL_URL; });
 });
 document.getElementById('lead-lock').addEventListener('click', function () {
-  leadCode = ''; dirty = false; leadUi(false); setMsg('lead-msg', '');
+  leadCode = ''; dirty = false; picks = null; renderPicks(); leadUi(false); setMsg('lead-msg', '');
   if (current) renderVotes(current);
 });
 document.getElementById('lead-save').addEventListener('click', function () {
@@ -172,4 +173,35 @@ document.getElementById('lead-save').addEventListener('click', function () {
   }).catch(function () { setMsg('lead-msg', errText('server'), 'err'); }).then(function () { btn.disabled = false; });
 });
 
-LANG_HOOKS.push(function () { if (current) renderVotes(current); });
+/* Chosen players (3 in a normal week, 5 in a busy week): typed by leadership, saved in the "Buff Picks" tab, never sent to the public. */
+let picks = null;   // { limit, names } from the server, only while leadership mode is on
+function renderPicks() {
+  const box = document.getElementById('picks-inputs'); box.textContent = '';
+  if (!picks) { document.getElementById('picks-note').textContent = ''; return; }
+  document.getElementById('picks-note').textContent = t('picksNote', { n: picks.limit });
+  const old = picks.typed || picks.names;
+  for (let i = 0; i < picks.limit; i++) {
+    const inp = el('input'); inp.type = 'text'; inp.maxLength = 40; inp.autocomplete = 'off'; inp.autocapitalize = 'off'; inp.spellcheck = false;
+    inp.value = old[i] || ''; inp.placeholder = t('picksPlace', { n: i + 1 }); inp.setAttribute('aria-label', t('picksPlace', { n: i + 1 }));
+    box.appendChild(inp);
+  }
+}
+function loadPicks() {
+  pollCall({ action: 'picks', code: leadCode }).then(function (res) {
+    if (res && res.ok) { picks = { limit: res.limit, names: res.names }; renderPicks(); }
+    else setMsg('picks-msg', errText(res && res.error), 'err');
+  }).catch(function () { setMsg('picks-msg', errText('server'), 'err'); });
+}
+document.getElementById('picks-save').addEventListener('click', function () {
+  const btn = document.getElementById('picks-save');
+  const names = Array.prototype.map.call(document.querySelectorAll('#picks-inputs input'), function (i) { return i.value.trim(); }).filter(Boolean);
+  btn.disabled = true; setMsg('picks-msg', t('saving'));
+  pollCall({ action: 'savepicks', code: leadCode, names: JSON.stringify(names) }).then(function (res) {
+    if (res && res.ok) { picks = { limit: res.limit, names: res.names }; renderPicks(); setMsg('picks-msg', t('saved'), 'ok'); }
+    else setMsg('picks-msg', errText(res && res.error, { n: res && res.limit }), 'err');
+  }).catch(function () { setMsg('picks-msg', errText('server'), 'err'); }).then(function () { btn.disabled = !POLL_URL; });
+});
+LANG_HOOKS.push(function () {
+  if (current) renderVotes(current);
+  if (picks) { picks.typed = Array.prototype.map.call(document.querySelectorAll('#picks-inputs input'), function (i) { return i.value; }); renderPicks(); picks.typed = null; }
+});

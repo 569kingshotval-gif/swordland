@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kingshot Sign-up</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Arabic:wght@500;700&family=Noto+Sans+Thai:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap">
-<link rel="stylesheet" href="css/base.css?v=20261201a">
-<link rel="stylesheet" href="css/kvk.css?v=20261201a">
-<link rel="stylesheet" href="css/swordland.css?v=20261201a">
-<link rel="stylesheet" href="css/buffs.css?v=20261201a">
+<link rel="stylesheet" href="css/base.css?v=20261201c">
+<link rel="stylesheet" href="css/kvk.css?v=20261201c">
+<link rel="stylesheet" href="css/swordland.css?v=20261201c">
+<link rel="stylesheet" href="css/buffs.css?v=20261201c">
+<link rel="stylesheet" href="css/schedule.css?v=20261201c">
 </head>
 <body>
 
@@ -45,6 +46,7 @@
       <p class="sub" data-i18n="eventsSub">Choose what you need.</p>
     </header>
     <ul class="list">
+      <li id="li-schedule"><button class="btn" type="button" id="btn-schedule" data-picture="schedule"><span><span data-i18n="schedName">Schedule</span><small data-i18n="schedNote">What is planned this week</small></span><span class="go" data-i18n="chooseArrow">Choose →</span></button></li>
       <li id="li-buffs"><button class="btn" type="button" id="btn-buffs" data-picture="buffs"><span><span data-i18n="buffsName">Buffs Poll</span><small data-i18n="buffsNote">Vote for the weekly buff rotation</small></span><span class="go" data-i18n="chooseArrow">Choose →</span></button></li>
       <li id="li-swordland"><button class="btn" type="button" id="btn-swordland" data-picture="swordland"><span>Swordland<small data-i18n="swordlandNote">Sign-up forms and team plan</small></span><span class="go" data-i18n="chooseArrow">Choose →</span></button></li>
     </ul>
@@ -125,6 +127,47 @@
     <footer data-i18n="footerUtc">All event times are UTC.</footer>
   </section>
 
+  <section id="view-schedule" hidden>
+    <button class="back" type="button" id="back-schedule" data-i18n="back">← Back</button>
+    <header>
+      <h2 data-i18n="schedName">Schedule</h2>
+      <p class="sub" data-i18n="schedSub">Events of the week. All times are UTC.</p>
+    </header>
+    <p class="msg err" id="sch-msg" role="status" aria-live="polite" hidden></p>
+    <div class="seg" id="sch-weeks" role="tablist" aria-label="Week" data-i18n-attr="aria-label:ariaWeek"></div>
+    <div class="seg days" id="sch-days" role="tablist" aria-label="Day" dir="ltr" data-i18n-attr="aria-label:ariaDay"></div>
+    <h3 id="sch-dayhead"></h3>
+    <div id="sch-list"><p class="empty" data-i18n="loading">Loading…</p></div>
+    <div class="lead">
+      <button type="button" class="linkbtn" id="sch-lead-toggle" data-i18n="leadership">Leadership</button>
+      <form class="form" id="sch-lead-form" hidden autocomplete="off">
+        <label for="sch-lead-code" data-i18n="leadCode">Leadership code</label>
+        <input type="password" id="sch-lead-code" autocomplete="off">
+        <button class="btn center" type="submit" id="sch-lead-btn" data-i18n="unlock">Unlock</button>
+      </form>
+      <div class="form" id="sch-lead-on" hidden>
+        <p class="sub" data-i18n="schedLeadNote">Leadership mode. Add, change or delete events below.</p>
+        <form class="form" id="sch-form" autocomplete="off">
+          <h3 id="sch-form-title" data-i18n="schedEditTitle">Add or edit an event</h3>
+          <label for="sch-f-day" data-i18n="fDay">Day</label>
+          <select id="sch-f-day"></select>
+          <label for="sch-f-time" data-i18n="fTime">Time (UTC)</label>
+          <input type="text" id="sch-f-time" value="12:00" maxlength="5" placeholder="18:00" inputmode="numeric" autocomplete="off">
+          <label for="sch-f-title" data-i18n="fTitle">Title</label>
+          <input type="text" id="sch-f-title" maxlength="80" autocomplete="off">
+          <label for="sch-f-desc" data-i18n="fDesc">Description</label>
+          <textarea id="sch-f-desc" rows="3" maxlength="500"></textarea>
+          <label class="chk"><input type="checkbox" id="sch-f-repeat"> <span data-i18n="fRepeat">Repeats every week</span></label>
+          <button class="btn center" type="submit" id="sch-save" data-i18n="saveEvent">Save event</button>
+          <button class="linkbtn" type="button" id="sch-cancel" hidden data-i18n="cancelEdit">Cancel</button>
+          <p class="msg" id="sch-form-msg" role="status" aria-live="polite"></p>
+        </form>
+        <button class="linkbtn" type="button" id="sch-lead-lock" data-i18n="lockLead">Lock leadership mode</button>
+      </div>
+      <p class="msg" id="sch-lead-msg" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
   <section id="view-buffs" hidden>
     <button class="back" type="button" id="back-buffs" data-i18n="back">← Back</button>
     <header>
@@ -151,6 +194,13 @@
       <div class="form" id="lead-on" hidden>
         <p class="sub" data-i18n="leadMode">Leadership mode. Tick the players who travelled, then press Save.</p>
         <button class="btn center" type="button" id="lead-save" data-i18n="saveTravel">Save travel</button>
+        <div id="picks" class="picks">
+          <h3 data-i18n="picksTitle">Chosen players</h3>
+          <p class="sub" id="picks-note"></p>
+          <div id="picks-inputs"></div>
+          <button class="btn center" type="button" id="picks-save" data-i18n="savePicks">Save chosen players</button>
+          <p class="msg" id="picks-msg" role="status" aria-live="polite"></p>
+        </div>
         <button class="linkbtn" type="button" id="lead-lock" data-i18n="lockLead">Lock leadership mode</button>
       </div>
       <p class="msg" id="lead-msg" role="status" aria-live="polite"></p>
@@ -188,21 +238,22 @@
 
 <!-- Settings you edit: links (config.js) and pictures (config-images.js). -->
 <script src="config.js"></script>
-<script src="config-images.js?v=20261201a"></script>
+<script src="config-images.js?v=20261201c"></script>
 <!-- The code, one file per theme. -->
 <!-- Languages: one file per language (texts), then the small engine. -->
-<script src="lang/en.js?v=20261201a"></script>
-<script src="lang/it.js?v=20261201a"></script>
-<script src="lang/es.js?v=20261201a"></script>
-<script src="lang/th.js?v=20261201a"></script>
-<script src="lang/zh.js?v=20261201a"></script>
-<script src="lang/ar.js?v=20261201a"></script>
-<script src="js/i18n.js?v=20261201a"></script>
-<script src="js/core.js?v=20261201a"></script>
-<script src="js/swordland.js?v=20261201a"></script>
-<script src="js/kvk.js?v=20261201a"></script>
-<script src="js/buffs.js?v=20261201a"></script>
-<script src="js/main.js?v=20261201a"></script>
+<script src="lang/en.js?v=20261201c"></script>
+<script src="lang/it.js?v=20261201c"></script>
+<script src="lang/es.js?v=20261201c"></script>
+<script src="lang/th.js?v=20261201c"></script>
+<script src="lang/zh.js?v=20261201c"></script>
+<script src="lang/ar.js?v=20261201c"></script>
+<script src="js/i18n.js?v=20261201c"></script>
+<script src="js/core.js?v=20261201c"></script>
+<script src="js/swordland.js?v=20261201c"></script>
+<script src="js/kvk.js?v=20261201c"></script>
+<script src="js/buffs.js?v=20261201c"></script>
+<script src="js/schedule.js?v=20261201c"></script>
+<script src="js/main.js?v=20261201c"></script>
 
 </body>
 </html>

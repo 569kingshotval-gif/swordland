@@ -1,8 +1,8 @@
 /* main.js - which page is shown. Loaded last: it connects the parts (core, Swordland, KvK, Buffs). */
 
 /* Routes (kept in the address after #): ""=alliance, ice / val = events of that alliance,
-   ice-swordland, val-swordland, val-buffs = the forms and the poll. ICE has Swordland. VAL has Swordland and Buffs Poll. KvK is shared. */
-const ALLIANCES = { ice: { name: 'ICE', events: ['swordland'] }, val: { name: 'VAL', events: ['swordland', 'buffs'] } };
+   ice-swordland, val-swordland, val-buffs, val-schedule = the forms, the poll and the schedule. ICE has Swordland. VAL has Swordland, Buffs Poll and Schedule. KvK is shared. */
+const ALLIANCES = { ice: { name: 'ICE', events: ['swordland'] }, val: { name: 'VAL', events: ['swordland', 'buffs', 'schedule'] } };
 
 function setHash(h) { try { location.hash = h; } catch (err) { /* ignore */ } }
 
@@ -19,13 +19,16 @@ function route() {
   }
   document.body.setAttribute('data-view', view);
   applyImages(view);
-  ['home', 'events', 'kvk', 'swordland', 'plan', 'buffs'].forEach(function (v) {
+  ['home', 'events', 'kvk', 'swordland', 'plan', 'buffs', 'schedule'].forEach(function (v) {
     document.getElementById('view-' + v).hidden = (v !== view);
   });
   if (al && al.events.length) {
     document.getElementById('events-title').textContent = al.name;
     document.getElementById('li-swordland').hidden = al.events.indexOf('swordland') === -1;
     document.getElementById('li-buffs').hidden = al.events.indexOf('buffs') === -1;
+    document.getElementById('li-schedule').hidden = al.events.indexOf('schedule') === -1;
+    document.getElementById('btn-schedule').setAttribute('data-go', parts[0] + '-schedule');
+    document.getElementById('back-schedule').setAttribute('data-go', parts[0]);
     document.getElementById('btn-swordland').setAttribute('data-go', parts[0] + '-swordland');
     document.getElementById('btn-buffs').setAttribute('data-go', parts[0] + '-buffs');
     document.getElementById('back-buffs').setAttribute('data-go', parts[0]);
@@ -34,6 +37,7 @@ function route() {
     document.getElementById('back-plan').setAttribute('data-go', parts[0] + '-swordland');
   }
   if (view === 'buffs') startPoll(); else { stopPoll(); }
+  if (view === 'schedule') startSchedule(); else stopSchedule();
   if (view === 'swordland' || view === 'plan') { setSwordlandAlliance(parts[0]); startTeams(); } else stopTeams();
   if (view === 'kvk') startKvk(); else stopKvk();
 }

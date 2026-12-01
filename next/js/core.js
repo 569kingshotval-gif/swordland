@@ -8,6 +8,7 @@ if (typeof TEAMS_URL === 'undefined') window.TEAMS_URL = '';
 if (typeof TEAMS_URL_ICE === 'undefined') window.TEAMS_URL_ICE = '';   // ICE Swordland web app (new in config.js)
 if (!LINKS.swordlandIce) LINKS.swordlandIce = {};                       // ICE Swordland forms (new in config.js)
 if (typeof KVK_URL === 'undefined') window.KVK_URL = '';
+if (typeof SCHEDULE_URL === 'undefined') window.SCHEDULE_URL = '';   // VAL Schedule web app (new in config.js)
 
 /* Small helpers */
 function norm(s) { return String(s).toLowerCase().replace(/[^\p{L}\p{N}]/gu, ''); }   // names compared without case, spaces or symbols

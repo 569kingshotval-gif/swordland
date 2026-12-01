@@ -5,3 +5,8 @@
 .linkbtn { background: none; border: 0; padding: 4px 0; color: var(--muted); font: inherit; font-size: 0.85rem; text-decoration: underline; cursor: pointer; justify-self: start; }
 .linkbtn:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .lead { display: grid; gap: 10px; }
+
+/* Chosen players (leadership mode only) */
+.picks { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+.picks h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.picks input[type="text"] { display: block; width: 100%; margin: 0 0 8px; }

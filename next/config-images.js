@@ -22,7 +22,7 @@ const IMAGES = {
   default: { file: 'images/kingshot.jpg', ratio: '2172 / 724' },
   kvk:     { file: 'images/kvk-page.jpg', ratio: '2292 / 448' },   // the KvK button picture without the "Open" button
 
-  buttons: { 'kvk-troops': 'images/btn-kvk-troops.jpg', 'kvk-availability': 'images/btn-kvk-availability.jpg', swordland: 'images/btn-swordland.jpg', buffs: 'images/btn-buffs.jpg', kvk: 'images/btn-kvk.jpg', ice: 'images/btn-ice.jpg', val: 'images/btn-val.jpg' },
+  buttons: { 'kvk-troops': 'images/btn-kvk-troops.jpg', 'kvk-availability': 'images/btn-kvk-availability.jpg', swordland: 'images/btn-swordland.jpg', buffs: 'images/btn-buffs.jpg', schedule: 'images/btn-schedule.jpg', kvk: 'images/btn-kvk.jpg', ice: 'images/btn-ice.jpg', val: 'images/btn-val.jpg' },
 
   // home:      'images/....jpg',
   // events:    'images/....jpg',
