@@ -39,3 +39,22 @@ Same pages as VAL, with the forms in English, Chinese and Thai. In your own `con
     const TEAMS_URL_ICE = 'https://script.google.com/macros/s/…/exec';   // web app of the ICE Swordland sheet
 
 Routes: `#ice` (ICE menu), `#ice-swordland`, `#ice-swordland-plan`.
+
+
+## Languages (new)
+
+The site has a language bar at the top of every page: English, Italiano, Español, ไทย, 中文, العراقية (right-to-left).
+A player picks once; it is remembered on that phone and applies to all pages. First visit: the phone's language is used, otherwise English.
+A link can force a language: `index.html?lang=th`.
+
+| To change... | Edit |
+|---|---|
+| A text in one language | `lang/xx.js` (en, it, es, th, zh, ar) - find the key, change the text |
+| Add a text | add the same key to ALL six files (English is used if one is missing) |
+| The language engine | `js/i18n.js` |
+
+Notes:
+- `{n}`, `{name}` and similar in a text are filled in by the site - keep them as they are.
+- The picture buttons (KvK, ICE, VAL, Swordland, Buffs...) are images, so their words do not change. Names of people, legions' types and buildings come from your Google Sheets as written there.
+- The Thai, Chinese and Iraqi Arabic texts were written by me: please ask a native speaker of each to read them once and send corrections.
+- Upload the new `lang/` folder with everything else. Keep your own `config.js`.

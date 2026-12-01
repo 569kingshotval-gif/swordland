@@ -2,17 +2,11 @@
    Data comes from the Buffs Poll web app (POLL_URL in config.js). */
 
 /* ---------------- Buffs Poll ---------------- */
-const ERRORS = {
-  closed: 'Voting is closed. It opens again on Monday at 00:00 UTC.',
-  empty: 'Write your in-game name first.',
-  too_long: 'That name is too long (40 characters at most).',
-  full: 'All the votes are taken. Voting is full.',
-  no_poll: 'The poll is not ready yet. Ask leadership.',
-  bad_code: 'Wrong code.',
-  locked: 'Too many wrong codes. Try again in 10 minutes.',
-  no_code: 'Leadership code is not set yet.',
-  server: 'Something went wrong. Try again in a moment.'
+const ERRORS = {   // server error code -> text key in lang/*.js
+  closed: 'err_closed', empty: 'err_empty', too_long: 'err_too_long', full: 'err_full', no_poll: 'err_no_poll',
+  bad_code: 'err_bad_code', locked: 'err_locked', no_code: 'err_no_code', server: 'err_server'
 };
+function errText(code) { return t(ERRORS[code] || ERRORS.server); }
 let pollTimer = null;
 let leadCode = '';      // kept in memory only, never stored
 let dirty = false;      // leadership ticked something that is not saved yet
@@ -39,8 +33,8 @@ function applyOpen(res) {
   const full = !closed && res.full === true;
   document.getElementById('vote-btn').disabled = closed || full || !POLL_URL;
   document.getElementById('vote-name').disabled = closed || full;
-  if (closed) { setMsg('vote-msg', ERRORS.closed, 'err'); stateShown = true; }
-  else if (full) { setMsg('vote-msg', 'All ' + res.limit + ' votes are taken. Voting is full.', 'warn'); stateShown = true; }
+  if (closed) { setMsg('vote-msg', errText('closed'), 'err'); stateShown = true; }
+  else if (full) { setMsg('vote-msg', t('votesFull', { n: res.limit }), 'warn'); stateShown = true; }
   else if (stateShown) { setMsg('vote-msg', ''); stateShown = false; }
 }
 
@@ -54,18 +48,18 @@ function renderVotes(res) {
     document.getElementById('vote-btn').disabled = true;
     document.getElementById('vote-name').disabled = true;
     const p = document.createElement('p'); p.className = 'empty';
-    p.textContent = !POLL_URL ? 'The poll is not set up yet.'
-      : (res && res.ok ? 'The poll address in config.js is not the Buffs Poll web app. Leadership: check POLL_URL.' : 'Could not load the poll. Try again in a moment.');
+    p.textContent = !POLL_URL ? t('pollNotSet')
+      : (res && res.ok ? t('pollWrongUrl') : t('pollFail'));
     box.appendChild(p); return;
   }
   current = res;
   dirty = false;
   applyOpen(res);
-  count.textContent = res.limit ? res.count + ' / ' + res.limit + ' votes' : res.count + (res.count === 1 ? ' vote' : ' votes');
+  count.textContent = res.limit ? t('votesOf', { n: res.count, m: res.limit }) : (res.count === 1 ? t('votes1') : t('votesN', { n: res.count }));
   if (!res.names.length) {
-    const p = document.createElement('p'); p.className = 'empty'; p.textContent = 'No votes yet. Be the first.'; box.appendChild(p); return;
+    const p = document.createElement('p'); p.className = 'empty'; p.textContent = t('noVotes'); box.appendChild(p); return;
   }
-  const t = document.createElement('table');
+  const tbl = document.createElement('table');
   res.names.forEach(function (n, i) {
     const tr = document.createElement('tr');
     const a = document.createElement('td'); a.className = 'n'; a.textContent = String(i + 1);
@@ -75,14 +69,14 @@ function renderVotes(res) {
       const lab = document.createElement('label'); lab.className = 'chk';
       const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = !!n.travel; cb.setAttribute('data-name', n.name);
       cb.addEventListener('change', function () { dirty = true; });
-      lab.appendChild(cb); lab.appendChild(document.createTextNode('Travelled'));
+      lab.appendChild(cb); lab.appendChild(document.createTextNode(t('travelled')));
       c.appendChild(lab);
     } else if (n.travel) {
-      const tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = '✓ Travelled'; c.appendChild(tag);
+      const tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = t('travelledTag'); c.appendChild(tag);
     }
-    tr.appendChild(a); tr.appendChild(b); tr.appendChild(c); t.appendChild(tr);
+    tr.appendChild(a); tr.appendChild(b); tr.appendChild(c); tbl.appendChild(tr);
   });
-  box.appendChild(t);
+  box.appendChild(tbl);
 }
 
 function loadVotes() {
@@ -92,7 +86,7 @@ function loadVotes() {
 function startPoll() {
   if (pollTimer) return;
   if (!current) { document.getElementById('vote-btn').disabled = true; document.getElementById('vote-name').disabled = true; }   // closed until the server answers
-  if (!POLL_URL) { setMsg('vote-msg', 'The poll is not set up yet.', 'err'); document.getElementById('vote-btn').disabled = true; }
+  if (!POLL_URL) { setMsg('vote-msg', t('pollNotSet'), 'err'); document.getElementById('vote-btn').disabled = true; }
   loadVotes();
   pollTimer = setInterval(loadVotes, 30000);
 }
@@ -103,26 +97,26 @@ document.getElementById('vote-form').addEventListener('submit', function (e) {
   const input = document.getElementById('vote-name');
   const btn = document.getElementById('vote-btn');
   const name = input.value.trim();
-  if (!name) { setMsg('vote-msg', ERRORS.empty, 'err'); return; }
-  btn.disabled = true; setMsg('vote-msg', 'Sending…');
+  if (!name) { setMsg('vote-msg', errText('empty'), 'err'); return; }
+  btn.disabled = true; setMsg('vote-msg', t('sending'));
   pollCall({ action: 'vote', name: name }).then(function (res) {
     if (res && res.ok) {
       if (!res.duplicate) input.value = '';
       if (!dirty) renderVotes(res);
-      const saved = res.duplicate ? name + ' had already voted.' : 'Vote saved for ' + name + '.';
-      const last = res.full && res.open !== false ? ' All ' + res.limit + ' votes are taken. Voting is full.' : '';
-      setMsg('vote-msg', res.duplicate ? saved : saved + (last || ' Thank you!'), last ? 'warn' : 'ok');
+      const saved = res.duplicate ? t('alreadyVoted', { name: name }) : t('voteSaved', { name: name });
+      const last = res.full && res.open !== false ? ' ' + t('votesFull', { n: res.limit }) : '';
+      setMsg('vote-msg', res.duplicate ? saved : saved + (last || t('thanks')), last ? 'warn' : 'ok');
     } else if (res && res.error === 'not_eligible') {
-      setMsg('vote-msg', 'Warning: ' + name + ' is not eligible to receive buffs this week due to having received last week.', 'warn');
+      setMsg('vote-msg', t('notEligible', { name: name }), 'warn');
     } else if (res && res.error === 'closed') {
       applyOpen({ open: false });
     } else if (res && res.error === 'full') {
       applyOpen({ open: true, full: true, limit: res.limit });
       loadVotes();
     } else {
-      setMsg('vote-msg', ERRORS[res && res.error] || ERRORS.server, 'err');
+      setMsg('vote-msg', errText(res && res.error), 'err');
     }
-  }).catch(function () { setMsg('vote-msg', ERRORS.server, 'err'); }).then(function () { btn.disabled = !POLL_URL || !!(current && (current.open === false || current.full)); });
+  }).catch(function () { setMsg('vote-msg', errText('server'), 'err'); }).then(function () { btn.disabled = !POLL_URL || !!(current && (current.open === false || current.full)); });
 });
 
 /* Leadership: unlock with the code, tick who travelled, save. The code is checked by the script, not by this page. */
@@ -141,7 +135,7 @@ document.getElementById('lead-form').addEventListener('submit', function (e) {
   const code = document.getElementById('lead-code').value;
   const btn = document.getElementById('lead-btn');
   if (!code) return;
-  btn.disabled = true; setMsg('lead-msg', 'Checking…');
+  btn.disabled = true; setMsg('lead-msg', t('checking'));
   pollCall({ action: 'check', code: code }).then(function (res) {
     if (res && res.ok) {
       leadCode = code;
@@ -150,9 +144,9 @@ document.getElementById('lead-form').addEventListener('submit', function (e) {
       leadUi(true);
       if (current) renderVotes(current);
     } else {
-      setMsg('lead-msg', ERRORS[res && res.error] || ERRORS.server, 'err');
+      setMsg('lead-msg', errText(res && res.error), 'err');
     }
-  }).catch(function () { setMsg('lead-msg', ERRORS.server, 'err'); }).then(function () { btn.disabled = !POLL_URL; });
+  }).catch(function () { setMsg('lead-msg', errText('server'), 'err'); }).then(function () { btn.disabled = !POLL_URL; });
 });
 document.getElementById('lead-lock').addEventListener('click', function () {
   leadCode = ''; dirty = false; leadUi(false); setMsg('lead-msg', '');
@@ -167,13 +161,15 @@ document.getElementById('lead-save').addEventListener('click', function () {
     if (cb.checked && !was) yes.push(n);
     if (!cb.checked && was) no.push(n);
   });
-  if (!yes.length && !no.length) { setMsg('lead-msg', 'Nothing changed.'); return; }
-  btn.disabled = true; setMsg('lead-msg', 'Saving…');
+  if (!yes.length && !no.length) { setMsg('lead-msg', t('nothingChanged')); return; }
+  btn.disabled = true; setMsg('lead-msg', t('saving'));
   pollCall({ action: 'travel', code: leadCode, yes: JSON.stringify(yes), no: JSON.stringify(no) }).then(function (res) {
-    if (res && res.ok) { setMsg('lead-msg', 'Saved.', 'ok'); renderVotes(res); }
+    if (res && res.ok) { setMsg('lead-msg', t('saved'), 'ok'); renderVotes(res); }
     else {
-      setMsg('lead-msg', ERRORS[res && res.error] || ERRORS.server, 'err');
+      setMsg('lead-msg', errText(res && res.error), 'err');
       if (res && (res.error === 'bad_code' || res.error === 'locked' || res.error === 'no_code')) { leadCode = ''; dirty = false; leadUi(false); if (current) renderVotes(current); }
     }
-  }).catch(function () { setMsg('lead-msg', ERRORS.server, 'err'); }).then(function () { btn.disabled = false; });
+  }).catch(function () { setMsg('lead-msg', errText('server'), 'err'); }).then(function () { btn.disabled = false; });
 });
+
+LANG_HOOKS.push(function () { if (current) renderVotes(current); });

@@ -44,6 +44,8 @@ document.addEventListener('click', function (e) {
   route();
 });
 window.addEventListener('hashchange', route);
+setLang(LANG, false);   // texts in the chosen language (remembered from the last visit)
 route();
 applyButtonPictures();
+LANG_HOOKS.push(function () { refreshButtonAlts(); });
 if (window.CONFIG_MISSING) document.getElementById('cfg-warn').hidden = false;
