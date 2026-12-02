@@ -2,7 +2,7 @@
 
 /* Routes (kept in the address after #): ""=alliance, ice / val = events of that alliance,
    ice-swordland, val-swordland, val-buffs, val-schedule = the forms, the poll and the schedule. ICE has Swordland. VAL has Swordland, Buffs Poll and Schedule. KvK is shared. */
-const ALLIANCES = { ice: { name: 'ICE', events: ['swordland'] }, val: { name: 'VAL', events: ['swordland', 'buffs', 'schedule'] } };
+const ALLIANCES = { ice: { name: 'ICE', events: ['swordland'] }, val: { name: 'VAL', events: ['swordland', 'buffs', 'schedule', 'tri', 'guide'] } };
 
 function setHash(h) { try { location.hash = h; } catch (err) { /* ignore */ } }
 
@@ -27,6 +27,8 @@ function route() {
     document.getElementById('li-swordland').hidden = al.events.indexOf('swordland') === -1;
     document.getElementById('li-buffs').hidden = al.events.indexOf('buffs') === -1;
     document.getElementById('li-schedule').hidden = al.events.indexOf('schedule') === -1;
+    document.getElementById('li-tri').hidden = al.events.indexOf('tri') === -1;
+    document.getElementById('li-guide').hidden = al.events.indexOf('guide') === -1;
     document.getElementById('btn-schedule').setAttribute('data-go', parts[0] + '-schedule');
     document.getElementById('back-schedule').setAttribute('data-go', parts[0]);
     document.getElementById('btn-swordland').setAttribute('data-go', parts[0] + '-swordland');

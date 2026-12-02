@@ -200,5 +200,10 @@ I18N_LANG.es={
  "err_empty_title": "Escribe un título.",
  "err_bad_week": "Esa semana no es válida.",
  "err_not_found": "Ese evento ya no existe. Se actualizó la lista.",
- "err_sfull": "El horario está lleno (500 eventos). Elimina primero los eventos antiguos."
+ "err_sfull": "El horario está lleno (500 eventos). Elimina primero los eventos antiguos.",
+ "wipLabel": "En construcción",
+ "triName": "Tri Alliance Clash",
+ "triNote": "Reglas próximamente",
+ "guideName": "Guía del juego",
+ "guideNote": "Próximamente"
 };

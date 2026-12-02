@@ -200,5 +200,10 @@ I18N_LANG.zh={
  "err_empty_title": "请填写标题。",
  "err_bad_week": "这一周无效。",
  "err_not_found": "该活动已不存在。列表已刷新。",
- "err_sfull": "日程已满（500 个活动）。请先删除旧活动。"
+ "err_sfull": "日程已满（500 个活动）。请先删除旧活动。",
+ "wipLabel": "制作中",
+ "triName": "Tri Alliance Clash",
+ "triNote": "规则即将公布",
+ "guideName": "游戏指南",
+ "guideNote": "即将推出"
 };

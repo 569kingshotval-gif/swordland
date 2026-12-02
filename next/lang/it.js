@@ -200,5 +200,10 @@ I18N_LANG.it={
  "err_empty_title": "Scrivi un titolo.",
  "err_bad_week": "Quella settimana non è valida.",
  "err_not_found": "Quell'evento non esiste più. L'elenco è stato aggiornato.",
- "err_sfull": "Il programma è pieno (500 eventi). Elimina prima i vecchi eventi."
+ "err_sfull": "Il programma è pieno (500 eventi). Elimina prima i vecchi eventi.",
+ "wipLabel": "In lavorazione",
+ "triName": "Tri Alliance Clash",
+ "triNote": "Regole in arrivo",
+ "guideName": "Guida al gioco",
+ "guideNote": "In arrivo"
 };

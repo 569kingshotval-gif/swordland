@@ -102,10 +102,10 @@ footer { color: var(--muted); font-size: 0.85rem; line-height: 1.5; }
 .btn.imgbtn:hover { background: none; transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,.3); }
 .btn.imgbtn > :not(img) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .btnpic { display: block; width: 100%; height: auto; }
-.btn.imgbtn[aria-disabled="true"] { border: 0; cursor: not-allowed; box-shadow: none; }
+.btn.imgbtn[aria-disabled="true"] { border: 0; cursor: not-allowed; box-shadow: none; width: 100%; box-sizing: border-box; margin: 0; transform: none; }
 .btn.imgbtn[aria-disabled="true"] .btnpic { filter: grayscale(.6) brightness(.85); }
-.btn.imgbtn.wip::after {   /* "work in progress" label over the picture */
-  content: "Work in progress"; position: absolute; inset: 6px 6px auto auto; padding: 3px 8px; border-radius: 6px;
+.btn.imgbtn.wip::after {  /* the words come from data-wip (translated) */   /* "work in progress" label over the picture */
+  content: attr(data-wip); position: absolute; inset: 6px 6px auto auto; padding: 3px 8px; border-radius: 6px;
   background: rgba(0,0,0,.78); color: #ffd75a; font-size: .68rem; font-weight: 700; line-height: 1.2;
 }
 @media (prefers-reduced-motion: reduce) { .btn.imgbtn { transition: none; } }

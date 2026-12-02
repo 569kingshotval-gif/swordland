@@ -200,5 +200,10 @@ I18N_LANG.de={
  "err_empty_title": "Schreibe einen Titel.",
  "err_bad_week": "Diese Woche ist ungültig.",
  "err_not_found": "Dieses Event gibt es nicht mehr. Die Liste wurde aktualisiert.",
- "err_sfull": "Der Zeitplan ist voll (500 Events). Lösche zuerst alte Events."
+ "err_sfull": "Der Zeitplan ist voll (500 Events). Lösche zuerst alte Events.",
+ "wipLabel": "In Arbeit",
+ "triName": "Tri Alliance Clash",
+ "triNote": "Regeln folgen bald",
+ "guideName": "Spielanleitung",
+ "guideNote": "Bald verfügbar"
 };

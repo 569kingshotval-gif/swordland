@@ -200,5 +200,10 @@ I18N_LANG.en={
  "err_empty_title": "Write a title.",
  "err_bad_week": "That week is not valid.",
  "err_not_found": "That event no longer exists. The list was refreshed.",
- "err_sfull": "The schedule is full (500 events). Delete old events first."
+ "err_sfull": "The schedule is full (500 events). Delete old events first.",
+ "wipLabel": "Work in progress",
+ "triName": "Tri Alliance Clash",
+ "triNote": "Rules coming soon",
+ "guideName": "Game Guide",
+ "guideNote": "Coming soon"
 };
