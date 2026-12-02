@@ -43,14 +43,14 @@ Routes: `#ice` (ICE menu), `#ice-swordland`, `#ice-swordland-plan`.
 
 ## Languages (new)
 
-The site has a language bar at the top of every page: English, Italiano, Español, ไทย, 中文, العراقية (right-to-left).
+The site has a language bar at the top of every page: English, Italiano, Español, Deutsch, ไทย, 中文, العراقية (right-to-left).
 A player picks once; it is remembered on that phone and applies to all pages. First visit: the phone's language is used, otherwise English.
 A link can force a language: `index.html?lang=th`.
 
 | To change... | Edit |
 |---|---|
-| A text in one language | `lang/xx.js` (en, it, es, th, zh, ar) - find the key, change the text |
-| Add a text | add the same key to ALL six files (English is used if one is missing) |
+| A text in one language | `lang/xx.js` (en, it, es, de, th, zh, ar) - find the key, change the text |
+| Add a text | add the same key to ALL seven files (English is used if one is missing) |
 | The language engine | `js/i18n.js` |
 
 Notes:

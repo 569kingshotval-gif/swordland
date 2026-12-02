@@ -1,7 +1,7 @@
 /* i18n.js - languages. The player picks a language once (buttons at the top of every page);
    it is remembered on this phone and applies to all pages. Texts live in lang/xx.js (I18N_LANG.xx = {key: text}).
    A missing text in a language falls back to English, so the site never shows an empty label. */
-const LANGS = ['en', 'it', 'es', 'th', 'zh', 'ar'];
+const LANGS = ['en', 'it', 'es', 'de', 'th', 'zh', 'ar'];
 const RTL_LANGS = ['ar'];
 let LANG = 'en';
 const LANG_HOOKS = [];   // functions that redraw dynamic parts after a language change (each part registers its own)
