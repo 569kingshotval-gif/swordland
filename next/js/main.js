@@ -14,12 +14,12 @@ function route() {
   if (parts[0] === 'kvk' || parts[1] === 'kvk') view = 'kvk';   // KvK is shared by both alliances (old links ice-kvk / val-kvk still work)
   else if (al && al.events.length) {
     view = 'events';
-    if (parts[1] && al.events.indexOf(parts[1]) !== -1) view = parts[1];
+    if (parts[1] && al.events.indexOf(parts[1]) !== -1 && parts[1] !== 'tri') view = parts[1];
     if (view === 'swordland' && parts[2] === 'plan') view = 'plan';
   }
   document.body.setAttribute('data-view', view);
   applyImages(view);
-  ['home', 'events', 'kvk', 'swordland', 'plan', 'buffs', 'schedule'].forEach(function (v) {
+  ['home', 'events', 'kvk', 'swordland', 'plan', 'buffs', 'schedule', 'guide'].forEach(function (v) {
     document.getElementById('view-' + v).hidden = (v !== view);
   });
   if (al && al.events.length) {
@@ -29,6 +29,7 @@ function route() {
     document.getElementById('li-schedule').hidden = al.events.indexOf('schedule') === -1;
     document.getElementById('li-tri').hidden = al.events.indexOf('tri') === -1;
     document.getElementById('li-guide').hidden = al.events.indexOf('guide') === -1;
+    document.getElementById('btn-guide').setAttribute('data-go', parts[0] + '-guide');
     document.getElementById('btn-schedule').setAttribute('data-go', parts[0] + '-schedule');
     document.getElementById('back-schedule').setAttribute('data-go', parts[0]);
     document.getElementById('btn-swordland').setAttribute('data-go', parts[0] + '-swordland');
@@ -39,6 +40,7 @@ function route() {
     document.getElementById('back-plan').setAttribute('data-go', parts[0] + '-swordland');
   }
   if (view === 'buffs') startPoll(); else { stopPoll(); }
+  if (view === 'guide') startGuide();
   if (view === 'schedule') startSchedule(); else stopSchedule();
   if (view === 'swordland' || view === 'plan') { setSwordlandAlliance(parts[0]); startTeams(); } else stopTeams();
   if (view === 'kvk') startKvk(); else stopKvk();
@@ -50,6 +52,7 @@ document.addEventListener('click', function (e) {
   route();
 });
 window.addEventListener('hashchange', route);
+initGuide();
 setLang(LANG, false);   // texts in the chosen language (remembered from the last visit)
 route();
 applyButtonPictures();
