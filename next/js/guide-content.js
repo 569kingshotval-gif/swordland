@@ -19,7 +19,11 @@ const GUIDE = [
       { t: 'p', x: 'Essential for high scores. It gives:' },
       { t: 'cards', c: [{ h: 'Flat deployment', big: '+30,000' }, { h: 'Alliance rally capacity', big: '+300,000' }, { h: 'Global Squad ATK', big: '+15%' }, { h: 'Personal Bear Hunt points', big: '+30%' }] } ] },
     { title: 'Hero lineups (Gen 6 meta)', blocks: [
-      { t: 'cards', c: [{ h: 'Rally Leader · Spenders', s: 'Amadeus + Petra + Yang' }, { h: 'Rally Leader · F2P / low spenders', s: 'Zoe + Petra + Rosa (or Mia)' }] },
+      { t: 'cards', c: [{ h: 'Rally Leader · Spenders', s: 'Amadeus + Petra + Yang' }, { h: 'Rally Leader · F2P / low spenders', s: 'Zoe + Petra + Rosa' }] },
+      { t: 'p', x: '**Top joiner lead heroes:**' },
+      { t: 'pills', p: ['Chenko', 'Yeonwoo', 'Amane', 'Amadeus', 'Hilde'] } ] } 
+   { title: 'Hero lineups (Gen 7 meta)', blocks: [
+      { t: 'cards', c: [{ h: 'Rally Leader · Spenders', s: 'Amadeus + Ava + Yang' }, { h: 'Rally Leader · F2P / low spenders', s: 'Zoe + Ava + Yang' }] },
       { t: 'p', x: '**Top joiner lead heroes:**' },
       { t: 'pills', p: ['Chenko', 'Yeonwoo', 'Amane', 'Amadeus', 'Hilde'] } ] } ] },
  { id: 3, ic: '⚔️', status: 'wip' }, { id: 4, ic: '🗡️', status: 'live', short: '**30 vs 30**, 1 hour. No permanent troop deaths: unlimited hospital with free speedups.',
