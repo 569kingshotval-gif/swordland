@@ -175,35 +175,44 @@ document.getElementById('lead-save').addEventListener('click', function () {
 
 /* Chosen players (3 in a normal week, 5 in a busy week): typed by leadership, saved in the "Buff Picks" tab, never sent to the public. */
 let picks = null;   // { limit, names } from the server, only while leadership mode is on
+function readPickRows() {   // what is typed and ticked now: [{name, travel}]
+  return Array.prototype.map.call(document.querySelectorAll('#picks-inputs .pickrow'), function (row) {
+    return { name: row.querySelector('input[type="text"]').value, travel: row.querySelector('input[type="checkbox"]').checked };
+  });
+}
 function renderPicks() {
   const box = document.getElementById('picks-inputs'); box.textContent = '';
   if (!picks) { document.getElementById('picks-note').textContent = ''; return; }
   document.getElementById('picks-note').textContent = t('picksNote', { n: picks.limit });
-  const old = picks.typed || picks.names;
+  const old = picks.typed || picks.items;
   for (let i = 0; i < picks.limit; i++) {
+    const row = el('div'); row.className = 'pickrow';
     const inp = el('input'); inp.type = 'text'; inp.maxLength = 40; inp.autocomplete = 'off'; inp.autocapitalize = 'off'; inp.spellcheck = false;
-    inp.value = old[i] || ''; inp.placeholder = t('picksPlace', { n: i + 1 }); inp.setAttribute('aria-label', t('picksPlace', { n: i + 1 }));
-    box.appendChild(inp);
+    inp.value = (old[i] && old[i].name) || ''; inp.placeholder = t('picksPlace', { n: i + 1 }); inp.setAttribute('aria-label', t('picksPlace', { n: i + 1 }));
+    const lab = el('label'); lab.className = 'chk';
+    const cb = el('input'); cb.type = 'checkbox'; cb.checked = !!(old[i] && old[i].travel);
+    lab.appendChild(cb); lab.appendChild(document.createTextNode(t('travelled')));
+    row.appendChild(inp); row.appendChild(lab); box.appendChild(row);
   }
 }
 function loadPicks() {
   pollCall({ action: 'picks', code: leadCode }).then(function (res) {
-    if (res && res.ok && res.picks === true) { picks = { limit: res.limit, names: res.names }; renderPicks(); }
+    if (res && res.ok && res.picks === true && res.items) { picks = { limit: res.limit, items: res.items }; renderPicks(); }
     else if (res && res.ok) setMsg('picks-msg', errText('old_script'), 'err');
     else setMsg('picks-msg', errText(res && res.error), 'err');
   }).catch(function () { setMsg('picks-msg', errText('server'), 'err'); });
 }
 document.getElementById('picks-save').addEventListener('click', function () {
   const btn = document.getElementById('picks-save');
-  const names = Array.prototype.map.call(document.querySelectorAll('#picks-inputs input'), function (i) { return i.value.trim(); }).filter(Boolean);
+  const names = readPickRows().map(function (x) { return { name: x.name.trim(), travel: x.travel }; }).filter(function (x) { return x.name; });
   btn.disabled = true; setMsg('picks-msg', t('saving'));
   pollCall({ action: 'savepicks', code: leadCode, names: JSON.stringify(names) }).then(function (res) {
-    if (res && res.ok && res.picks === true) { picks = { limit: res.limit, names: res.names }; renderPicks(); setMsg('picks-msg', t('saved'), 'ok'); }
+    if (res && res.ok && res.picks === true && res.items) { picks = { limit: res.limit, items: res.items }; renderPicks(); setMsg('picks-msg', t('saved'), 'ok'); }
     else if (res && res.ok) setMsg('picks-msg', errText('old_script'), 'err');
     else setMsg('picks-msg', errText(res && res.error, { n: res && res.limit }), 'err');
   }).catch(function () { setMsg('picks-msg', errText('server'), 'err'); }).then(function () { btn.disabled = !POLL_URL; });
 });
 LANG_HOOKS.push(function () {
   if (current) renderVotes(current);
-  if (picks) { picks.typed = Array.prototype.map.call(document.querySelectorAll('#picks-inputs input'), function (i) { return i.value; }); renderPicks(); picks.typed = null; }
+  if (picks) { picks.typed = readPickRows(); renderPicks(); picks.typed = null; }
 });

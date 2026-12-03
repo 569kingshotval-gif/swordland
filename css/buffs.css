@@ -10,3 +10,7 @@
 .picks { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
 .picks h3 { margin: 0 0 6px; font-size: 1.05rem; }
 .picks input[type="text"] { display: block; width: 100%; margin: 0 0 8px; }
+.picks .pickrow { margin: 0 0 10px; }
+.picks .pickrow input[type="text"] { margin: 0 0 4px; }
+.picks .pickrow label.chk { display: inline-flex; gap: 8px; align-items: center; font-weight: 400; min-height: 36px; }
+.picks .pickrow input[type="checkbox"] { width: 24px; height: 24px; accent-color: var(--accent); }
