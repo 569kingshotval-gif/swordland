@@ -43,14 +43,14 @@ Routes: `#ice` (ICE menu), `#ice-swordland`, `#ice-swordland-plan`.
 
 ## Languages (new)
 
-The site has a language bar at the top of every page: English, Italiano, Español, ไทย, 中文, العراقية (right-to-left).
+The site has a language bar at the top of every page: English, Italiano, Español, Deutsch, ไทย, 中文, العراقية (right-to-left).
 A player picks once; it is remembered on that phone and applies to all pages. First visit: the phone's language is used, otherwise English.
 A link can force a language: `index.html?lang=th`.
 
 | To change... | Edit |
 |---|---|
-| A text in one language | `lang/xx.js` (en, it, es, th, zh, ar) - find the key, change the text |
-| Add a text | add the same key to ALL six files (English is used if one is missing) |
+| A text in one language | `lang/xx.js` (en, it, es, de, th, zh, ar) - find the key, change the text |
+| Add a text | add the same key to ALL seven files (English is used if one is missing) |
 | The language engine | `js/i18n.js` |
 
 Notes:
@@ -76,3 +76,8 @@ Add this line to YOUR `config.js` (the address of the Schedule web app):
 
 Without it the page shows "The schedule is not set up yet" and nothing else breaks.
 Event titles and descriptions are shown exactly as leadership writes them (they are not translated).
+
+## Game Guide (VAL)
+- Text of the guide: `js/guide-content.js` (English). To change a rule or add a chapter, edit it there. Chapters 3, 5, 6, 7 are marked `status: 'wip'`; change to `'live'` and add `short` + `sections` to open them.
+- Page code: `js/guide.js`. Look: `css/guide.css`. Tile names and labels: `lang/*.js` (keys `gcl1..7`, `gcn1..7`, `guide*`).
+- After any change to css/js/lang, bump the `?v=` number in index.html (all places).
