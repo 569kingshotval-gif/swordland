@@ -21,7 +21,7 @@ const GUIDE = [
     { title: 'Hero lineups (Gen 6 meta)', blocks: [
       { t: 'cards', c: [{ h: 'Rally Leader · Spenders', s: 'Amadeus + Petra + Yang' }, { h: 'Rally Leader · F2P / low spenders', s: 'Zoe + Petra + Rosa' }] },
       { t: 'p', x: '**Top joiner lead heroes:**' },
-      { t: 'pills', p: ['Chenko', 'Yeonwoo', 'Amane', 'Amadeus', 'Hilde'] } ] } 
+      { t: 'pills', p: ['Chenko', 'Yeonwoo', 'Amane', 'Amadeus', 'Hilde'] } ] },
    { title: 'Hero lineups (Gen 7 meta)', blocks: [
       { t: 'cards', c: [{ h: 'Rally Leader · Spenders', s: 'Amadeus + Ava + Yang' }, { h: 'Rally Leader · F2P / low spenders', s: 'Zoe + Ava + Yang' }] },
       { t: 'p', x: '**Top joiner lead heroes:**' },
