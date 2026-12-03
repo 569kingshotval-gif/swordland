@@ -4,7 +4,7 @@
 /* ---------------- Buffs Poll ---------------- */
 const ERRORS = {   // server error code -> text key in lang/*.js
   closed: 'err_closed', empty: 'err_empty', too_long: 'err_too_long', full: 'err_full', no_poll: 'err_no_poll',
-  bad_code: 'err_bad_code', locked: 'err_locked', no_code: 'err_no_code', server: 'err_server', too_many: 'err_too_many'
+  bad_code: 'err_bad_code', locked: 'err_locked', no_code: 'err_no_code', server: 'err_server', too_many: 'err_too_many', old_script: 'err_old_script'
 };
 function errText(code, vars) { return t(ERRORS[code] || ERRORS.server, vars); }
 let pollTimer = null;
@@ -188,7 +188,8 @@ function renderPicks() {
 }
 function loadPicks() {
   pollCall({ action: 'picks', code: leadCode }).then(function (res) {
-    if (res && res.ok) { picks = { limit: res.limit, names: res.names }; renderPicks(); }
+    if (res && res.ok && res.picks === true) { picks = { limit: res.limit, names: res.names }; renderPicks(); }
+    else if (res && res.ok) setMsg('picks-msg', errText('old_script'), 'err');
     else setMsg('picks-msg', errText(res && res.error), 'err');
   }).catch(function () { setMsg('picks-msg', errText('server'), 'err'); });
 }
@@ -197,7 +198,8 @@ document.getElementById('picks-save').addEventListener('click', function () {
   const names = Array.prototype.map.call(document.querySelectorAll('#picks-inputs input'), function (i) { return i.value.trim(); }).filter(Boolean);
   btn.disabled = true; setMsg('picks-msg', t('saving'));
   pollCall({ action: 'savepicks', code: leadCode, names: JSON.stringify(names) }).then(function (res) {
-    if (res && res.ok) { picks = { limit: res.limit, names: res.names }; renderPicks(); setMsg('picks-msg', t('saved'), 'ok'); }
+    if (res && res.ok && res.picks === true) { picks = { limit: res.limit, names: res.names }; renderPicks(); setMsg('picks-msg', t('saved'), 'ok'); }
+    else if (res && res.ok) setMsg('picks-msg', errText('old_script'), 'err');
     else setMsg('picks-msg', errText(res && res.error, { n: res && res.limit }), 'err');
   }).catch(function () { setMsg('picks-msg', errText('server'), 'err'); }).then(function () { btn.disabled = !POLL_URL; });
 });
