@@ -262,3 +262,127 @@ function stopFlame() { if (flTimer) { clearInterval(flTimer); flTimer = null; } 
 LANG_HOOKS.push(function () { drawAvail(); drawTroops(); renderFlameAll(); const b = document.getElementById('fl-send'); if (b) b.textContent = t('fSend'); });
 document.getElementById('fp-mine').addEventListener('input', function () { if (flData()) drawFpMine(); });
 initFlameForm();
+
+/* ---------------- leadership: dates, rally leaders, generate and publish. The code is checked by the script, not by this page. ---------------- */
+let flCode = '', flAdmin = null, flRules = {};     // flRules: name -> 'any' | 'tg8' (chosen in the list, saved with "Save leaders")
+function flCall(params) {
+  if (!FLAME_URL) return Promise.reject(new Error('not configured'));
+  const q = new URLSearchParams(params); q.set('code', flCode); q.set('_', String(Date.now()));
+  return fetch(FLAME_URL + (FLAME_URL.indexOf('?') === -1 ? '?' : '&') + q.toString()).then(function (r) { return r.json(); });
+}
+function flAMsg(text, kind, id) {
+  const m = document.getElementById(id || 'fl-a-msg'); m.hidden = !text; m.className = 'fl-msg' + (kind ? ' ' + kind : ''); m.textContent = text || '';
+}
+function flErrText(code) { return code === 'bad_dates' ? t('flErrDates') : code === 'no_leaders' ? t('flNoLeaders') : errText(code); }
+function flIsoParts(iso) { const d = new Date(iso); if (isNaN(d)) return null; const p = function (n) { return (n < 10 ? '0' : '') + n; }; return [d.getUTCFullYear() + '-' + p(d.getUTCMonth() + 1) + '-' + p(d.getUTCDate()), p(d.getUTCHours()) + ':' + p(d.getUTCMinutes())]; }
+function flBusy(on) { Array.prototype.forEach.call(document.querySelectorAll('#fl-lead-on button'), function (b) { b.disabled = on; }); }
+
+function drawAdminList() {
+  if (!flAdmin) return;
+  const q = norm(document.getElementById('fl-a-q').value);
+  const box = document.getElementById('fl-a-list'); box.textContent = '';
+  const all = flAdmin.players;
+  document.getElementById('fl-a-count').textContent = t('flLeadersNote', { n: all.length }) + (Object.keys(flRules).length ? ' · ' + t('flLeadersCount', { n: Object.keys(flRules).length }) : '');
+  if (!all.length) { box.appendChild(el('p', 'muted', t('flNobody'))); return; }
+  all.filter(function (p) { return !q || norm(p.n).indexOf(q) !== -1 || flRules[p.n]; }).sort(function (a, b) {
+    return ((flRules[b.n] ? 1 : 0) - (flRules[a.n] ? 1 : 0)) || a.n.localeCompare(b.n);
+  }).forEach(function (p) {
+    const row = el('div', 'fl-prow' + (flRules[p.n] ? ' on' : ''));
+    const left = el('div'); left.appendChild(el('div', 'nm', p.n));
+    left.appendChild(el('div', 'meta', p.a + ' · ' + (p.ty === 'F' ? t('fAll') : p.ty === 'P' ? t('fPtsPartial') : t('fPoints')) + (p.ok8 ? ' · TG8 T11' : '')));
+    row.appendChild(left);
+    const s = document.createElement('select'); s.setAttribute('aria-label', p.n);
+    [['', t('flRuleNone')], ['any', t('flRuleAny')], ['tg8', t('flRuleTg8')]].forEach(function (o) { const op = document.createElement('option'); op.value = o[0]; op.textContent = o[1]; s.appendChild(op); });
+    s.value = flRules[p.n] || '';
+    s.addEventListener('change', function () { if (s.value) flRules[p.n] = s.value; else delete flRules[p.n]; row.className = 'fl-prow' + (flRules[p.n] ? ' on' : ''); document.getElementById('fl-a-count').textContent = t('flLeadersNote', { n: all.length }) + (Object.keys(flRules).length ? ' · ' + t('flLeadersCount', { n: Object.keys(flRules).length }) : ''); });
+    row.appendChild(s); box.appendChild(row);
+  });
+}
+function applyAdmin(res, keepRules) {
+  flAdmin = res;
+  if (!keepRules) { flRules = {}; res.players.forEach(function (p) { if (p.lead) flRules[p.n] = p.lead; }); }
+  const o = res.opens && flIsoParts(res.opens), c = res.closes && flIsoParts(res.closes);
+  if (o && !document.getElementById('fl-d-open').value) { document.getElementById('fl-d-open').value = o[0]; document.getElementById('fl-t-open').value = o[1]; }
+  if (c && !document.getElementById('fl-d-close').value) { document.getElementById('fl-d-close').value = c[0]; document.getElementById('fl-t-close').value = c[1]; }
+  document.getElementById('fl-a-size').value = res.size || 8;
+  document.getElementById('fl-a-now').textContent = t('flRegNow', { s: res.status === 'open' ? t('fStOpen', { t: flUtc(res.closes) }) : res.status === 'closed' ? t('fStClosed') : (res.opens ? t('fStBefore', { t: flUtc(res.opens) }) : t('fErrNotOpen')) }) + (res.published ? ' · ' + t('flPublished') : '');
+  // the public part of the page follows too
+  if (fl) { fl.status = res.status; fl.opens = res.opens; fl.closes = res.closes; renderFlame(); }
+  drawAdminList();
+}
+function flAdminDo(params, okKey, keepRules) {
+  flBusy(true); flAMsg('');
+  return flCall(params).then(function (res) {
+    if (res && res.ok && res.players) { applyAdmin(res, keepRules); if (okKey) flAMsg(t(okKey), 'ok'); loadFlame(); return res; }
+    flAMsg(flErrText(res && res.error), 'err'); return res;
+  }).catch(function () { flAMsg(errText('server'), 'err'); }).then(function (r) { flBusy(false); return r; });
+}
+function flLeadUi(on) {
+  document.getElementById('fl-lead-on').hidden = !on;
+  document.getElementById('fl-lead-toggle').hidden = on;
+  if (on) document.getElementById('fl-lead-form').hidden = true;
+}
+document.getElementById('fl-lead-toggle').addEventListener('click', function () {
+  const f = document.getElementById('fl-lead-form'); f.hidden = !f.hidden;
+  if (!f.hidden) document.getElementById('fl-lead-code').focus();
+});
+document.getElementById('fl-lead-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  const code = document.getElementById('fl-lead-code').value, btn = document.getElementById('fl-lead-btn');
+  if (!code) return;
+  if (!FLAME_URL) { flAMsg(t('fNotSet'), 'err', 'fl-lead-msg'); return; }
+  btn.disabled = true; flAMsg(t('checking'), '', 'fl-lead-msg');
+  flCode = code;
+  flCall({ action: 'admin' }).then(function (res) {
+    if (res && res.ok && res.players) {
+      document.getElementById('fl-lead-code').value = ''; flAMsg('', '', 'fl-lead-msg');
+      flLeadUi(true); applyAdmin(res, false);
+    } else { flCode = ''; flAMsg(flErrText(res && res.error), 'err', 'fl-lead-msg'); }
+  }).catch(function () { flCode = ''; flAMsg(errText('server'), 'err', 'fl-lead-msg'); }).then(function () { btn.disabled = false; });
+});
+document.getElementById('fl-lead-lock').addEventListener('click', function () {
+  flCode = ''; flAdmin = null; flRules = {}; flLeadUi(false); flAMsg('');
+  document.getElementById('fl-a-report').textContent = '';
+});
+document.getElementById('fl-a-q').addEventListener('input', drawAdminList);
+document.getElementById('fl-save-dates').addEventListener('click', function () {
+  const od = document.getElementById('fl-d-open').value, ot = document.getElementById('fl-t-open').value || '00:00';
+  const cd = document.getElementById('fl-d-close').value, ct = document.getElementById('fl-t-close').value || '00:00';
+  if (!od || !cd) { flAMsg(t('flErrDates'), 'err'); return; }
+  flAdminDo({ action: 'setdates', open: od + ' ' + ot, close: cd + ' ' + ct }, 'flDatesSaved', true);
+});
+document.getElementById('fl-close-now').addEventListener('click', function () {
+  if (!window.confirm(t('flConfirmClose'))) return;
+  flAdminDo({ action: 'closenow' }, 'flClosedNow', true);
+});
+document.getElementById('fl-save-leaders').addEventListener('click', function () {
+  const leaders = Object.keys(flRules).map(function (n) { return { n: n, r: flRules[n] }; });
+  flAdminDo({ action: 'setleaders', leaders: JSON.stringify(leaders), size: document.getElementById('fl-a-size').value }, 'flLeadersSaved', false);
+});
+function flReport(res) {
+  const box = document.getElementById('fl-a-report'); box.textContent = '';
+  const list = res.problems || [], total = res.total || list.length;
+  box.appendChild(el('p', 'muted', total ? t('flProblems', { n: total }) : t('flNoProblems')));
+  if (list.length) { const ul = el('ul'); list.forEach(function (x) { ul.appendChild(el('li', '', x)); }); box.appendChild(ul); }
+}
+document.getElementById('fl-generate').addEventListener('click', function () {
+  if (!Object.keys(flRules).length || (flAdmin && !flAdmin.players.some(function (p) { return p.lead; }))) { flAMsg(t('flNoLeaders'), 'err'); return; }
+  flBusy(true); flAMsg('');
+  flCall({ action: 'generate' }).then(function (res) {
+    if (res && res.ok) { flAMsg(t('flGenerated'), 'ok'); flReport(res); } else flAMsg(flErrText(res && res.error), 'err');
+  }).catch(function () { flAMsg(errText('server'), 'err'); }).then(function () { flBusy(false); });
+});
+function flPublishCall(force) {
+  flBusy(true); flAMsg('');
+  flCall(force ? { action: 'publish', force: '1' } : { action: 'publish' }).then(function (res) {
+    if (res && res.ok) { flAMsg(t('flPublished') + ' ' + res.stamp, 'ok'); document.getElementById('fl-a-report').textContent = ''; loadFlame(); return; }
+    if (res && res.error === 'problems') { flReport(res); if (window.confirm(t('flPublishAnyway'))) { flPublishCall(true); return; } return; }
+    flAMsg(flErrText(res && res.error), 'err');
+  }).catch(function () { flAMsg(errText('server'), 'err'); }).then(function () { flBusy(false); });
+}
+document.getElementById('fl-publish').addEventListener('click', function () { flPublishCall(false); });
+document.getElementById('fl-unpublish').addEventListener('click', function () {
+  if (!window.confirm(t('flConfirmUnpub'))) return;
+  flAdminDo({ action: 'unpublish' }, 'flUnpublished', true);
+});
+LANG_HOOKS.push(function () { if (flAdmin) applyAdmin(flAdmin, true); });

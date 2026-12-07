@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kingshot Sign-up</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Arabic:wght@500;700&family=Noto+Sans+Thai:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap">
-<link rel="stylesheet" href="css/base.css?v=20261207a">
-<link rel="stylesheet" href="css/kvk.css?v=20261207a">
-<link rel="stylesheet" href="css/flame.css?v=20261207a">
-<link rel="stylesheet" href="css/swordland.css?v=20261207a">
-<link rel="stylesheet" href="css/buffs.css?v=20261207a">
-<link rel="stylesheet" href="css/schedule.css?v=20261207a">
-<link rel="stylesheet" href="css/guide.css?v=20261207a">
+<link rel="stylesheet" href="css/base.css?v=20261207b">
+<link rel="stylesheet" href="css/kvk.css?v=20261207b">
+<link rel="stylesheet" href="css/flame.css?v=20261207b">
+<link rel="stylesheet" href="css/swordland.css?v=20261207b">
+<link rel="stylesheet" href="css/buffs.css?v=20261207b">
+<link rel="stylesheet" href="css/schedule.css?v=20261207b">
+<link rel="stylesheet" href="css/guide.css?v=20261207b">
 </head>
 <body>
 
@@ -112,6 +112,46 @@
     </ul>
     <p class="fl-status" id="flame-status" hidden></p>
     <p class="fl-status" id="flame-msg" hidden></p>
+    <div class="lead fl-lead">
+      <button type="button" class="linkbtn" id="fl-lead-toggle" data-i18n="leadership">Leadership</button>
+      <form class="form" id="fl-lead-form" hidden autocomplete="off">
+        <label for="fl-lead-code" data-i18n="leadCode">Leadership code</label>
+        <input type="password" id="fl-lead-code" autocomplete="off">
+        <button class="btn center" type="submit" id="fl-lead-btn" data-i18n="unlock">Unlock</button>
+      </form>
+      <p class="fl-msg" id="fl-lead-msg" hidden></p>
+      <div class="fl-admin" id="fl-lead-on" hidden>
+        <p class="sub" data-i18n="flLeadNote">Leadership mode.</p>
+        <div class="fl-card">
+          <h3 data-i18n="flDatesT">Registration dates (UTC)</h3>
+          <p class="fl-hint" id="fl-a-now"></p>
+          <label for="fl-d-open" data-i18n="flOpens">Opens</label>
+          <div class="fl-pair"><input type="date" id="fl-d-open"><input type="time" id="fl-t-open" value="12:00"></div>
+          <label for="fl-d-close" data-i18n="flCloses">Closes</label>
+          <div class="fl-pair"><input type="date" id="fl-d-close"><input type="time" id="fl-t-close" value="12:00"></div>
+          <button class="fl-send" type="button" id="fl-save-dates" data-i18n="flSaveDates">Save dates</button>
+          <button class="fl-sec" type="button" id="fl-close-now" data-i18n="flCloseNow">Close registration now</button>
+        </div>
+        <div class="fl-card">
+          <h3 data-i18n="flLeadersT">Rally leaders</h3>
+          <p class="fl-hint" id="fl-a-count"></p>
+          <input type="text" id="fl-a-q" autocomplete="off" autocapitalize="off" spellcheck="false" data-i18n-attr="placeholder:searchName;aria-label:searchName">
+          <div class="fl-plist" id="fl-a-list"></div>
+          <label for="fl-a-size" data-i18n="flSize">Joiners per rally</label>
+          <input type="number" id="fl-a-size" min="1" max="30" value="8" inputmode="numeric">
+          <button class="fl-send" type="button" id="fl-save-leaders" data-i18n="flSaveLeaders">Save leaders</button>
+        </div>
+        <div class="fl-card">
+          <h3 data-i18n="flPlanT">Plan</h3>
+          <button class="fl-send" type="button" id="fl-generate" data-i18n="flGenerate">Generate rallies</button>
+          <button class="fl-send" type="button" id="fl-publish" data-i18n="flPublish">Publish plan</button>
+          <button class="fl-sec" type="button" id="fl-unpublish" data-i18n="flUnpublish">Unpublish</button>
+          <div id="fl-a-report"></div>
+        </div>
+        <p class="fl-msg" id="fl-a-msg" role="status" hidden></p>
+        <button type="button" class="linkbtn" id="fl-lead-lock" data-i18n="lockLead">Lock leadership mode</button>
+      </div>
+    </div>
   </section>
 
   <section id="view-flamereg" hidden>
@@ -326,26 +366,26 @@
 
 <!-- Settings you edit: links (config.js) and pictures (config-images.js). -->
 <script src="config.js"></script>
-<script src="config-images.js?v=20261207a"></script>
+<script src="config-images.js?v=20261207b"></script>
 <!-- The code, one file per theme. -->
 <!-- Languages: one file per language (texts), then the small engine. -->
-<script src="lang/en.js?v=20261207a"></script>
-<script src="lang/it.js?v=20261207a"></script>
-<script src="lang/es.js?v=20261207a"></script>
-<script src="lang/de.js?v=20261207a"></script>
-<script src="lang/th.js?v=20261207a"></script>
-<script src="lang/zh.js?v=20261207a"></script>
-<script src="lang/ar.js?v=20261207a"></script>
-<script src="js/i18n.js?v=20261207a"></script>
-<script src="js/core.js?v=20261207a"></script>
-<script src="js/swordland.js?v=20261207a"></script>
-<script src="js/kvk.js?v=20261207a"></script>
-<script src="js/flame.js?v=20261207a"></script>
-<script src="js/buffs.js?v=20261207a"></script>
-<script src="js/schedule.js?v=20261207a"></script>
-<script src="js/guide-content.js?v=20261207a"></script>
-<script src="js/guide.js?v=20261207a"></script>
-<script src="js/main.js?v=20261207a"></script>
+<script src="lang/en.js?v=20261207b"></script>
+<script src="lang/it.js?v=20261207b"></script>
+<script src="lang/es.js?v=20261207b"></script>
+<script src="lang/de.js?v=20261207b"></script>
+<script src="lang/th.js?v=20261207b"></script>
+<script src="lang/zh.js?v=20261207b"></script>
+<script src="lang/ar.js?v=20261207b"></script>
+<script src="js/i18n.js?v=20261207b"></script>
+<script src="js/core.js?v=20261207b"></script>
+<script src="js/swordland.js?v=20261207b"></script>
+<script src="js/kvk.js?v=20261207b"></script>
+<script src="js/flame.js?v=20261207b"></script>
+<script src="js/buffs.js?v=20261207b"></script>
+<script src="js/schedule.js?v=20261207b"></script>
+<script src="js/guide-content.js?v=20261207b"></script>
+<script src="js/guide.js?v=20261207b"></script>
+<script src="js/main.js?v=20261207b"></script>
 
 </body>
 </html>

@@ -67,3 +67,19 @@
 .fl-msg.err { border-color: var(--err); color: var(--err); }
 .fl-chip:focus-visible, .fl-send:focus-visible, #view-flamereg input:focus-visible, .fl-card select:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 #view-flame .btn.imgbtn[aria-disabled="true"] { opacity: .75; }
+
+.fl-lead { margin-top: 8px; }
+.fl-admin { display: grid; gap: 14px; }
+.fl-admin h3 { margin: 0; font-size: 1.05rem; }
+.fl-card input[type="date"], .fl-card input[type="time"], .fl-card input[type="number"], .fl-card input[type="text"] { width: 100%; box-sizing: border-box; min-height: 48px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); color: var(--fg); font: inherit; font-size: 1rem; }
+.fl-sec { background: var(--surface-2); color: var(--fg); border: 1px solid var(--line); border-radius: 12px; min-height: 48px; font: inherit; font-weight: 600; cursor: pointer; }
+.fl-sec:disabled, .fl-admin .fl-send:disabled { opacity: .5; cursor: not-allowed; }
+.fl-plist { display: grid; gap: 6px; max-height: 420px; overflow-y: auto; }
+.fl-prow { display: grid; grid-template-columns: 1fr 140px; gap: 8px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
+.fl-prow .nm { font-weight: 600; word-break: break-word; }
+.fl-prow .meta { color: var(--muted); font-size: 0.8rem; }
+.fl-prow select { min-height: 44px; width: 100%; padding: 6px 8px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); color: var(--fg); font: inherit; font-size: 0.9rem; }
+.fl-prow.on { background: var(--accent-soft); border-radius: 10px; padding-left: 8px; padding-right: 8px; }
+#fl-a-report ul { margin: 6px 0 0; padding-left: 18px; font-size: 0.88rem; line-height: 1.5; }
+.fl-lead .linkbtn, .fl-lead label { font-size: 0.9rem; }
+.fl-lead input[type="password"] { width: 100%; box-sizing: border-box; min-height: 48px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font: inherit; }
