@@ -81,3 +81,11 @@ Event titles and descriptions are shown exactly as leadership writes them (they 
 - Text of the guide: `js/guide-content.js` (English). To change a rule or add a chapter, edit it there. Chapters 3, 5, 6, 7 are marked `status: 'wip'`; change to `'live'` and add `short` + `sections` to open them.
 - Page code: `js/guide.js`. Look: `css/guide.css`. Tile names and labels: `lang/*.js` (keys `gcl1..7`, `gcn1..7`, `guide*`).
 - After any change to css/js/lang, bump the `?v=` number in index.html (all places).
+
+## Flamedragon Tyrant (VAL + ICE together)
+- Pages: `#flame` (Registration and Plan buttons), `#flame-reg` (form on the site), `#flame-plan` (My rallies, By hour, Matrix, For points).
+- Needs `FLAME_URL` in your **config.js** (the /exec link of the Flamedragon web app): `const FLAME_URL = 'https://script.google.com/macros/s/.../exec';`
+- Files: `js/flame.js`, `css/flame.css`, images `flame-page.jpg`, `flame-reg-page.jpg`, `flame-plan-page.jpg`, `flame-bg.jpg` (dragon background), `btn-flame*.jpg` (buttons), `troop-0/1/2.png` (icons). Pictures are set in `config-images.js` (`bg` = separate page background).
+- Registration opens/closes at the dates leadership applies in the Google Sheet; the Plan button works after "Publish plan to the site".
+- Leadership on the site: on the Flamedragon page press "Leadership" and type the code (set in the sheet menu "Set leadership code (for the site)"). The panel sets the registration dates (UTC), chooses the rally leaders and their rule (any players / TG8 T11 only), generates the rallies and publishes or unpublishes the plan. Everything is saved in the Google Sheet. Moving single players is still done in the sheet.
+- Swordland leadership on the site (VAL only): VAL > Swordland > "Leadership" + code (set in the Swordland sheet menu "Set leadership code (for the site)"). Sets event, legions, hours, opponent power, plan mode and threshold, team sizes; players' power; Build teams, Generate plan, Publish / Unpublish; New Swordland (weekly reset with archive copy). Needs the new `Swordland_Planner.gs` deployed as a new version. Buildings and rally leads are still ticked in the sheet. Files: `js/swadmin.js`, `css/flame.css`.

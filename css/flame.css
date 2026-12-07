@@ -1,0 +1,99 @@
+/* flame.css - Flamedragon Tyrant: page buttons, registration form, plan (same look as KvK). */
+#view-flameplan .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 4px; gap: 4px; }
+#view-flameplan .seg button { border: 0; background: none; color: var(--muted); font: inherit; font-weight: 600; font-size: 0.88rem; padding: 10px 4px; border-radius: 9px; cursor: pointer; min-height: 44px; }
+#view-flameplan .seg button[aria-selected="true"] { background: var(--accent); color: var(--accent-fg); }
+#view-flameplan .chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
+#view-flameplan .chip.ok { background: var(--ok-soft); color: var(--ok); }
+#view-flameplan .chip.bad { background: var(--bad-soft); color: var(--bad); }
+#view-flameplan .chip.gold { background: var(--gold-soft); color: var(--gold); }
+#view-flameplan .chip.solid { background: var(--accent); color: var(--accent-fg); }
+#view-flameplan table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+#view-flameplan th,#view-flameplan td { text-align: left; padding: 9px 8px; border-top: 1px solid var(--line); }
+#view-flameplan th { color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: .05em; border-top: 0; }
+#view-flameplan .scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+#view-flameplan .scroll table { min-width: 460px; }
+#view-flameplan .scroll td:first-child,#view-flameplan .scroll th:first-child { position: sticky; left: 0; background: var(--surface); }
+#view-flameplan .cell { display: inline-flex; width: 28px; height: 28px; border-radius: 8px; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; color: var(--bg); }
+#view-flameplan .c1 { background: var(--r1); }
+#view-flameplan .c2 { background: var(--r2); }
+#view-flameplan .c3 { background: var(--r3); }
+#view-flameplan .c4 { background: var(--r4); }
+#view-flameplan .cell.res { background: var(--surface-2); color: var(--muted); border: 1px dashed var(--line); }
+#view-flameplan .cell.off { background: none; color: var(--muted); }
+#view-flameplan .cards { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+#view-flameplan .rc { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); }
+#view-flameplan .rc h3 { padding: 10px 14px; background: var(--surface-2); border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 8px; font-size: 0.95rem; }
+#view-flameplan .rc ul { list-style: none; margin: 0; padding: 6px 0; }
+#view-flameplan .rc li { padding: 6px 14px; display: flex; justify-content: space-between; }
+#view-flameplan .rc li + li { border-top: 1px solid var(--line); }
+#view-flameplan .me { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+#view-flameplan .me .head { background: var(--accent); color: var(--accent-fg); padding: 12px 14px; font-family: var(--font-display); font-weight: 700; }
+#view-flameplan .row { display: grid; grid-template-columns: 64px 1fr; gap: 10px; padding: 11px 14px; align-items: center; }
+#view-flameplan .row + .row { border-top: 1px solid var(--line); }
+#view-flameplan .row b { font-size: 0.85rem; }
+#view-flameplan .pill { padding: 4px 10px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); font-size: 0.82rem; }
+#view-flameplan .wrap { display: flex; flex-wrap: wrap; gap: 6px; }
+#view-flameplan section { display: grid; gap: 12px; }
+#view-flameplan input[type="text"] { width: 100%; box-sizing: border-box; min-height: 48px; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font: inherit; font-size: 1rem; }
+#view-flameplan button:focus-visible, #view-flameplan input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+#view-flameplan h2 { font-family: var(--font-display); font-size: 1.15rem; margin: 0; }
+#view-flameplan p { margin: 0; }
+#view-flameplan .muted { color: var(--muted); font-size: 0.88rem; }
+#view-flameplan .tp { display: flex; align-items: center; gap: 8px; }
+#view-flameplan .chip { white-space: nowrap; }
+#view-flameplan section > *, #view-flameplan .scroll { min-width: 0; }
+#view-flameplan .scroll { background: var(--surface); }
+#fp-mine-box, #fp-hour-box, #fp-mx-box, #fp-pts-box { display: grid; gap: 12px; min-width: 0; }
+#view-flameplan h3 { font-size: 1rem; margin: 0; }
+.fl-status { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: 0.92rem; line-height: 1.5; }
+.fl-until { font-weight: 600; color: var(--fg); }
+.fl-form { display: grid; gap: 14px; }
+.fl-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: grid; gap: 10px; }
+.fl-card > label { font-weight: 700; font-size: 0.95rem; }
+.fl-hint { margin: 0; color: var(--muted); font-size: 0.85rem; }
+#view-flamereg input[type="text"], .fl-card select { width: 100%; box-sizing: border-box; min-height: 48px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); color: var(--fg); font: inherit; font-size: 1rem; }
+.fl-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.fl-chip { border: 1px solid var(--line); background: var(--surface-2); color: var(--fg); font: inherit; font-weight: 600; font-size: 0.9rem; min-height: 44px; padding: 8px 14px; border-radius: 999px; cursor: pointer; }
+.fl-chip[aria-checked="true"] { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+.fl-trow { display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: center; }
+.fl-trow + .fl-trow { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 12px; }
+.fl-trow img { width: 44px; height: auto; max-height: 70px; object-fit: contain; display: block; align-self: center; justify-self: center; }
+.fl-tname { font-weight: 700; margin-bottom: 6px; }
+.fl-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.fl-send { background: var(--accent); color: var(--accent-fg); border: 0; border-radius: 12px; min-height: 52px; font: inherit; font-weight: 700; font-size: 1.05rem; cursor: pointer; }
+.fl-send:disabled { opacity: .5; cursor: not-allowed; }
+.fl-msg { margin: 0; padding: 12px 14px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); line-height: 1.5; }
+.fl-msg.ok { border-color: var(--ok); color: var(--ok); }
+.fl-msg.err { border-color: var(--err); color: var(--err); }
+.fl-chip:focus-visible, .fl-send:focus-visible, #view-flamereg input:focus-visible, .fl-card select:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+#view-flame .btn.imgbtn[aria-disabled="true"] { opacity: .75; }
+
+.fl-lead { margin-top: 8px; }
+.fl-admin { display: grid; gap: 14px; }
+.fl-admin h3 { margin: 0; font-size: 1.05rem; }
+.fl-card input[type="date"], .fl-card input[type="time"], .fl-card input[type="number"], .fl-card input[type="text"] { width: 100%; box-sizing: border-box; min-height: 48px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); color: var(--fg); font: inherit; font-size: 1rem; }
+.fl-sec { background: var(--surface-2); color: var(--fg); border: 1px solid var(--line); border-radius: 12px; min-height: 48px; font: inherit; font-weight: 600; cursor: pointer; }
+.fl-sec:disabled, .fl-admin .fl-send:disabled { opacity: .5; cursor: not-allowed; }
+.fl-plist { display: grid; gap: 6px; max-height: 420px; overflow-y: auto; }
+.fl-prow { display: grid; grid-template-columns: 1fr 140px; gap: 8px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
+.fl-prow .nm { font-weight: 600; word-break: break-word; }
+.fl-prow .meta { color: var(--muted); font-size: 0.8rem; }
+.fl-prow select { min-height: 44px; width: 100%; padding: 6px 8px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); color: var(--fg); font: inherit; font-size: 0.9rem; }
+.fl-prow.on { background: var(--accent-soft); border-radius: 10px; padding-left: 8px; padding-right: 8px; }
+#fl-a-report ul { margin: 6px 0 0; padding-left: 18px; font-size: 0.88rem; line-height: 1.5; }
+.fl-lead .linkbtn, .fl-lead label { font-size: 0.9rem; }
+.fl-lead input[type="password"] { width: 100%; box-sizing: border-box; min-height: 48px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font: inherit; }
+
+/* Swordland leadership panel (VAL) */
+.sa-lead { margin-top: 12px; }
+.sa-lead .fl-card label { font-weight: 600; font-size: 0.88rem; }
+.sa-lead select, .sa-lead input[type="number"], .sa-lead input[type="text"] { width: 100%; box-sizing: border-box; min-height: 46px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); color: var(--fg); font: inherit; font-size: 1rem; }
+.sa-lead input[type="password"] { width: 100%; box-sizing: border-box; min-height: 48px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font: inherit; }
+.sa-lg { display: grid; gap: 6px; border-top: 1px solid var(--line); padding-top: 10px; margin-top: 4px; }
+.sa-lg h4 { margin: 0; font-size: 0.95rem; }
+.sa-check { display: flex; gap: 8px; align-items: center; }
+.sa-check input { width: 20px; height: 20px; min-height: 0; }
+.sa-prow { display: grid; grid-template-columns: 1fr 150px; gap: 8px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); }
+.sa-prow .nm { font-weight: 600; word-break: break-word; }
+.sa-prow .meta { color: var(--muted); font-size: 0.78rem; }
+.sa-plan { white-space: pre-wrap; word-break: break-word; font: inherit; font-size: 0.85rem; line-height: 1.5; background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin: 0; max-height: 420px; overflow-y: auto; }

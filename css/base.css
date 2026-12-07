@@ -15,7 +15,7 @@ body { margin: 0; }
   --ok: #1d7a3e;
   --warn: #9a5b00;
   --err: #b3261e;
-  --veil: rgba(238,241,245,0.70);
+  --veil: rgba(238,241,245,0.70); --veil-f: rgba(238,241,245,0.45);
   /* Page pictures are set from config-images.js (see js/core.js): --art, --hero-ratio, --hero-focus */
   --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
   --font-body: 'Inter', system-ui, sans-serif;
@@ -26,13 +26,13 @@ body { margin: 0; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #0f1722; --surface: #172233; --fg: #e8eef6; --muted: #9db0c6; --line: #2a3a50;
-    --accent: #6fa8f0; --accent-fg: #0b1624; --accent-hover: #8cbaf5; --focus: #f2c14e; --veil: rgba(15,23,34,0.78); --ok: #6fd08c; --err: #ff8a80; --warn: #ffcc66;
+    --accent: #6fa8f0; --accent-fg: #0b1624; --accent-hover: #8cbaf5; --focus: #f2c14e; --veil: rgba(15,23,34,0.78); --veil-f: rgba(15,23,34,0.55); --ok: #6fd08c; --err: #ff8a80; --warn: #ffcc66;
     --surface-2: #1c2a3e; --accent-soft: #1f3550; --gold: #f2c14e; --gold-soft: #3a2f12; --ok-soft: #173325; --bad: #f08a8a; --bad-soft: #3a1b1b; --r1: #6fa8f0; --r2: #f2c14e; --r3: #6fd08c; --r4: #e48fcf; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #0f1722; --surface: #172233; --fg: #e8eef6; --muted: #9db0c6; --line: #2a3a50;
-  --accent: #6fa8f0; --accent-fg: #0b1624; --accent-hover: #8cbaf5; --focus: #f2c14e; --veil: rgba(15,23,34,0.78); --ok: #6fd08c; --err: #ff8a80; --warn: #ffcc66;
+  --accent: #6fa8f0; --accent-fg: #0b1624; --accent-hover: #8cbaf5; --focus: #f2c14e; --veil: rgba(15,23,34,0.78); --veil-f: rgba(15,23,34,0.55); --ok: #6fd08c; --err: #ff8a80; --warn: #ffcc66;
   --surface-2: #1c2a3e; --accent-soft: #1f3550; --gold: #f2c14e; --gold-soft: #3a2f12; --ok-soft: #173325; --bad: #f08a8a; --bad-soft: #3a1b1b; --r1: #6fa8f0; --r2: #f2c14e; --r3: #6fd08c; --r4: #e48fcf; color-scheme: dark;
 }
 body {
@@ -42,7 +42,8 @@ body {
   padding-right: max(16px, env(safe-area-inset-right, 0px));
 }
 /* The game art is the page background: blurred and veiled so the text stays readable, and sharp at the top as a banner. */
-body::after { content: ""; position: fixed; inset: -24px; z-index: -1; background: linear-gradient(var(--veil), var(--veil)), var(--art) center / cover no-repeat; filter: blur(8px); }
+body::after { content: ""; position: fixed; inset: -24px; z-index: -1; background: linear-gradient(var(--veil), var(--veil)), var(--bgart, var(--art)) center / cover no-repeat; filter: blur(8px); }
+body[data-view^="flame"]::after { background: linear-gradient(var(--veil-f), var(--veil-f)), var(--bgart, var(--art)) center top / cover no-repeat; filter: blur(3px); }
 .hero { aspect-ratio: var(--hero-ratio, 902 / 375); width: 100%; border-radius: 14px; background: var(--art) var(--hero-focus, center) / cover no-repeat; box-shadow: 0 6px 24px rgba(10,20,40,.28); }
 main { max-width: 440px; margin: 0 auto; display: grid; gap: 28px; }
 h1 { font-family: var(--font-display); font-size: 2rem; line-height: 1.1; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }

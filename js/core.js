@@ -8,6 +8,7 @@ if (typeof TEAMS_URL === 'undefined') window.TEAMS_URL = '';
 if (typeof TEAMS_URL_ICE === 'undefined') window.TEAMS_URL_ICE = '';   // ICE Swordland web app (new in config.js)
 if (!LINKS.swordlandIce) LINKS.swordlandIce = {};                       // ICE Swordland forms (new in config.js)
 if (typeof KVK_URL === 'undefined') window.KVK_URL = '';
+if (typeof FLAME_URL === 'undefined') window.FLAME_URL = '';
 if (typeof SCHEDULE_URL === 'undefined') window.SCHEDULE_URL = '';   // VAL Schedule web app (new in config.js)
 
 /* Small helpers */
@@ -45,7 +46,7 @@ function renderList(event, items) {
 
 /* Page pictures. They come from config-images.js (IMAGES). A page without its own picture uses its parent's, then "default". */
 const DEFAULT_IMAGES = { default: { file: 'images/kingshot.jpg', ratio: '2172 / 724' } };
-const IMAGE_PARENT = { plan: 'swordland' };
+const IMAGE_PARENT = { plan: 'swordland', flamereg: 'flame', flameplan: 'flame' };
 const imageSizes = {};   // natural ratio of each picture, found once loaded
 
 function imageEntry(view) {
@@ -59,6 +60,7 @@ function applyImages(view) {
   const url = new URL(e.file, document.baseURI).href;
   root.setProperty('--art', 'url("' + url + '")');
   root.setProperty('--hero-focus', e.focus || 'center');
+  if (e.bg) root.setProperty('--bgart', 'url("' + new URL(e.bg, document.baseURI).href + '")'); else root.removeProperty('--bgart');   // optional separate page background
   // Banner shape: "ratio" in config-images.js (width / height), otherwise the picture's own shape.
   if (e.ratio) { root.setProperty('--hero-ratio', e.ratio); return; }
   if (imageSizes[url]) { root.setProperty('--hero-ratio', imageSizes[url]); return; }
