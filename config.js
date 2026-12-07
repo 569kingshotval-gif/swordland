@@ -33,3 +33,6 @@ const KVK_URL = 'https://script.google.com/macros/s/AKfycby-sV_m_JE8_C1SpdR4Z2bt
 
 /* LEADERSHIP: address of the Schedule web app (Schedule sheet > Apps Script > Deploy > Web app, ends with /exec). */
 const SCHEDULE_URL = 'https://script.google.com/macros/s/AKfycby-t1O88IV0aunTFFImA-ve7zaJFD1s4rE3lR8vz4LpB21ByfIJtznoQCw5n72-vl14Ww/exec';
+
+/* LEADERSHIP: address of the Flamedragon web app (Schedule sheet > Apps Script > Deploy > Web app, ends with /exec). */
+const FLAME_URL = 'https://script.google.com/macros/s/AKfycbyq6aJlBDSc0_QAPPLo5oiDv-FTNsiaiwcAb2lNn3kYhBPZJFJPVDHM4HDX8B2czNi9/exec';
