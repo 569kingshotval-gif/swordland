@@ -1,7 +1,7 @@
 /* main.js - which page is shown. Loaded last: it connects the parts (core, Swordland, KvK, Buffs). */
 
 /* Routes (kept in the address after #): ""=alliance, ice / val = events of that alliance,
-   ice-swordland, val-swordland, val-buffs, val-schedule = the forms, the poll and the schedule. ICE has Swordland. VAL has Swordland, Buffs Poll and Schedule. KvK is shared. */
+   ice-swordland, val-swordland, val-buffs, val-schedule = the forms, the poll and the schedule. flame, flame-reg, flame-plan = Flamedragon Tyrant (both alliances). ICE has Swordland. VAL has Swordland, Buffs Poll and Schedule. KvK is shared. */
 const ALLIANCES = { ice: { name: 'ICE', events: ['swordland'] }, val: { name: 'VAL', events: ['swordland', 'buffs', 'schedule', 'tri', 'guide'] } };
 
 function setHash(h) { try { location.hash = h; } catch (err) { /* ignore */ } }
@@ -11,7 +11,8 @@ function route() {
   const parts = h.split('-');
   const al = ALLIANCES[parts[0]];
   let view = 'home';
-  if (parts[0] === 'kvk' || parts[1] === 'kvk') view = 'kvk';   // KvK is shared by both alliances (old links ice-kvk / val-kvk still work)
+  if (parts[0] === 'flame') view = parts[1] === 'reg' ? 'flamereg' : parts[1] === 'plan' ? 'flameplan' : 'flame';
+  else if (parts[0] === 'kvk' || parts[1] === 'kvk') view = 'kvk';   // KvK is shared by both alliances (old links ice-kvk / val-kvk still work)
   else if (al && al.events.length) {
     view = 'events';
     if (parts[1] && al.events.indexOf(parts[1]) !== -1 && parts[1] !== 'tri') view = parts[1];
@@ -19,7 +20,7 @@ function route() {
   }
   document.body.setAttribute('data-view', view);
   applyImages(view);
-  ['home', 'events', 'kvk', 'swordland', 'plan', 'buffs', 'schedule', 'guide'].forEach(function (v) {
+  ['home', 'events', 'kvk', 'swordland', 'plan', 'buffs', 'schedule', 'guide', 'flame', 'flamereg', 'flameplan'].forEach(function (v) {
     document.getElementById('view-' + v).hidden = (v !== view);
   });
   if (al && al.events.length) {
@@ -44,6 +45,7 @@ function route() {
   if (view === 'schedule') startSchedule(); else stopSchedule();
   if (view === 'swordland' || view === 'plan') { setSwordlandAlliance(parts[0]); startTeams(); } else stopTeams();
   if (view === 'kvk') startKvk(); else stopKvk();
+  if (view.indexOf('flame') === 0) startFlame(); else stopFlame();
 }
 document.addEventListener('click', function (e) {
   const b = e.target.closest('[data-go]');

@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kingshot Sign-up</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Arabic:wght@500;700&family=Noto+Sans+Thai:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap">
-<link rel="stylesheet" href="css/base.css?v=20261203f">
-<link rel="stylesheet" href="css/kvk.css?v=20261203f">
-<link rel="stylesheet" href="css/swordland.css?v=20261203f">
-<link rel="stylesheet" href="css/buffs.css?v=20261203f">
-<link rel="stylesheet" href="css/schedule.css?v=20261203f">
-<link rel="stylesheet" href="css/guide.css?v=20261203f">
+<link rel="stylesheet" href="css/base.css?v=20261207a">
+<link rel="stylesheet" href="css/kvk.css?v=20261207a">
+<link rel="stylesheet" href="css/flame.css?v=20261207a">
+<link rel="stylesheet" href="css/swordland.css?v=20261207a">
+<link rel="stylesheet" href="css/buffs.css?v=20261207a">
+<link rel="stylesheet" href="css/schedule.css?v=20261207a">
+<link rel="stylesheet" href="css/guide.css?v=20261207a">
 </head>
 <body>
 
@@ -27,15 +28,9 @@
   </nav>
   <p id="cfg-warn" class="msg err" hidden data-i18n="cfgWarn">Leadership: config.js was not found next to index.html, so the form links are missing.</p>
   <section id="view-home">
-    <header>
-      <h1 data-i18n="homeTitle">Sign-up</h1>
-      <p class="sub" data-i18n="homeSub">Both alliances play KvK. For the rest, choose your alliance.</p>
-    </header>
     <ul class="list">
       <li><button class="btn" type="button" data-go="kvk" data-picture="kvk"><span>KvK<small data-i18n="kvkNote0">Kingdom vs Kingdom · ICE and VAL</small></span><span class="go" data-i18n="openArrow">Open →</span></button></li>
-    </ul>
-    <p class="sub" style="margin-top:6px" data-i18n="chooseAlliance">Choose your alliance</p>
-    <ul class="list">
+      <li><button class="btn" type="button" data-go="flame" data-picture="flame"><span><span data-i18n="flameName">Flamedragon Tyrant</span><small data-i18n="flameNote">VAL and ICE together</small></span><span class="go" data-i18n="openArrow">Open →</span></button></li>
       <li><button class="btn" type="button" data-go="ice" data-picture="ice"><span>ICE<small data-i18n="iceNote">Swordland</small></span><span class="go" data-i18n="chooseArrow">Choose →</span></button></li>
       <li><button class="btn" type="button" data-go="val" data-picture="val"><span>VAL<small data-i18n="valNote">Swordland · Buffs Poll</small></span><span class="go" data-i18n="chooseArrow">Choose →</span></button></li>
     </ul>
@@ -101,6 +96,85 @@
         <div class="wrap" id="kvk-legend"></div>
         <div class="scroll"><table id="kvk-matrix"></table></div>
         <p class="muted" data-i18n="matrixNote">Letters show the rally by its leader’s first letter, so the table also works without colors. ★ = rally leader.</p>
+      </div>
+    </section>
+  </section>
+
+  <section id="view-flame" hidden>
+    <button class="back" type="button" data-go="" data-i18n="back">← Back</button>
+    <header>
+      <h2 data-i18n="flameName">Flamedragon Tyrant</h2>
+      <p class="sub" data-i18n="flameSub">VAL and ICE together. Choose what you need.</p>
+    </header>
+    <ul class="list">
+      <li><button class="btn" type="button" id="btn-flame-reg" data-go="flame-reg" data-picture="flame-reg" aria-disabled="true"><span><span data-i18n="flameRegName">Registration</span><small data-i18n="flameRegNote">Sign up for the event</small></span><span class="go" id="go-flame-reg">…</span></button></li>
+      <li><button class="btn" type="button" id="btn-flame-plan" data-go="flame-plan" data-picture="flame-plan" aria-disabled="true"><span><span data-i18n="flamePlanName">Plan</span><small data-i18n="flamePlanNote">Rallies and points</small></span><span class="go" id="go-flame-plan">…</span></button></li>
+    </ul>
+    <p class="fl-status" id="flame-status" hidden></p>
+    <p class="fl-status" id="flame-msg" hidden></p>
+  </section>
+
+  <section id="view-flamereg" hidden>
+    <button class="back" type="button" data-go="flame" data-i18n="back">← Back</button>
+    <header>
+      <h2 data-i18n="flameRegName">Registration</h2>
+      <p class="sub fl-until" id="flame-until"></p>
+    </header>
+    <form id="flame-form" class="fl-form" novalidate>
+      <div class="fl-card">
+        <label for="fl-name" data-i18n="fGameName">Game name</label>
+        <input type="text" id="fl-name" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false">
+      </div>
+      <div class="fl-card">
+        <label data-i18n="fAlliance">Alliance</label>
+        <div class="fl-chips" id="fl-ally" role="radiogroup" data-i18n-attr="aria-label:fAlliance">
+          <button type="button" class="fl-chip" role="radio" aria-checked="false" data-v="VAL">VAL</button>
+          <button type="button" class="fl-chip" role="radio" aria-checked="false" data-v="ICE">ICE</button>
+        </div>
+      </div>
+      <div class="fl-card">
+        <label data-i18n="fAvail">Availability</label>
+        <p class="fl-hint" data-i18n="fAvailHint">Choose every hour you can play.</p>
+        <div class="fl-chips" id="fl-avail"></div>
+      </div>
+      <div class="fl-card">
+        <label data-i18n="fTroops">Your troops</label>
+        <div id="fl-troops"></div>
+      </div>
+      <p class="fl-msg" id="fl-result" role="status" hidden></p>
+      <button class="fl-send" type="submit" id="fl-send" data-i18n="fSend">Send registration</button>
+    </form>
+  </section>
+
+  <section id="view-flameplan" hidden>
+    <button class="back" type="button" data-go="flame" data-i18n="back">← Back</button>
+    <header>
+      <h2 data-i18n="flamePlanName">Plan</h2>
+      <p class="muted" id="fp-stamp"></p>
+    </header>
+    <p class="fl-status" id="fp-msg" hidden></p>
+    <section id="fp-plan" hidden>
+      <div class="seg" id="fp-tabs" role="tablist" aria-label="View" data-i18n-attr="aria-label:ariaView"></div>
+      <div id="fp-mine-box">
+        <label for="fp-mine" class="muted" data-i18n="findName">Find your name</label>
+        <input type="text" id="fp-mine" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Your in-game name" data-i18n-attr="placeholder:yourName">
+        <div id="fp-mine-out"></div>
+      </div>
+      <div id="fp-hour-box" hidden>
+        <div class="seg" id="fp-hours" role="tablist" aria-label="Hour" data-i18n-attr="aria-label:ariaHour"></div>
+        <div class="cards" id="fp-cards"></div>
+        <h3 id="fp-res-t"></h3>
+        <div class="wrap" id="fp-res"></div>
+      </div>
+      <div id="fp-mx-box" hidden>
+        <div class="wrap" id="fp-legend"></div>
+        <div class="scroll"><table id="fp-matrix"></table></div>
+        <p class="muted" data-i18n="matrixNote">Letters show the rally by its leader’s first letter, so the table also works without colors. ★ = rally leader.</p>
+      </div>
+      <div id="fp-pts-box" hidden>
+        <h3 data-i18n="fPtsTitle">Players for points</h3>
+        <p class="muted" data-i18n="fPtsNote">These players are not in the rallies.</p>
+        <div class="wrap" id="fp-pts"></div>
       </div>
     </section>
   </section>
@@ -252,25 +326,26 @@
 
 <!-- Settings you edit: links (config.js) and pictures (config-images.js). -->
 <script src="config.js"></script>
-<script src="config-images.js?v=20261203f"></script>
+<script src="config-images.js?v=20261207a"></script>
 <!-- The code, one file per theme. -->
 <!-- Languages: one file per language (texts), then the small engine. -->
-<script src="lang/en.js?v=20261203f"></script>
-<script src="lang/it.js?v=20261203f"></script>
-<script src="lang/es.js?v=20261203f"></script>
-<script src="lang/de.js?v=20261203f"></script>
-<script src="lang/th.js?v=20261203f"></script>
-<script src="lang/zh.js?v=20261203f"></script>
-<script src="lang/ar.js?v=20261203f"></script>
-<script src="js/i18n.js?v=20261203f"></script>
-<script src="js/core.js?v=20261203f"></script>
-<script src="js/swordland.js?v=20261203f"></script>
-<script src="js/kvk.js?v=20261203f"></script>
-<script src="js/buffs.js?v=20261203f"></script>
-<script src="js/schedule.js?v=20261203f"></script>
-<script src="js/guide-content.js?v=20261203f"></script>
-<script src="js/guide.js?v=20261203f"></script>
-<script src="js/main.js?v=20261203f"></script>
+<script src="lang/en.js?v=20261207a"></script>
+<script src="lang/it.js?v=20261207a"></script>
+<script src="lang/es.js?v=20261207a"></script>
+<script src="lang/de.js?v=20261207a"></script>
+<script src="lang/th.js?v=20261207a"></script>
+<script src="lang/zh.js?v=20261207a"></script>
+<script src="lang/ar.js?v=20261207a"></script>
+<script src="js/i18n.js?v=20261207a"></script>
+<script src="js/core.js?v=20261207a"></script>
+<script src="js/swordland.js?v=20261207a"></script>
+<script src="js/kvk.js?v=20261207a"></script>
+<script src="js/flame.js?v=20261207a"></script>
+<script src="js/buffs.js?v=20261207a"></script>
+<script src="js/schedule.js?v=20261207a"></script>
+<script src="js/guide-content.js?v=20261207a"></script>
+<script src="js/guide.js?v=20261207a"></script>
+<script src="js/main.js?v=20261207a"></script>
 
 </body>
 </html>
