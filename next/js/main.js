@@ -43,7 +43,7 @@ function route() {
   if (view === 'buffs') startPoll(); else { stopPoll(); }
   if (view === 'guide') startGuide();
   if (view === 'schedule') startSchedule(); else stopSchedule();
-  if (view === 'swordland' || view === 'plan') { setSwordlandAlliance(parts[0]); startTeams(); } else stopTeams();
+  if (view === 'swordland' || view === 'plan') { setSwordlandAlliance(parts[0]); syncSwAdmin(parts[0]); startTeams(); } else stopTeams();
   if (view === 'kvk') startKvk(); else stopKvk();
   if (view.indexOf('flame') === 0) startFlame(); else stopFlame();
 }

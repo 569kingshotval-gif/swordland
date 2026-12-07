@@ -83,3 +83,17 @@
 #fl-a-report ul { margin: 6px 0 0; padding-left: 18px; font-size: 0.88rem; line-height: 1.5; }
 .fl-lead .linkbtn, .fl-lead label { font-size: 0.9rem; }
 .fl-lead input[type="password"] { width: 100%; box-sizing: border-box; min-height: 48px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font: inherit; }
+
+/* Swordland leadership panel (VAL) */
+.sa-lead { margin-top: 12px; }
+.sa-lead .fl-card label { font-weight: 600; font-size: 0.88rem; }
+.sa-lead select, .sa-lead input[type="number"], .sa-lead input[type="text"] { width: 100%; box-sizing: border-box; min-height: 46px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); color: var(--fg); font: inherit; font-size: 1rem; }
+.sa-lead input[type="password"] { width: 100%; box-sizing: border-box; min-height: 48px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font: inherit; }
+.sa-lg { display: grid; gap: 6px; border-top: 1px solid var(--line); padding-top: 10px; margin-top: 4px; }
+.sa-lg h4 { margin: 0; font-size: 0.95rem; }
+.sa-check { display: flex; gap: 8px; align-items: center; }
+.sa-check input { width: 20px; height: 20px; min-height: 0; }
+.sa-prow { display: grid; grid-template-columns: 1fr 150px; gap: 8px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); }
+.sa-prow .nm { font-weight: 600; word-break: break-word; }
+.sa-prow .meta { color: var(--muted); font-size: 0.78rem; }
+.sa-plan { white-space: pre-wrap; word-break: break-word; font: inherit; font-size: 0.85rem; line-height: 1.5; background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin: 0; max-height: 420px; overflow-y: auto; }

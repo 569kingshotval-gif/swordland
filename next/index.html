@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kingshot Sign-up</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Arabic:wght@500;700&family=Noto+Sans+Thai:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap">
-<link rel="stylesheet" href="css/base.css?v=20261207b">
-<link rel="stylesheet" href="css/kvk.css?v=20261207b">
-<link rel="stylesheet" href="css/flame.css?v=20261207b">
-<link rel="stylesheet" href="css/swordland.css?v=20261207b">
-<link rel="stylesheet" href="css/buffs.css?v=20261207b">
-<link rel="stylesheet" href="css/schedule.css?v=20261207b">
-<link rel="stylesheet" href="css/guide.css?v=20261207b">
+<link rel="stylesheet" href="css/base.css?v=20261207c">
+<link rel="stylesheet" href="css/kvk.css?v=20261207c">
+<link rel="stylesheet" href="css/flame.css?v=20261207c">
+<link rel="stylesheet" href="css/swordland.css?v=20261207c">
+<link rel="stylesheet" href="css/buffs.css?v=20261207c">
+<link rel="stylesheet" href="css/schedule.css?v=20261207c">
+<link rel="stylesheet" href="css/guide.css?v=20261207c">
 </head>
 <body>
 
@@ -242,6 +242,69 @@
         <table><tbody id="reg-body"></tbody></table>
       </div>
     </section>
+    <div class="lead sa-lead" id="sa-wrap" hidden>
+      <button type="button" class="linkbtn" id="sa-toggle" data-i18n="leadership">Leadership</button>
+      <form class="form" id="sa-form" hidden autocomplete="off">
+        <label for="sa-code" data-i18n="leadCode">Leadership code</label>
+        <input type="password" id="sa-code" autocomplete="off">
+        <button class="btn center" type="submit" id="sa-btn" data-i18n="unlock">Unlock</button>
+      </form>
+      <p class="fl-msg" id="sa-lmsg" hidden></p>
+      <div class="fl-admin" id="sa-on" hidden>
+        <p class="sub" data-i18n="swLeadNote">Leadership mode.</p>
+        <p class="fl-hint" id="sa-info"></p>
+
+        <div class="fl-card">
+          <h3 data-i18n="swWeekT">This week</h3>
+          <label for="sa-event" data-i18n="swEvent">Event name</label>
+          <input type="text" id="sa-event" maxlength="60" autocomplete="off">
+          <div id="sa-legions"></div>
+          <label for="sa-mode" data-i18n="swModeT">Plan to use</label>
+          <select id="sa-mode"></select>
+          <label for="sa-thresh" data-i18n="swThresh">Plan B threshold %</label>
+          <input type="number" id="sa-thresh" min="0" max="1000" inputmode="numeric">
+          <h3 data-i18n="swTeamsT">Teams</h3>
+          <div class="fl-pair">
+            <div><label for="sa-teams" data-i18n="swTeams"></label><input type="number" id="sa-teams" inputmode="numeric"></div><div><label for="sa-strike" data-i18n="swStrike"></label><input type="number" id="sa-strike" inputmode="numeric"></div>
+            <div><label for="sa-carts" data-i18n="swCarts"></label><input type="number" id="sa-carts" inputmode="numeric"></div><div><label for="sa-active" data-i18n="swActive"></label><input type="number" id="sa-active" inputmode="numeric"></div>
+            <div><label for="sa-subs" data-i18n="swSubs"></label><input type="number" id="sa-subs" inputmode="numeric"></div><div><label for="sa-regmin" data-i18n="swRegMin"></label><input type="number" id="sa-regmin" inputmode="numeric"></div>
+            <div><label for="sa-topmin" data-i18n="swTopMin"></label><input type="number" id="sa-topmin" inputmode="numeric"></div><div><label for="sa-bmin" data-i18n="swBMin"></label><input type="number" id="sa-bmin" inputmode="numeric"></div>
+          </div>
+          <button class="fl-send" type="button" id="sa-save-settings" data-i18n="swSaveSettings">Save settings</button>
+        </div>
+
+        <div class="fl-card">
+          <h3 data-i18n="swPowerT">Players' power</h3>
+          <p class="fl-hint" data-i18n="swPowerNote">Type or fix the power.</p>
+          <p class="fl-hint" id="sa-nopower"></p>
+          <input type="text" id="sa-pq" autocomplete="off" autocapitalize="off" spellcheck="false" data-i18n-attr="placeholder:searchName;aria-label:searchName">
+          <label class="sa-check"><input type="checkbox" id="sa-pnone"> <span data-i18n="swOnlyNoPower">Only players without power</span></label>
+          <div class="fl-plist" id="sa-plist"></div>
+          <button class="fl-send" type="button" id="sa-save-power" data-i18n="swSavePower">Save power</button>
+        </div>
+
+        <div class="fl-card">
+          <h3 data-i18n="flPlanT">Plan</h3>
+          <button class="fl-send" type="button" id="sa-build" data-i18n="swBuild">Build teams</button>
+          <button class="fl-send" type="button" id="sa-plan" data-i18n="swGenPlan">Generate plan</button>
+          <button class="fl-send" type="button" id="sa-publish" data-i18n="swPublish">Publish teams</button>
+          <button class="fl-sec" type="button" id="sa-unpublish" data-i18n="swUnpublish">Unpublish</button>
+          <pre class="sa-plan" id="sa-plantext" hidden></pre>
+        </div>
+
+        <div class="fl-card">
+          <h3 data-i18n="swNewT">New Swordland</h3>
+          <p class="fl-hint" data-i18n="swNewNote"></p>
+          <label for="sa-finished" data-i18n="swFinished">Finished event</label>
+          <input type="text" id="sa-finished" maxlength="60" autocomplete="off">
+          <label for="sa-next" data-i18n="swNext">Next event</label>
+          <input type="text" id="sa-next" maxlength="60" autocomplete="off">
+          <button class="fl-sec" type="button" id="sa-new" data-i18n="swNewBtn">Start new Swordland</button>
+        </div>
+        <p class="fl-msg" id="sa-msg" role="status" hidden></p>
+        <button type="button" class="linkbtn" id="sa-lock" data-i18n="lockLead">Lock leadership mode</button>
+      </div>
+    </div>
     <footer data-i18n="footerUtc">All event times are UTC.</footer>
   </section>
 
@@ -366,26 +429,27 @@
 
 <!-- Settings you edit: links (config.js) and pictures (config-images.js). -->
 <script src="config.js"></script>
-<script src="config-images.js?v=20261207b"></script>
+<script src="config-images.js?v=20261207c"></script>
 <!-- The code, one file per theme. -->
 <!-- Languages: one file per language (texts), then the small engine. -->
-<script src="lang/en.js?v=20261207b"></script>
-<script src="lang/it.js?v=20261207b"></script>
-<script src="lang/es.js?v=20261207b"></script>
-<script src="lang/de.js?v=20261207b"></script>
-<script src="lang/th.js?v=20261207b"></script>
-<script src="lang/zh.js?v=20261207b"></script>
-<script src="lang/ar.js?v=20261207b"></script>
-<script src="js/i18n.js?v=20261207b"></script>
-<script src="js/core.js?v=20261207b"></script>
-<script src="js/swordland.js?v=20261207b"></script>
-<script src="js/kvk.js?v=20261207b"></script>
-<script src="js/flame.js?v=20261207b"></script>
-<script src="js/buffs.js?v=20261207b"></script>
-<script src="js/schedule.js?v=20261207b"></script>
-<script src="js/guide-content.js?v=20261207b"></script>
-<script src="js/guide.js?v=20261207b"></script>
-<script src="js/main.js?v=20261207b"></script>
+<script src="lang/en.js?v=20261207c"></script>
+<script src="lang/it.js?v=20261207c"></script>
+<script src="lang/es.js?v=20261207c"></script>
+<script src="lang/de.js?v=20261207c"></script>
+<script src="lang/th.js?v=20261207c"></script>
+<script src="lang/zh.js?v=20261207c"></script>
+<script src="lang/ar.js?v=20261207c"></script>
+<script src="js/i18n.js?v=20261207c"></script>
+<script src="js/core.js?v=20261207c"></script>
+<script src="js/swordland.js?v=20261207c"></script>
+<script src="js/kvk.js?v=20261207c"></script>
+<script src="js/flame.js?v=20261207c"></script>
+<script src="js/swadmin.js?v=20261207c"></script>
+<script src="js/buffs.js?v=20261207c"></script>
+<script src="js/schedule.js?v=20261207c"></script>
+<script src="js/guide-content.js?v=20261207c"></script>
+<script src="js/guide.js?v=20261207c"></script>
+<script src="js/main.js?v=20261207c"></script>
 
 </body>
 </html>
