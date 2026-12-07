@@ -31,4 +31,6 @@ const TEAMS_URL_ICE = 'https://script.google.com/macros/s/AKfycbzjRpW1NxNf8BeQY5
 /* LEADERSHIP: address of the KvK web app (KvK sheet > Apps Script > Deploy > Web app, ends with /exec). */
 const KVK_URL = 'https://script.google.com/macros/s/AKfycby-sV_m_JE8_C1SpdR4Z2bt86KwmxDAkPmsPwI24IZpZZiyVnczMQJ63Zaz8MQCUa1bag/exec';
 
-const SCHEDULE_URL = 'https://script.google.com/macros/s/AKfycby-t1O88IV0aunTFFImA-ve7zaJFD1s4rE3lR8vz4LpB21ByfIJtznoQCw5n72-vl14Ww/exec'
+const SCHEDULE_URL = 'https://script.google.com/macros/s/AKfycby-t1O88IV0aunTFFImA-ve7zaJFD1s4rE3lR8vz4LpB21ByfIJtznoQCw5n72-vl14Ww/exec';
+
+const FLAME_URL = 'https://script.google.com/macros/s/AKfycbyq6aJlBDSc0_QAPPLo5oiDv-FTNsiaiwcAb2lNn3kYhBPZJFJPVDHM4HDX8B2czNi9/exec';
