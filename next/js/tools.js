@@ -1,7 +1,7 @@
 /* tools.js - Tools > Rally Countdown. Nothing is saved: the players only live on this page.
    Each player: total = rally time + march time. The player with the longest total starts first; the others start after
    (longest total - their total) seconds, plus the chosen gap (0 to 3 s) for every place in the order, so the rallies arrive together or 1-3 s apart. */
-let rcList = [], rcT0 = 0, rcTimer = null, rcAudio = null, rcWake = null, rcGap = 0;
+let rcList = [], rcT0 = 0, rcTimer = null, rcAudio = null, rcWake = null, rcGap = 0, rcEnd = 0;
 
 function rcMmss(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + (s % 60 < 10 ? '0' : '') + (s % 60); }
 function rcParse(v) {
@@ -63,7 +63,7 @@ function rcStart() {
   const max = Math.max.apply(null, list.map(function (p) { return p.tot; }));
   list.sort(function (a, b) { return (b.tot - a.tot) || a.n.localeCompare(b.n); });
   list.forEach(function (p, i) { p.gapAt = rcGap * i; p.at = (max - p.tot) + p.gapAt; p.done = false; p.fired = false; p.warn = -1; });
-  rcList = list; rcT0 = Date.now();
+  rcList = list; rcT0 = Date.now(); rcEnd = 0;
   document.getElementById('rc-setup').hidden = true; document.getElementById('rc-live').hidden = false;
   rcBeep(880, 0.2); rcKeepAwake(true);
   rcDraw(); clearInterval(rcTimer); rcTimer = setInterval(rcDraw, 100);
@@ -80,6 +80,11 @@ function rcDraw() {
   document.getElementById('rc-land').textContent = rcMmss(Math.ceil(Math.max(0, max - el0)));
   document.getElementById('rc-gapnote').textContent = rcGap && rcList.length > 1 ? t('rcLandGap', { n: rcGap * (rcList.length - 1) }) : '';
   const box = document.getElementById('rc-run'); box.textContent = '';
+  // when the landing timer reaches 0 (and every player has already started), wait 2 seconds and go back to the player list
+  if (el0 >= max && rcList.every(function (p) { return p.at <= el0; })) {
+    if (!rcEnd) rcEnd = Date.now() + 2000;
+    if (Date.now() >= rcEnd) { rcStop(true); return; }
+  }
   rcList.forEach(function (p, i) {
     const left = p.at - el0, due = left <= 0;
     if (due && !p.fired) { p.fired = true; rcBeep(1200, 0.45); rcBuzz([300, 100, 300]); }
