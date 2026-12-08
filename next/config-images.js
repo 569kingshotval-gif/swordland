@@ -27,7 +27,11 @@ const IMAGES = {
   flamereg:  { file: 'images/flame-reg-page.jpg', bg: 'images/flame-bg.jpg', ratio: '2320 / 464' },
   flameplan: { file: 'images/flame-plan-page.jpg', bg: 'images/flame-bg.jpg', ratio: '2320 / 464' },
 
-  buttons: { flame: 'images/btn-flame.jpg', 'flame-reg': 'images/btn-flame-reg.jpg', 'flame-plan': 'images/btn-flame-plan.jpg', 'kvk-troops': 'images/btn-kvk-troops.jpg', 'kvk-availability': 'images/btn-kvk-availability.jpg', swordland: 'images/btn-swordland.jpg', buffs: 'images/btn-buffs.jpg', schedule: 'images/btn-schedule.jpg', tri: 'images/btn-tri-2.jpg', guide: 'images/btn-guide-2.jpg', kvk: 'images/btn-kvk.jpg', ice: 'images/btn-ice.jpg', val: 'images/btn-val.jpg' },
+  // Tools: file = banner; bg = same background as the first page.
+  tools:    { file: 'images/tools-page.jpg', bg: 'images/kingshot.jpg', ratio: '2304 / 446' },
+  rallycd:  { file: 'images/rallycd-page.jpg', bg: 'images/kingshot.jpg', ratio: '2304 / 446' },
+
+  buttons: { tools: 'images/btn-tools.jpg', 'tools-rally': 'images/btn-rallycd.jpg', flame: 'images/btn-flame.jpg', 'flame-reg': 'images/btn-flame-reg.jpg', 'flame-plan': 'images/btn-flame-plan.jpg', 'kvk-troops': 'images/btn-kvk-troops.jpg', 'kvk-availability': 'images/btn-kvk-availability.jpg', swordland: 'images/btn-swordland.jpg', buffs: 'images/btn-buffs.jpg', schedule: 'images/btn-schedule.jpg', tri: 'images/btn-tri-2.jpg', guide: 'images/btn-guide-2.jpg', kvk: 'images/btn-kvk.jpg', ice: 'images/btn-ice.jpg', val: 'images/btn-val.jpg' },
 
   // home:      'images/....jpg',
   // events:    'images/....jpg',

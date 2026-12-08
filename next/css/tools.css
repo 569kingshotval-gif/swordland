@@ -1,0 +1,26 @@
+/* tools.css - Tools and Rally Countdown (cards and buttons come from flame.css) */
+#view-rallycd .rc-gap { display: grid; gap: 6px; }
+#view-rallycd .rc-gap label { font-weight: 700; }
+#view-rallycd select, #view-rallycd input[type="text"] { width: 100%; box-sizing: border-box; min-height: 46px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); color: var(--fg); font: inherit; font-size: 1rem; }
+.rc-rows { display: grid; gap: 8px; }
+.rc-row { display: grid; grid-template-columns: minmax(0, 1fr) 84px 92px 42px; gap: 8px; align-items: center; }
+.rc-hd { font-size: 0.75rem; color: var(--muted); font-weight: 600; }
+.rc-x { min-height: 46px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); color: var(--err); font-size: 1.1rem; cursor: pointer; }
+.rc-add { min-height: 46px; border-radius: 10px; border: 1px dashed var(--accent); background: none; color: var(--accent); font: inherit; font-weight: 700; cursor: pointer; }
+.rc-big { text-align: center; padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; margin-bottom: 12px; }
+.rc-big .rc-t { font-size: 3rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.rc-big .rc-l { color: var(--muted); font-size: 0.85rem; }
+.rc-run { display: grid; gap: 8px; margin-bottom: 12px; }
+.rc-p { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.rc-n { width: 28px; height: 28px; border-radius: 50%; background: var(--surface-2); display: grid; place-items: center; font-weight: 700; font-size: 0.85rem; }
+.rc-nm { font-weight: 700; word-break: break-word; }
+.rc-m { font-size: 0.8rem; color: var(--muted); }
+.rc-st { font-weight: 800; font-variant-numeric: tabular-nums; font-size: 1.3rem; text-align: right; }
+.rc-p.now { background: var(--gold-soft); border-color: var(--gold); animation: rcpulse .6s infinite alternate; }
+.rc-p.done { opacity: .6; }
+.rc-p.done .rc-st { color: var(--ok); font-size: 1rem; }
+.rc-tap { min-height: 46px; padding: 0 14px; border-radius: 10px; border: 0; background: var(--gold); color: #fff; font: inherit; font-weight: 800; cursor: pointer; }
+@keyframes rcpulse { from { box-shadow: 0 0 0 0 transparent; } to { box-shadow: 0 0 0 4px var(--gold); } }
+@media (prefers-reduced-motion: reduce) { .rc-p.now { animation: none; } }
+#view-rallycd .fl-card, #view-rallycd #rc-live { margin-top: 4px; }
+#view-rallycd #rc-live .fl-sec { width: 100%; }

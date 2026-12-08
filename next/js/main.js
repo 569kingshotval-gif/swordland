@@ -11,7 +11,8 @@ function route() {
   const parts = h.split('-');
   const al = ALLIANCES[parts[0]];
   let view = 'home';
-  if (parts[0] === 'flame') view = parts[1] === 'reg' ? 'flamereg' : parts[1] === 'plan' ? 'flameplan' : 'flame';
+  if (parts[0] === 'tools') view = parts[1] === 'rally' ? 'rallycd' : 'tools';
+  else if (parts[0] === 'flame') view = parts[1] === 'reg' ? 'flamereg' : parts[1] === 'plan' ? 'flameplan' : 'flame';
   else if (parts[0] === 'kvk' || parts[1] === 'kvk') view = 'kvk';   // KvK is shared by both alliances (old links ice-kvk / val-kvk still work)
   else if (al && al.events.length) {
     view = 'events';
@@ -20,7 +21,7 @@ function route() {
   }
   document.body.setAttribute('data-view', view);
   applyImages(view);
-  ['home', 'events', 'kvk', 'swordland', 'plan', 'buffs', 'schedule', 'guide', 'flame', 'flamereg', 'flameplan'].forEach(function (v) {
+  ['home', 'events', 'kvk', 'swordland', 'plan', 'buffs', 'schedule', 'guide', 'flame', 'flamereg', 'flameplan', 'tools', 'rallycd'].forEach(function (v) {
     document.getElementById('view-' + v).hidden = (v !== view);
   });
   if (al && al.events.length) {
@@ -46,6 +47,7 @@ function route() {
   if (view === 'swordland' || view === 'plan') { setSwordlandAlliance(parts[0]); syncSwAdmin(parts[0]); startTeams(); } else stopTeams();
   if (view === 'kvk') startKvk(); else stopKvk();
   if (view.indexOf('flame') === 0) startFlame(); else stopFlame();
+  if (view !== 'rallycd' && typeof rcStop === 'function') rcStop(false);
 }
 document.addEventListener('click', function (e) {
   const b = e.target.closest('[data-go]');
