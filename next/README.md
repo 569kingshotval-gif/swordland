@@ -93,3 +93,4 @@ Event titles and descriptions are shown exactly as leadership writes them (they 
 ## Tools (first page) and Rally Countdown
 - First page button "Tools" (`#tools`) -> list of tools -> `#tools-rally` (Rally Countdown). More tools can be added to the list in index.html (`view-tools`) and `js/tools.js` / `css/tools.css`.
 - Rally Countdown saves nothing. Arrival option: same time or 1, 2, 3 seconds apart. Pictures in `config-images.js` (`tools`, `rallycd`, buttons `tools`, `tools-rally`); the pages use the first page background.
+- Buffs Poll week type (leadership mode, below the chosen players): Normal week / Busy week / No buffs. It is written in cell B3 of the "Buffs Poll" tab (Normal / Busy / No buffs). No buffs = the poll stays closed and the site says so. It stays until changed. Needs the new `Buffs_Poll.gs` deployed as a new version.

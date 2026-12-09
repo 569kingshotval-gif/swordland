@@ -401,5 +401,13 @@ I18N_LANG.de={
  "rcPlayerPh": "Name",
  "rcRemove": "Entfernen",
  "rcWake": "Der Bildschirm bleibt während des Countdowns an.",
- "rcLandsAt": "kommt +{n} s"
+ "rcLandsAt": "kommt +{n} s",
+ "bwTitle": "Diese Woche",
+ "bwNote": "Wähle die Art der Woche. Sie bleibt, bis du sie änderst.",
+ "bwNormal": "Normale Woche: {v} Stimmen, {p} ausgewählte Spieler",
+ "bwBusy": "Volle Woche: {v} Stimmen, {p} ausgewählte Spieler",
+ "bwNone": "Keine Buffs diese Woche: die Umfrage bleibt geschlossen",
+ "bwSave": "Wochenart speichern",
+ "bwSaved": "Wochenart gespeichert.",
+ "bwNoneMsg": "Diese Woche gibt es keine Buffs. Die Umfrage ist geschlossen."
 };

@@ -401,5 +401,13 @@ I18N_LANG.it={
  "rcPlayerPh": "Nome",
  "rcRemove": "Rimuovi",
  "rcWake": "Lo schermo resta acceso durante il conto alla rovescia.",
- "rcLandsAt": "arriva +{n} s"
+ "rcLandsAt": "arriva +{n} s",
+ "bwTitle": "Questa settimana",
+ "bwNote": "Scegli il tipo di settimana. Resta così finché non lo cambi.",
+ "bwNormal": "Settimana normale: {v} voti, {p} giocatori scelti",
+ "bwBusy": "Settimana intensa: {v} voti, {p} giocatori scelti",
+ "bwNone": "Nessun buff questa settimana: il sondaggio resta chiuso",
+ "bwSave": "Salva il tipo di settimana",
+ "bwSaved": "Tipo di settimana salvato.",
+ "bwNoneMsg": "Questa settimana non ci sono buff. Il sondaggio è chiuso."
 };

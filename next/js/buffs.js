@@ -33,7 +33,8 @@ function applyOpen(res) {
   const full = !closed && res.full === true;
   document.getElementById('vote-btn').disabled = closed || full || !POLL_URL;
   document.getElementById('vote-name').disabled = closed || full;
-  if (closed) { setMsg('vote-msg', errText('closed'), 'err'); stateShown = true; }
+  if (res.week === 'none') { setMsg('vote-msg', t('bwNoneMsg'), 'warn'); stateShown = true; }
+  else if (closed) { setMsg('vote-msg', errText('closed'), 'err'); stateShown = true; }
   else if (full) { setMsg('vote-msg', t('votesFull', { n: res.limit }), 'warn'); stateShown = true; }
   else if (stateShown) { setMsg('vote-msg', ''); stateShown = false; }
 }
@@ -55,6 +56,7 @@ function renderVotes(res) {
   current = res;
   dirty = false;
   applyOpen(res);
+  drawWeek();
   count.textContent = res.limit ? t('votesOf', { n: res.count, m: res.limit }) : (res.count === 1 ? t('votes1') : t('votesN', { n: res.count }));
   if (!res.names.length) {
     const p = document.createElement('p'); p.className = 'empty'; p.textContent = t('noVotes'); box.appendChild(p); return;
@@ -216,3 +218,35 @@ LANG_HOOKS.push(function () {
   if (current) renderVotes(current);
   if (picks) { picks.typed = readPickRows(); renderPicks(); picks.typed = null; }
 });
+
+
+/* Leadership: week type (normal / busy / no buffs). Written in the poll tab of the sheet; no buffs = the poll stays closed. */
+let weekDirty = false;
+function drawWeek() {
+  const sel = document.getElementById('week-type');
+  if (!sel || !current || !current.weekOpts) return;
+  const keep = weekDirty ? sel.value : current.week;
+  sel.textContent = '';
+  const o = current.weekOpts;
+  [['normal', t('bwNormal', { v: o.normal.votes, p: o.normal.picks })], ['busy', t('bwBusy', { v: o.busy.votes, p: o.busy.picks })], ['none', t('bwNone')]].forEach(function (x) {
+    const op = document.createElement('option'); op.value = x[0]; op.textContent = x[1]; sel.appendChild(op);
+  });
+  sel.value = keep || 'normal';
+}
+document.getElementById('week-type').addEventListener('change', function () { weekDirty = true; });
+document.getElementById('week-save').addEventListener('click', function () {
+  const btn = document.getElementById('week-save');
+  btn.disabled = true; setMsg('week-msg', t('saving'));
+  pollCall({ action: 'setweek', code: leadCode, week: document.getElementById('week-type').value }).then(function (res) {
+    if (res && res.ok && res.week) {
+      weekDirty = false; setMsg('week-msg', t('bwSaved'), 'ok');
+      if (!dirty) renderVotes(res); else { current = res; drawWeek(); }
+      loadPicks();
+    } else if (res && res.ok) { setMsg('week-msg', t('err_old_script'), 'err'); }
+    else {
+      setMsg('week-msg', errText(res && res.error), 'err');
+      if (res && (res.error === 'bad_code' || res.error === 'locked' || res.error === 'no_code')) { leadCode = ''; dirty = false; leadUi(false); if (current) renderVotes(current); }
+    }
+  }).catch(function () { setMsg('week-msg', errText('server'), 'err'); }).then(function () { btn.disabled = false; });
+});
+LANG_HOOKS.push(drawWeek);
