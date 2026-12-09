@@ -5,13 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kingshot Sign-up</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Arabic:wght@500;700&family=Noto+Sans+Thai:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap">
-<link rel="stylesheet" href="css/base.css?v=20261207c">
-<link rel="stylesheet" href="css/kvk.css?v=20261207c">
-<link rel="stylesheet" href="css/flame.css?v=20261207c">
-<link rel="stylesheet" href="css/swordland.css?v=20261207c">
-<link rel="stylesheet" href="css/buffs.css?v=20261207c">
-<link rel="stylesheet" href="css/schedule.css?v=20261207c">
-<link rel="stylesheet" href="css/guide.css?v=20261207c">
+<link rel="stylesheet" href="css/base.css?v=20261208b">
+<link rel="stylesheet" href="css/kvk.css?v=20261208b">
+<link rel="stylesheet" href="css/flame.css?v=20261208b">
+<link rel="stylesheet" href="css/tools.css?v=20261208b">
+<link rel="stylesheet" href="css/swordland.css?v=20261208b">
+<link rel="stylesheet" href="css/buffs.css?v=20261208b">
+<link rel="stylesheet" href="css/schedule.css?v=20261208b">
+<link rel="stylesheet" href="css/guide.css?v=20261208b">
 </head>
 <body>
 
@@ -33,6 +34,7 @@
       <li><button class="btn" type="button" data-go="flame" data-picture="flame"><span><span data-i18n="flameName">Flamedragon Tyrant</span><small data-i18n="flameNote">VAL and ICE together</small></span><span class="go" data-i18n="openArrow">Open →</span></button></li>
       <li><button class="btn" type="button" data-go="ice" data-picture="ice"><span>ICE<small data-i18n="iceNote">Swordland</small></span><span class="go" data-i18n="chooseArrow">Choose →</span></button></li>
       <li><button class="btn" type="button" data-go="val" data-picture="val"><span>VAL<small data-i18n="valNote">Swordland · Buffs Poll</small></span><span class="go" data-i18n="chooseArrow">Choose →</span></button></li>
+      <li><button class="btn" type="button" data-go="tools" data-picture="tools"><span><span data-i18n="toolsName">Tools</span><small data-i18n="toolsNote">Small tools for the alliance</small></span><span class="go" data-i18n="openArrow">Open →</span></button></li>
     </ul>
   </section>
 
@@ -217,6 +219,42 @@
         <div class="wrap" id="fp-pts"></div>
       </div>
     </section>
+  </section>
+
+  <section id="view-tools" hidden>
+    <button class="back" type="button" data-go="" data-i18n="back">← Back</button>
+    <header>
+      <h2 data-i18n="toolsName">Tools</h2>
+      <p class="sub" data-i18n="toolsSub">Small tools for the alliance.</p>
+    </header>
+    <ul class="list">
+      <li><button class="btn" type="button" data-go="tools-rally" data-picture="tools-rally"><span><span data-i18n="rcName">Rally Countdown</span><small data-i18n="rcNote">Land all rallies on the target together</small></span><span class="go" data-i18n="openArrow">Open →</span></button></li>
+    </ul>
+  </section>
+
+  <section id="view-rallycd" hidden>
+    <button class="back" type="button" data-go="tools" data-i18n="back">← Back</button>
+    <header>
+      <h2 data-i18n="rcName">Rally Countdown</h2>
+      <p class="sub" data-i18n="rcIntro"></p>
+    </header>
+    <div class="fl-card" id="rc-setup">
+      <div class="rc-gap">
+        <label for="rc-gap" data-i18n="rcArrival">Arrival</label>
+        <select id="rc-gap"></select>
+      </div>
+      <div class="rc-row rc-hd"><span data-i18n="rcPlayer">Player</span><span data-i18n="rcMarch">March (m:ss)</span><span data-i18n="rcRally">Rally</span><span></span></div>
+      <div id="rc-rows" class="rc-rows"></div>
+      <button class="rc-add" type="button" id="rc-add" data-i18n="rcAdd">+ Add player</button>
+      <p class="fl-hint" data-i18n="rcHint"></p>
+      <p class="fl-msg err" id="rc-err" hidden></p>
+      <button class="fl-send" type="button" id="rc-start" data-i18n="rcStart">Start</button>
+    </div>
+    <div id="rc-live" hidden>
+      <div class="rc-big"><div class="rc-l" data-i18n="rcLand">First rally lands in</div><div class="rc-t" id="rc-land">0:00</div><div class="rc-l" id="rc-gapnote"></div></div>
+      <div class="rc-run" id="rc-run"></div>
+      <button class="fl-sec" type="button" id="rc-stop" data-i18n="rcStop">Stop</button>
+    </div>
   </section>
 
   <section id="view-swordland" hidden>
@@ -429,27 +467,28 @@
 
 <!-- Settings you edit: links (config.js) and pictures (config-images.js). -->
 <script src="config.js"></script>
-<script src="config-images.js?v=20261207c"></script>
+<script src="config-images.js?v=20261208b"></script>
 <!-- The code, one file per theme. -->
 <!-- Languages: one file per language (texts), then the small engine. -->
-<script src="lang/en.js?v=20261207c"></script>
-<script src="lang/it.js?v=20261207c"></script>
-<script src="lang/es.js?v=20261207c"></script>
-<script src="lang/de.js?v=20261207c"></script>
-<script src="lang/th.js?v=20261207c"></script>
-<script src="lang/zh.js?v=20261207c"></script>
-<script src="lang/ar.js?v=20261207c"></script>
-<script src="js/i18n.js?v=20261207c"></script>
-<script src="js/core.js?v=20261207c"></script>
-<script src="js/swordland.js?v=20261207c"></script>
-<script src="js/kvk.js?v=20261207c"></script>
-<script src="js/flame.js?v=20261207c"></script>
-<script src="js/swadmin.js?v=20261207c"></script>
-<script src="js/buffs.js?v=20261207c"></script>
-<script src="js/schedule.js?v=20261207c"></script>
-<script src="js/guide-content.js?v=20261207c"></script>
-<script src="js/guide.js?v=20261207c"></script>
-<script src="js/main.js?v=20261207c"></script>
+<script src="lang/en.js?v=20261208b"></script>
+<script src="lang/it.js?v=20261208b"></script>
+<script src="lang/es.js?v=20261208b"></script>
+<script src="lang/de.js?v=20261208b"></script>
+<script src="lang/th.js?v=20261208b"></script>
+<script src="lang/zh.js?v=20261208b"></script>
+<script src="lang/ar.js?v=20261208b"></script>
+<script src="js/i18n.js?v=20261208b"></script>
+<script src="js/core.js?v=20261208b"></script>
+<script src="js/swordland.js?v=20261208b"></script>
+<script src="js/kvk.js?v=20261208b"></script>
+<script src="js/flame.js?v=20261208b"></script>
+<script src="js/swadmin.js?v=20261208b"></script>
+<script src="js/tools.js?v=20261208b"></script>
+<script src="js/buffs.js?v=20261208b"></script>
+<script src="js/schedule.js?v=20261208b"></script>
+<script src="js/guide-content.js?v=20261208b"></script>
+<script src="js/guide.js?v=20261208b"></script>
+<script src="js/main.js?v=20261208b"></script>
 
 </body>
 </html>
