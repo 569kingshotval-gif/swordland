@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kingshot Sign-up</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Arabic:wght@500;700&family=Noto+Sans+Thai:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap">
-<link rel="stylesheet" href="css/base.css?v=20261210f">
-<link rel="stylesheet" href="css/kvk.css?v=20261210f">
-<link rel="stylesheet" href="css/flame.css?v=20261210f">
-<link rel="stylesheet" href="css/tools.css?v=20261210f">
-<link rel="stylesheet" href="css/swordland.css?v=20261210f">
-<link rel="stylesheet" href="css/buffs.css?v=20261210f">
-<link rel="stylesheet" href="css/schedule.css?v=20261210f">
-<link rel="stylesheet" href="css/guide.css?v=20261210f">
+<link rel="stylesheet" href="css/base.css?v=20261210g">
+<link rel="stylesheet" href="css/kvk.css?v=20261210g">
+<link rel="stylesheet" href="css/flame.css?v=20261210g">
+<link rel="stylesheet" href="css/tools.css?v=20261210g">
+<link rel="stylesheet" href="css/swordland.css?v=20261210g">
+<link rel="stylesheet" href="css/buffs.css?v=20261210g">
+<link rel="stylesheet" href="css/schedule.css?v=20261210g">
+<link rel="stylesheet" href="css/guide.css?v=20261210g">
 </head>
 <body>
 
@@ -532,6 +532,15 @@
           <button class="btn center" type="button" id="week-save" data-i18n="bwSave">Save week type</button>
           <p class="msg" id="week-msg" role="status" aria-live="polite"></p>
         </div>
+        <div id="rulebox" class="picks">
+          <h3 data-i18n="ruTitle">Last week's rule</h3>
+          <p class="sub" data-i18n="ruNote"></p>
+          <label class="chk rule-all"><input type="checkbox" id="rule-all"><span data-i18n="ruAll">Switch the rule off</span></label>
+          <p class="sub" id="rule-title"></p>
+          <div id="rule-list"></div>
+          <button class="btn center" type="button" id="rule-save" data-i18n="ruSave">Save rule settings</button>
+          <p class="msg" id="rule-msg" role="status" aria-live="polite"></p>
+        </div>
         <button class="linkbtn" type="button" id="lead-lock" data-i18n="lockLead">Lock leadership mode</button>
       </div>
       <p class="msg" id="lead-msg" role="status" aria-live="polite"></p>
@@ -569,29 +578,29 @@
 
 <!-- Settings you edit: links (config.js) and pictures (config-images.js). -->
 <script src="config.js"></script>
-<script src="config-images.js?v=20261210f"></script>
+<script src="config-images.js?v=20261210g"></script>
 <!-- The code, one file per theme. -->
 <!-- Languages: one file per language (texts), then the small engine. -->
-<script src="lang/en.js?v=20261210f"></script>
-<script src="lang/it.js?v=20261210f"></script>
-<script src="lang/es.js?v=20261210f"></script>
-<script src="lang/de.js?v=20261210f"></script>
-<script src="lang/th.js?v=20261210f"></script>
-<script src="lang/zh.js?v=20261210f"></script>
-<script src="lang/ar.js?v=20261210f"></script>
-<script src="js/i18n.js?v=20261210f"></script>
-<script src="js/core.js?v=20261210f"></script>
-<script src="js/swordland.js?v=20261210f"></script>
-<script src="js/kvk.js?v=20261210f"></script>
-<script src="js/flame.js?v=20261210f"></script>
-<script src="js/swadmin.js?v=20261210f"></script>
-<script src="js/tools.js?v=20261210f"></script>
-<script src="js/ftest.js?v=20261210f"></script>
-<script src="js/buffs.js?v=20261210f"></script>
-<script src="js/schedule.js?v=20261210f"></script>
-<script src="js/guide-content.js?v=20261210f"></script>
-<script src="js/guide.js?v=20261210f"></script>
-<script src="js/main.js?v=20261210f"></script>
+<script src="lang/en.js?v=20261210g"></script>
+<script src="lang/it.js?v=20261210g"></script>
+<script src="lang/es.js?v=20261210g"></script>
+<script src="lang/de.js?v=20261210g"></script>
+<script src="lang/th.js?v=20261210g"></script>
+<script src="lang/zh.js?v=20261210g"></script>
+<script src="lang/ar.js?v=20261210g"></script>
+<script src="js/i18n.js?v=20261210g"></script>
+<script src="js/core.js?v=20261210g"></script>
+<script src="js/swordland.js?v=20261210g"></script>
+<script src="js/kvk.js?v=20261210g"></script>
+<script src="js/flame.js?v=20261210g"></script>
+<script src="js/swadmin.js?v=20261210g"></script>
+<script src="js/tools.js?v=20261210g"></script>
+<script src="js/ftest.js?v=20261210g"></script>
+<script src="js/buffs.js?v=20261210g"></script>
+<script src="js/schedule.js?v=20261210g"></script>
+<script src="js/guide-content.js?v=20261210g"></script>
+<script src="js/guide.js?v=20261210g"></script>
+<script src="js/main.js?v=20261210g"></script>
 
 </body>
 </html>

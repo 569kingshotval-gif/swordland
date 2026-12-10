@@ -102,3 +102,7 @@ Event titles and descriptions are shown exactly as leadership writes them (they 
 - Players type 5 to 10 runs; the page drops the highest and lowest EI and shows the trimmed mean. Saving needs a player name + password (created on first save). "My results" shows their history and compares two tests (0.03 rule). Leadership (code) sees every test, read only.
 - Players can delete a saved test (button on each test); the player name stays. Leadership has "Reset a player's password" (search, pick, Reset). Button picture: `images/btn-ftest.jpg`.
 - Analysis tab (log in first): best EI / hits hardest / fewest losses / most consistent, formations compared (damage dealt vs your losses), heroes compared with your own average, and short advice. Worked out in the page from the player's saved tests. Optional "Opponent / note" box on each test (column I of the Tests tab; re-run "Set up (once)" in the sheet menu to add the new column titles).
+
+## Buffs Poll: last week's rule and names (leadership mode)
+- "Last week's rule" box: shows who cannot vote this week (travelled last week, from Poll History or Buff Picks). You can switch the rule off for everyone this week, or tick "Allow" for single players. It ends by itself on Monday.
+- Each name in the list has Edit and Remove (leadership mode only). Remove frees the place. Needs the new `Buffs_Poll.gs` deployed as a new version.
