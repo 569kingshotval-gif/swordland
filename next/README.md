@@ -93,6 +93,8 @@ Event titles and descriptions are shown exactly as leadership writes them (they 
 ## Tools (first page) and Rally Countdown
 - First page button "Tools" (`#tools`) -> list of tools -> `#tools-rally` (Rally Countdown). More tools can be added to the list in index.html (`view-tools`) and `js/tools.js` / `css/tools.css`.
 - Rally Countdown saves nothing. Arrival option: same time or 1, 2, 3 seconds apart. Pictures in `config-images.js` (`tools`, `rallycd`, buttons `tools`, `tools-rally`); the pages use the first page background.
+- Rally groups: up to 4 independent groups (own name, colour, arrival gap, players, Start/Stop and landing timer). Each group has a different beep pitch. "Stop all" stops every group. Nothing is saved.
+- Formation Test: the "Clear everything" button empties formation, heroes, note and run numbers (keeps name, password and the 7 conditions); it asks to confirm only if typed data was not saved.
 - Buffs Poll week type (leadership mode, below the chosen players): Normal week / Busy week / No buffs. It is written in cell B3 of the "Buffs Poll" tab (Normal / Busy / No buffs). No buffs = the poll stays closed and the site says so. It stays until changed. Needs the new `Buffs_Poll.gs` deployed as a new version.
 
 ## Tools > Formation Test (1v1 tests)

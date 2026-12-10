@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kingshot Sign-up</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Arabic:wght@500;700&family=Noto+Sans+Thai:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap">
-<link rel="stylesheet" href="css/base.css?v=20261210g">
-<link rel="stylesheet" href="css/kvk.css?v=20261210g">
-<link rel="stylesheet" href="css/flame.css?v=20261210g">
-<link rel="stylesheet" href="css/tools.css?v=20261210g">
-<link rel="stylesheet" href="css/swordland.css?v=20261210g">
-<link rel="stylesheet" href="css/buffs.css?v=20261210g">
-<link rel="stylesheet" href="css/schedule.css?v=20261210g">
-<link rel="stylesheet" href="css/guide.css?v=20261210g">
+<link rel="stylesheet" href="css/base.css?v=20261211b">
+<link rel="stylesheet" href="css/kvk.css?v=20261211b">
+<link rel="stylesheet" href="css/flame.css?v=20261211b">
+<link rel="stylesheet" href="css/tools.css?v=20261211b">
+<link rel="stylesheet" href="css/swordland.css?v=20261211b">
+<link rel="stylesheet" href="css/buffs.css?v=20261211b">
+<link rel="stylesheet" href="css/schedule.css?v=20261211b">
+<link rel="stylesheet" href="css/guide.css?v=20261211b">
 </head>
 <body>
 
@@ -266,6 +266,7 @@
         <p class="fl-hint" data-i18n="ftFormula"></p>
       </div>
       <div class="ft-res" id="ft-res"></div>
+      <button class="fl-sec ft-clear" type="button" id="ft-clear" data-i18n="ftClear">Clear everything</button>
       <div class="fl-card">
         <b data-i18n="ftSaveTitle">Save this result</b>
         <p class="fl-hint" data-i18n="ftSaveNote"></p>
@@ -331,25 +332,11 @@
     <button class="back" type="button" data-go="tools" data-i18n="back">← Back</button>
     <header>
       <h2 data-i18n="rcName">Rally Countdown</h2>
-      <p class="sub" data-i18n="rcIntro"></p>
+      <p class="sub" data-i18n="rcIntro2"></p>
     </header>
-    <div class="fl-card" id="rc-setup">
-      <div class="rc-gap">
-        <label for="rc-gap" data-i18n="rcArrival">Arrival</label>
-        <select id="rc-gap"></select>
-      </div>
-      <div class="rc-row rc-hd"><span data-i18n="rcPlayer">Player</span><span data-i18n="rcMarch">March (m:ss)</span><span data-i18n="rcRally">Rally</span><span></span></div>
-      <div id="rc-rows" class="rc-rows"></div>
-      <button class="rc-add" type="button" id="rc-add" data-i18n="rcAdd">+ Add player</button>
-      <p class="fl-hint" data-i18n="rcHint"></p>
-      <p class="fl-msg err" id="rc-err" hidden></p>
-      <button class="fl-send" type="button" id="rc-start" data-i18n="rcStart">Start</button>
-    </div>
-    <div id="rc-live" hidden>
-      <div class="rc-big"><div class="rc-l" data-i18n="rcLand">First rally lands in</div><div class="rc-t" id="rc-land">0:00</div><div class="rc-l" id="rc-gapnote"></div></div>
-      <div class="rc-run" id="rc-run"></div>
-      <button class="fl-sec" type="button" id="rc-stop" data-i18n="rcStop">Stop</button>
-    </div>
+    <div class="rg-top" id="rc-top" hidden><span id="rc-runcount"></span><button class="rc-stopall" type="button" id="rc-stopall" data-i18n="rcStopAll">Stop all</button></div>
+    <div id="rc-groups"></div>
+    <button class="rg-add" type="button" id="rc-addgroup" data-i18n="rcAddGroup">+ Add group</button>
   </section>
 
   <section id="view-swordland" hidden>
@@ -578,29 +565,29 @@
 
 <!-- Settings you edit: links (config.js) and pictures (config-images.js). -->
 <script src="config.js"></script>
-<script src="config-images.js?v=20261210g"></script>
+<script src="config-images.js?v=20261211b"></script>
 <!-- The code, one file per theme. -->
 <!-- Languages: one file per language (texts), then the small engine. -->
-<script src="lang/en.js?v=20261210g"></script>
-<script src="lang/it.js?v=20261210g"></script>
-<script src="lang/es.js?v=20261210g"></script>
-<script src="lang/de.js?v=20261210g"></script>
-<script src="lang/th.js?v=20261210g"></script>
-<script src="lang/zh.js?v=20261210g"></script>
-<script src="lang/ar.js?v=20261210g"></script>
-<script src="js/i18n.js?v=20261210g"></script>
-<script src="js/core.js?v=20261210g"></script>
-<script src="js/swordland.js?v=20261210g"></script>
-<script src="js/kvk.js?v=20261210g"></script>
-<script src="js/flame.js?v=20261210g"></script>
-<script src="js/swadmin.js?v=20261210g"></script>
-<script src="js/tools.js?v=20261210g"></script>
-<script src="js/ftest.js?v=20261210g"></script>
-<script src="js/buffs.js?v=20261210g"></script>
-<script src="js/schedule.js?v=20261210g"></script>
-<script src="js/guide-content.js?v=20261210g"></script>
-<script src="js/guide.js?v=20261210g"></script>
-<script src="js/main.js?v=20261210g"></script>
+<script src="lang/en.js?v=20261211b"></script>
+<script src="lang/it.js?v=20261211b"></script>
+<script src="lang/es.js?v=20261211b"></script>
+<script src="lang/de.js?v=20261211b"></script>
+<script src="lang/th.js?v=20261211b"></script>
+<script src="lang/zh.js?v=20261211b"></script>
+<script src="lang/ar.js?v=20261211b"></script>
+<script src="js/i18n.js?v=20261211b"></script>
+<script src="js/core.js?v=20261211b"></script>
+<script src="js/swordland.js?v=20261211b"></script>
+<script src="js/kvk.js?v=20261211b"></script>
+<script src="js/flame.js?v=20261211b"></script>
+<script src="js/swadmin.js?v=20261211b"></script>
+<script src="js/tools.js?v=20261211b"></script>
+<script src="js/ftest.js?v=20261211b"></script>
+<script src="js/buffs.js?v=20261211b"></script>
+<script src="js/schedule.js?v=20261211b"></script>
+<script src="js/guide-content.js?v=20261211b"></script>
+<script src="js/guide.js?v=20261211b"></script>
+<script src="js/main.js?v=20261211b"></script>
 
 </body>
 </html>

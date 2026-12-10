@@ -2,7 +2,7 @@
    (EI = enemy killed / your casualties), drops the highest and lowest run and shows the trimmed mean.
    Saving, history and the leadership read-only list use the Formation Tests web app (FTEST_URL in config.js).
    The password is only kept in memory while the page is open. */
-let ftN = 7, ftVals = [], ftUser = null, ftHist = [], ftTab = 'new', ftLeadCode = '', ftLeadAll = [], ftReady = false;
+let ftUnsaved = false, ftN = 7, ftVals = [], ftUser = null, ftHist = [], ftTab = 'new', ftLeadCode = '', ftLeadAll = [], ftReady = false;
 
 function ftEiOf(a, b) { a = Number(a); b = Number(b); return (a > 0 && b > 0) ? a / b : null; }
 /* One highest and one lowest run are dropped (if two runs tie, only one of them). Needs all runs filled. */
@@ -58,7 +58,7 @@ function ftDrawRows() {
     [0, 1].forEach(function (k) {
       const inp = document.createElement('input'); inp.type = 'text'; inp.inputMode = 'numeric'; inp.maxLength = 8; inp.autocomplete = 'off';
       inp.value = ftVals[i][k]; inp.setAttribute('aria-label', t(k ? 'ftColLoss' : 'ftColKill') + ' ' + (i + 1));
-      inp.addEventListener('input', function () { inp.value = inp.value.replace(/\D/g, ''); ftVals[i][k] = inp.value; ftCalcDraw(); });
+      inp.addEventListener('input', function () { inp.value = inp.value.replace(/\D/g, ''); ftVals[i][k] = inp.value; ftUnsaved = true; ftCalcDraw(); });
       row.appendChild(inp);
     });
     row.appendChild(el('span', 'ei', '–'));
@@ -102,6 +102,7 @@ function ftSave() {
     if (res && res.ok) {
       ftUser = { name: res.name || name, pass: pass };
       try { localStorage.setItem('ftName', ftUser.name); } catch (e) { /* ignore */ }
+      ftUnsaved = false;
       ftMsg('ft-save-msg', t(res.created ? 'ftSavedNew' : 'ftSaved', { name: ftUser.name }), 'ok');
     } else ftMsg('ft-save-msg', ftErr(res && res.error), 'err');
   }).catch(function () { ftMsg('ft-save-msg', errText('server'), 'err'); }).then(function () { btn.disabled = false; });
@@ -365,6 +366,18 @@ function ftDrawAn() {
   box.appendChild(ul);
 }
 document.getElementById('ft-an-go').addEventListener('click', function () { ftSetTab('mine'); });
+
+/* Clear button: empties the formation, heroes, note and all the run numbers for the next test. The player name, password and the 7 conditions stay. */
+function ftClear() {
+  const typed = ftVals.some(function (p) { return p && (p[0] || p[1]); });
+  if (typed && ftUnsaved && !window.confirm(t('ftClearAsk'))) return;
+  ['ft-form', 'ft-heroes', 'ft-opp'].forEach(function (id) { document.getElementById(id).value = ''; });
+  ftVals = []; ftUnsaved = false;
+  ftDrawRows(); ftMsg('ft-save-msg', '');
+}
+document.getElementById('ft-clear').addEventListener('click', ftClear);
+document.getElementById('ft-form').addEventListener('input', function () { ftUnsaved = true; });
+document.getElementById('ft-heroes').addEventListener('input', function () { ftUnsaved = true; });
 
 function startFtest() {
   if (!ftReady) {
