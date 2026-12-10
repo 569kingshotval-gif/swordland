@@ -9,6 +9,7 @@ if (typeof TEAMS_URL_ICE === 'undefined') window.TEAMS_URL_ICE = '';   // ICE Sw
 if (!LINKS.swordlandIce) LINKS.swordlandIce = {};                       // ICE Swordland forms (new in config.js)
 if (typeof KVK_URL === 'undefined') window.KVK_URL = '';
 if (typeof FLAME_URL === 'undefined') window.FLAME_URL = '';
+if (typeof FTEST_URL === 'undefined') window.FTEST_URL = '';   // Formation Tests web app (new in config.js)
 if (typeof SCHEDULE_URL === 'undefined') window.SCHEDULE_URL = '';   // VAL Schedule web app (new in config.js)
 
 /* Small helpers */
