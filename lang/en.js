@@ -401,5 +401,13 @@ I18N_LANG.en={
  "rcPlayerPh": "Name",
  "rcRemove": "Remove",
  "rcWake": "The screen stays on while the countdown runs.",
- "rcLandsAt": "lands +{n} s"
+ "rcLandsAt": "lands +{n} s",
+ "bwTitle": "This week",
+ "bwNote": "Choose the type of week. It stays until you change it.",
+ "bwNormal": "Normal week: {v} votes, {p} chosen players",
+ "bwBusy": "Busy week: {v} votes, {p} chosen players",
+ "bwNone": "No buffs this week: the poll stays closed",
+ "bwSave": "Save week type",
+ "bwSaved": "Week type saved.",
+ "bwNoneMsg": "There are no buffs this week. The poll is closed."
 };

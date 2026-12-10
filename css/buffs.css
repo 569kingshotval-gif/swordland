@@ -14,3 +14,14 @@
 .picks .pickrow input[type="text"] { margin: 0 0 4px; }
 .picks .pickrow label.chk { display: inline-flex; gap: 8px; align-items: center; font-weight: 400; min-height: 36px; }
 .picks .pickrow input[type="checkbox"] { width: 24px; height: 24px; accent-color: var(--accent); }
+
+/* week type box (leadership) */
+#weekbox { margin-top: 28px; padding-top: 20px; display: grid; gap: 14px; }
+#weekbox h3 { margin: 0; }
+#weekbox .sub { margin: 0; }
+#week-type { display: block; width: 100%; min-height: 52px; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); color: var(--fg); font: inherit; font-size: 1rem; }
+#week-type:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+#weekbox .btn { margin-top: 4px; }
+#week-msg { margin: 0; }
+.lead .picks .btn.center, #lead-on > .btn.center { margin-top: 6px; }
+#lead-lock { display: inline-block; margin-top: 24px; }

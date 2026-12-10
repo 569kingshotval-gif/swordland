@@ -401,5 +401,13 @@ I18N_LANG.zh={
  "rcPlayerPh": "名字",
  "rcRemove": "移除",
  "rcWake": "倒计时期间屏幕保持常亮。",
- "rcLandsAt": "晚 {n} 秒到达"
+ "rcLandsAt": "晚 {n} 秒到达",
+ "bwTitle": "本周",
+ "bwNote": "选择本周类型。会一直保持，直到你更改。",
+ "bwNormal": "普通周：{v} 票，选 {p} 名玩家",
+ "bwBusy": "繁忙周：{v} 票，选 {p} 名玩家",
+ "bwNone": "本周没有增益：投票保持关闭",
+ "bwSave": "保存周类型",
+ "bwSaved": "周类型已保存。",
+ "bwNoneMsg": "本周没有增益。投票已关闭。"
 };

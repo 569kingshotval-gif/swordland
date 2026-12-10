@@ -123,3 +123,24 @@ footer { color: var(--muted); font-size: 0.85rem; line-height: 1.5; }
 :lang(zh) body { font-family: var(--font-body), 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; }
 [dir="rtl"] th, [dir="rtl"] td { text-align: right; }
 [dir="rtl"] #view-kvk .scroll td:first-child, [dir="rtl"] #view-kvk .scroll th:first-child { left: auto; right: 0; }
+
+/* ---- Button style "gold" (whole site): one gold main button per page, everything else dark with a thin gold edge ---- */
+:root { --gb-dark: rgba(15,23,34,.88); --gb-edge: #b88a22; --gb-gold: #f2c14e; }
+html .btn:not(.imgbtn):not(.planbtn):not(.wip):not([aria-disabled="true"]),
+html .fl-sec, html .rc-add, html .rc-x {
+  background: var(--gb-dark); color: var(--gb-gold); border: 1px solid var(--gb-edge);
+  box-shadow: 0 2px 6px rgba(0,0,0,.28); font-weight: 700; transition: background-color .15s, box-shadow .15s;
+}
+html .btn:not(.imgbtn):not(.planbtn):not(.wip):not([aria-disabled="true"]):hover, html .fl-sec:hover:not(:disabled), html .rc-add:hover { background: rgba(40,52,70,.95); }
+html .btn:not(.imgbtn):not(.planbtn):not(.wip) small { color: #d9e2ee; opacity: .9; }
+html .btn.center, html .fl-send, html .fl-sec, html .rc-add { border-radius: 12px; min-height: 50px; }
+html .rc-add { border-style: solid; }
+html .rc-x { color: #ff8a80; }
+/* the main button */
+html #vote-btn, html #sch-save, html .fl-send, html #rc-start {
+  background: linear-gradient(#f7d77a, #e0a526); color: #3a2605; border: 1px solid #9a6b0c;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 2px 6px rgba(0,0,0,.35); font-weight: 700;
+}
+html #vote-btn:hover:not([disabled]), html #sch-save:hover, html .fl-send:hover:not(:disabled) { background: linear-gradient(#fbe08f, #eab335); }
+html #vote-btn small { color: #3a2605; }
+html .fl-send:disabled, html #vote-btn[disabled] { opacity: .55; }
