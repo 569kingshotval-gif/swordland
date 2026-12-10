@@ -36,3 +36,5 @@ const SCHEDULE_URL = 'https://script.google.com/macros/s/AKfycby-t1O88IV0aunTFFI
 
 /* LEADERSHIP: address of the Flamedragon web app (Schedule sheet > Apps Script > Deploy > Web app, ends with /exec). */
 const FLAME_URL = 'https://script.google.com/macros/s/AKfycbyq6aJlBDSc0_QAPPLo5oiDv-FTNsiaiwcAb2lNn3kYhBPZJFJPVDHM4HDX8B2czNi9/exec';
+
+const FTEST_URL = 'https://script.google.com/macros/s/AKfycbyrhtkNhEsvh2e9eEGJwQPA-Zx3AQXyYyocoEmPzwtKcEdxxxuUXHfrpqfeGkiltCDKWA/exec'
