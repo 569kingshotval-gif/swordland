@@ -467,7 +467,7 @@ I18N_LANG.zh={
  "ftHeroesIs": "英雄：{h}",
  "ftDetails": "查看各轮",
  "ftDel": "删除此测试",
- "ftDelAsk": "删除此测试？",
+ "ftDelAsk": "删除此测试？你的玩家名会保留。",
  "ftCmpTitle": "对比",
  "ftCmpPick": "请勾选恰好两个测试进行对比。",
  "ftCmpEqual": "差值 {d} 小于 0.03：视为相同。请选择占用高需求兵种更少的方案（例如把弓兵留给援军）。",
@@ -478,5 +478,14 @@ I18N_LANG.zh={
  "ftRulesRuns": "每个阵型做 5 到 10 轮相同的测试。每轮之间治疗所有伤兵。最高和最低的一轮会被剔除。",
  "ftLeadNote": "领导层模式（只读）：玩家保存的所有测试。",
  "ftSearch": "搜索玩家、阵型或英雄",
- "ftLeadCount": "显示 {n}/{m} 个测试"
+ "ftLeadCount": "显示 {n}/{m} 个测试",
+ "ftRpTitle": "重置玩家密码",
+ "ftRpNote": "输入部分名字并点击搜索，选择玩家后点击重置。测试会保留。玩家下次保存或登录时设置新密码。",
+ "ftRpSearch": "搜索",
+ "ftRpNone": "未找到玩家。",
+ "ftRpTests": "{n} 个测试",
+ "ftRpWaiting": "等待设置新密码",
+ "ftRpDo": "重置密码",
+ "ftRpAsk": "重置 {name} 的密码？",
+ "ftRpDone": "完成。{name} 下次保存或登录时设置新密码。"
 };

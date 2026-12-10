@@ -467,7 +467,7 @@ I18N_LANG.it={
  "ftHeroesIs": "Eroi: {h}",
  "ftDetails": "Mostra le prove",
  "ftDel": "Elimina questo test",
- "ftDelAsk": "Eliminare questo test?",
+ "ftDelAsk": "Eliminare questo test? Il tuo nome giocatore resta.",
  "ftCmpTitle": "Confronta",
  "ftCmpPick": "Seleziona esattamente due test per confrontarli.",
  "ftCmpEqual": "La differenza {d} è sotto 0,03: sono equivalenti. Scegli quella che usa meno truppe molto richieste (per esempio lasciando liberi gli Arcieri per i joiner).",
@@ -478,5 +478,14 @@ I18N_LANG.it={
  "ftRulesRuns": "Fai da 5 a 10 prove identiche per ogni formazione. Cura tutti i feriti tra una prova e l’altra. La prova più alta e quella più bassa vengono scartate.",
  "ftLeadNote": "Modalità leadership (sola lettura): tutti i test salvati dai giocatori.",
  "ftSearch": "Cerca giocatore, formazione o eroi",
- "ftLeadCount": "{n} test su {m} mostrati"
+ "ftLeadCount": "{n} test su {m} mostrati",
+ "ftRpTitle": "Reimposta la password di un giocatore",
+ "ftRpNote": "Scrivi parte del nome e premi Cerca, scegli il giocatore e premi Reimposta. I test restano. Il giocatore imposta una nuova password al prossimo salvataggio o accesso.",
+ "ftRpSearch": "Cerca",
+ "ftRpNone": "Nessun giocatore trovato.",
+ "ftRpTests": "{n} test",
+ "ftRpWaiting": "in attesa di una nuova password",
+ "ftRpDo": "Reimposta password",
+ "ftRpAsk": "Reimpostare la password di {name}?",
+ "ftRpDone": "Fatto. {name} imposta una nuova password al prossimo salvataggio o accesso."
 };

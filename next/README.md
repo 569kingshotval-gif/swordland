@@ -100,3 +100,4 @@ Event titles and descriptions are shown exactly as leadership writes them (they 
 - Needs `FTEST_URL` in your **config.js** (the /exec link of the Formation Tests web app): `const FTEST_URL = 'https://script.google.com/macros/s/.../exec';`
 - Files: `js/ftest.js`, styles at the end of `css/tools.css`. Google Sheet script: `Formation_Tests.gs` (separate sheet "Formation Tests", tabs Tests + Players).
 - Players type 5 to 10 runs; the page drops the highest and lowest EI and shows the trimmed mean. Saving needs a player name + password (created on first save). "My results" shows their history and compares two tests (0.03 rule). Leadership (code) sees every test, read only.
+- Players can delete a saved test (button on each test); the player name stays. Leadership has "Reset a player's password" (search, pick, Reset). Button picture: `images/btn-ftest.jpg`.

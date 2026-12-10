@@ -467,7 +467,7 @@ I18N_LANG.de={
  "ftHeroesIs": "Helden: {h}",
  "ftDetails": "Läufe anzeigen",
  "ftDel": "Diesen Test löschen",
- "ftDelAsk": "Diesen Test löschen?",
+ "ftDelAsk": "Diesen Test löschen? Dein Spielername bleibt erhalten.",
  "ftCmpTitle": "Vergleichen",
  "ftCmpPick": "Wähle genau zwei Tests zum Vergleichen.",
  "ftCmpEqual": "Der Unterschied {d} liegt unter 0,03: gleichwertig. Nimm die Formation, die weniger stark nachgefragte Truppen braucht (z. B. Schützen für Joiner freihalten).",
@@ -478,5 +478,14 @@ I18N_LANG.de={
  "ftRulesRuns": "Mache 5 bis 10 identische Läufe pro Formation. Heile alle Verwundeten zwischen den Läufen. Der höchste und der niedrigste Lauf werden gestrichen.",
  "ftLeadNote": "Leitungsmodus (nur lesen): alle von den Spielern gespeicherten Tests.",
  "ftSearch": "Spieler, Formation oder Helden suchen",
- "ftLeadCount": "{n} von {m} Tests angezeigt"
+ "ftLeadCount": "{n} von {m} Tests angezeigt",
+ "ftRpTitle": "Passwort eines Spielers zurücksetzen",
+ "ftRpNote": "Gib einen Teil des Namens ein und drücke Suchen, wähle den Spieler und drücke Zurücksetzen. Die Tests bleiben. Der Spieler legt beim nächsten Speichern oder Anmelden ein neues Passwort fest.",
+ "ftRpSearch": "Suchen",
+ "ftRpNone": "Kein Spieler gefunden.",
+ "ftRpTests": "{n} Tests",
+ "ftRpWaiting": "wartet auf ein neues Passwort",
+ "ftRpDo": "Passwort zurücksetzen",
+ "ftRpAsk": "Passwort von {name} zurücksetzen?",
+ "ftRpDone": "Erledigt. {name} legt beim nächsten Speichern oder Anmelden ein neues Passwort fest."
 };

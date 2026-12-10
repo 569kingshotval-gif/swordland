@@ -467,7 +467,7 @@ I18N_LANG.en={
  "ftHeroesIs": "Heroes: {h}",
  "ftDetails": "Show the runs",
  "ftDel": "Delete this test",
- "ftDelAsk": "Delete this test?",
+ "ftDelAsk": "Delete this test? Your player name stays.",
  "ftCmpTitle": "Compare",
  "ftCmpPick": "Tick exactly two tests to compare them.",
  "ftCmpEqual": "The difference {d} is under 0.03: they are equal. Choose the one that uses fewer high-demand troops (for example keeping Marksmen free for joiners).",
@@ -478,5 +478,14 @@ I18N_LANG.en={
  "ftRulesRuns": "Do 5 to 10 identical runs for each formation. Heal all the wounded between runs. The highest and the lowest run are dropped.",
  "ftLeadNote": "Leadership mode (read only): all the tests saved by the players.",
  "ftSearch": "Search player, formation or heroes",
- "ftLeadCount": "{n} of {m} tests shown"
+ "ftLeadCount": "{n} of {m} tests shown",
+ "ftRpTitle": "Reset a player's password",
+ "ftRpNote": "Type part of the name and press Search, pick the player, then press Reset. The tests stay. The player sets a new password the next time they save or log in.",
+ "ftRpSearch": "Search",
+ "ftRpNone": "No player found.",
+ "ftRpTests": "{n} tests",
+ "ftRpWaiting": "waiting for a new password",
+ "ftRpDo": "Reset password",
+ "ftRpAsk": "Reset the password of {name}?",
+ "ftRpDone": "Done. {name} sets a new password the next time they save or log in."
 };

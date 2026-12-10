@@ -467,7 +467,7 @@ I18N_LANG.es={
  "ftHeroesIs": "Héroes: {h}",
  "ftDetails": "Ver las pruebas",
  "ftDel": "Borrar esta prueba",
- "ftDelAsk": "¿Borrar esta prueba?",
+ "ftDelAsk": "¿Borrar esta prueba? Tu nombre de jugador se mantiene.",
  "ftCmpTitle": "Comparar",
  "ftCmpPick": "Marca exactamente dos pruebas para compararlas.",
  "ftCmpEqual": "La diferencia {d} es menor de 0,03: son equivalentes. Elige la que use menos tropas muy demandadas (por ejemplo dejando libres a los Arqueros para los joiners).",
@@ -478,5 +478,14 @@ I18N_LANG.es={
  "ftRulesRuns": "Haz de 5 a 10 pruebas idénticas por formación. Cura a todos los heridos entre pruebas. La prueba más alta y la más baja se descartan.",
  "ftLeadNote": "Modo liderazgo (solo lectura): todas las pruebas guardadas por los jugadores.",
  "ftSearch": "Buscar jugador, formación o héroes",
- "ftLeadCount": "{n} de {m} pruebas mostradas"
+ "ftLeadCount": "{n} de {m} pruebas mostradas",
+ "ftRpTitle": "Restablecer la contraseña de un jugador",
+ "ftRpNote": "Escribe parte del nombre y pulsa Buscar, elige al jugador y pulsa Restablecer. Las pruebas se mantienen. El jugador pone una contraseña nueva la próxima vez que guarde o entre.",
+ "ftRpSearch": "Buscar",
+ "ftRpNone": "No se encontró ningún jugador.",
+ "ftRpTests": "{n} pruebas",
+ "ftRpWaiting": "esperando una contraseña nueva",
+ "ftRpDo": "Restablecer contraseña",
+ "ftRpAsk": "¿Restablecer la contraseña de {name}?",
+ "ftRpDone": "Hecho. {name} pondrá una contraseña nueva la próxima vez que guarde o entre."
 };

@@ -127,9 +127,9 @@ function ftCard(x, pickable, del) {
   mid.appendChild(el('div', 'm', (x.player ? x.player + ' · ' : '') + ftDate(x.date) + ' · ' + t('ftRunsN', { n: x.n })));
   if (x.runs) {
     const d = document.createElement('details'); d.appendChild(el('summary', 'm', t('ftDetails'))); d.appendChild(ftRunsDetail(x.runs));
-    if (del) { const b = el('button', 'linkbtn', t('ftDel')); b.type = 'button'; b.addEventListener('click', function () { ftDelete(x.id); }); d.appendChild(b); }
     mid.appendChild(d);
   }
+  if (del) { const b = el('button', 'ft-del', t('ftDel')); b.type = 'button'; b.addEventListener('click', function () { ftDelete(x.id); }); mid.appendChild(b); }
   lb.appendChild(mid); lb.appendChild(el('div', 'e ' + (x.ei >= 1 ? 'good' : 'bad'), ftFmt(x.ei)));
   return lb;
 }
@@ -198,9 +198,45 @@ document.getElementById('ft-lead-form').addEventListener('submit', function (e) 
   }).catch(function () { ftMsg('ft-lead-msg', errText('server'), 'err'); }).then(function () { btn.disabled = false; });
 });
 document.getElementById('ft-lead-lock').addEventListener('click', function () {
-  ftLeadCode = ''; ftLeadAll = []; document.getElementById('ft-lead-on').hidden = true; document.getElementById('ft-lead-list').textContent = '';
+  ftLeadCode = ''; ftLeadAll = []; document.getElementById('ft-lead-on').hidden = true; document.getElementById('ft-lead-list').textContent = ''; document.getElementById('ft-rp-list').textContent = ''; document.getElementById('ft-rp-q').value = ''; ftMsg('ft-rp-msg', '');
 });
 document.getElementById('ft-lead-q').addEventListener('input', ftDrawLead);
+
+/* leadership: reset a player's password (type a name, pick the player, Reset) */
+let ftRpPick = '';
+function ftRpDraw(list) {
+  const box = document.getElementById('ft-rp-list'); box.textContent = ''; ftRpPick = ''; document.getElementById('ft-rp-do').disabled = true;
+  if (!list.length) { box.appendChild(el('p', 'fl-hint', t('ftRpNone'))); return; }
+  list.forEach(function (p) {
+    const lb = el('label', 'ft-rp-item'), r = document.createElement('input'); r.type = 'radio'; r.name = 'ft-rp'; r.value = p.name;
+    r.addEventListener('change', function () { ftRpPick = p.name; document.getElementById('ft-rp-do').disabled = false; });
+    lb.appendChild(r);
+    const tx = el('span', '', p.name); lb.appendChild(tx);
+    lb.appendChild(el('span', 'm', t('ftRpTests', { n: p.tests }) + (p.reset ? ' · ' + t('ftRpWaiting') : '')));
+    box.appendChild(lb);
+  });
+}
+function ftRpFind() {
+  const q = document.getElementById('ft-rp-q').value.trim();
+  ftMsg('ft-rp-msg', t('checking'), '');
+  ftCall({ action: 'players', code: ftLeadCode, q: q }).then(function (res) {
+    if (res && res.ok) { ftMsg('ft-rp-msg', ''); ftRpDraw(res.players || []); }
+    else ftMsg('ft-rp-msg', ftErr(res && res.error), 'err');
+  }).catch(function () { ftMsg('ft-rp-msg', errText('server'), 'err'); });
+}
+document.getElementById('ft-rp-find').addEventListener('click', ftRpFind);
+document.getElementById('ft-rp-q').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); ftRpFind(); } });
+document.getElementById('ft-rp-do').addEventListener('click', function () {
+  if (!ftRpPick || !window.confirm(t('ftRpAsk', { name: ftRpPick }))) return;
+  const name = ftRpPick;
+  ftCall({ action: 'resetpw', code: ftLeadCode, name: name }).then(function (res) {
+    if (res && res.ok) { ftMsg('ft-rp-msg', t('ftRpDone', { name: res.name || name }), 'ok'); ftRpFind2(); }
+    else ftMsg('ft-rp-msg', ftErr(res && res.error), 'err');
+  }).catch(function () { ftMsg('ft-rp-msg', errText('server'), 'err'); });
+});
+function ftRpFind2() {   // refresh the list after a reset but keep the "done" message
+  ftCall({ action: 'players', code: ftLeadCode, q: document.getElementById('ft-rp-q').value.trim() }).then(function (res) { if (res && res.ok) ftRpDraw(res.players || []); });
+}
 
 /* ---------- tabs, login, start ---------- */
 function ftSetTab(tab) {
