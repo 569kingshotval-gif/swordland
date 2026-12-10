@@ -93,4 +93,18 @@ Event titles and descriptions are shown exactly as leadership writes them (they 
 ## Tools (first page) and Rally Countdown
 - First page button "Tools" (`#tools`) -> list of tools -> `#tools-rally` (Rally Countdown). More tools can be added to the list in index.html (`view-tools`) and `js/tools.js` / `css/tools.css`.
 - Rally Countdown saves nothing. Arrival option: same time or 1, 2, 3 seconds apart. Pictures in `config-images.js` (`tools`, `rallycd`, buttons `tools`, `tools-rally`); the pages use the first page background.
+- Rally groups: up to 4 independent groups (own name, colour, arrival gap, players, Start/Stop and landing timer). Each group has a different beep pitch. "Stop all" stops every group. Nothing is saved.
+- Formation Test: the "Clear everything" button empties formation, heroes, note and run numbers (keeps name, password and the 7 conditions); it asks to confirm only if typed data was not saved.
 - Buffs Poll week type (leadership mode, below the chosen players): Normal week / Busy week / No buffs. It is written in cell B3 of the "Buffs Poll" tab (Normal / Busy / No buffs). No buffs = the poll stays closed and the site says so. It stays until changed. Needs the new `Buffs_Poll.gs` deployed as a new version.
+
+## Tools > Formation Test (1v1 tests)
+- Page: `#tools-test`. Second button inside Tools (after Rally Countdown).
+- Needs `FTEST_URL` in your **config.js** (the /exec link of the Formation Tests web app): `const FTEST_URL = 'https://script.google.com/macros/s/.../exec';`
+- Files: `js/ftest.js`, styles at the end of `css/tools.css`. Google Sheet script: `Formation_Tests.gs` (separate sheet "Formation Tests", tabs Tests + Players).
+- Players type 5 to 10 runs; the page drops the highest and lowest EI and shows the trimmed mean. Saving needs a player name + password (created on first save). "My results" shows their history and compares two tests (0.03 rule). Leadership (code) sees every test, read only.
+- Players can delete a saved test (button on each test); the player name stays. Leadership has "Reset a player's password" (search, pick, Reset). Button picture: `images/btn-ftest.jpg`.
+- Analysis tab (log in first): best EI / hits hardest / fewest losses / most consistent, formations compared (damage dealt vs your losses), heroes compared with your own average, and short advice. Worked out in the page from the player's saved tests. Optional "Opponent / note" box on each test (column I of the Tests tab; re-run "Set up (once)" in the sheet menu to add the new column titles).
+
+## Buffs Poll: last week's rule and names (leadership mode)
+- "Last week's rule" box: shows who cannot vote this week (travelled last week, from Poll History or Buff Picks). You can switch the rule off for everyone this week, or tick "Allow" for single players. It ends by itself on Monday.
+- Each name in the list has Edit and Remove (leadership mode only). Remove frees the place. Needs the new `Buffs_Poll.gs` deployed as a new version.

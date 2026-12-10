@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kingshot Sign-up</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Arabic:wght@500;700&family=Noto+Sans+Thai:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap">
-<link rel="stylesheet" href="css/base.css?v=20261210a">
-<link rel="stylesheet" href="css/kvk.css?v=20261210a">
-<link rel="stylesheet" href="css/flame.css?v=20261210a">
-<link rel="stylesheet" href="css/tools.css?v=20261210a">
-<link rel="stylesheet" href="css/swordland.css?v=20261210a">
-<link rel="stylesheet" href="css/buffs.css?v=20261210a">
-<link rel="stylesheet" href="css/schedule.css?v=20261210a">
-<link rel="stylesheet" href="css/guide.css?v=20261210a">
+<link rel="stylesheet" href="css/base.css?v=20261211b">
+<link rel="stylesheet" href="css/kvk.css?v=20261211b">
+<link rel="stylesheet" href="css/flame.css?v=20261211b">
+<link rel="stylesheet" href="css/tools.css?v=20261211b">
+<link rel="stylesheet" href="css/swordland.css?v=20261211b">
+<link rel="stylesheet" href="css/buffs.css?v=20261211b">
+<link rel="stylesheet" href="css/schedule.css?v=20261211b">
+<link rel="stylesheet" href="css/guide.css?v=20261211b">
 </head>
 <body>
 
@@ -229,32 +229,114 @@
     </header>
     <ul class="list">
       <li><button class="btn" type="button" data-go="tools-rally" data-picture="tools-rally"><span><span data-i18n="rcName">Rally Countdown</span><small data-i18n="rcNote">Land all rallies on the target together</small></span><span class="go" data-i18n="openArrow">Open →</span></button></li>
+      <li><button class="btn" type="button" data-go="tools-test" data-picture="tools-test"><span><span data-i18n="ftName">Formation Test</span><small data-i18n="ftNote">Find your best formation with 1v1 tests</small></span><span class="go" data-i18n="openArrow">Open →</span></button></li>
     </ul>
+  </section>
+
+  <section id="view-ftest" hidden>
+    <button class="back" type="button" data-go="tools" data-i18n="back">← Back</button>
+    <header>
+      <h2 data-i18n="ftName">Formation Test</h2>
+      <p class="sub" data-i18n="ftIntro"></p>
+    </header>
+    <div class="seg ft-tabs" role="tablist" id="ft-tabs">
+      <button type="button" role="tab" data-t="new" aria-selected="true" data-i18n="ftTabNew">New test</button>
+      <button type="button" role="tab" data-t="mine" aria-selected="false" data-i18n="ftTabMine">My results</button>
+      <button type="button" role="tab" data-t="an" aria-selected="false" data-i18n="ftTabAn">Analysis</button>
+      <button type="button" role="tab" data-t="rules" aria-selected="false" data-i18n="ftTabRules">Rules</button>
+    </div>
+
+    <div id="ft-new">
+      <details class="fl-card" id="ft-chk"><summary><b data-i18n="ftChkTitle"></b> <span id="ft-chkn" class="muted">0 / 7</span></summary>
+        <ul class="ft-chk" id="ft-chklist"></ul>
+      </details>
+      <div class="fl-card">
+        <label for="ft-form" data-i18n="ftFormation">Formation</label>
+        <input type="text" id="ft-form" maxlength="80" autocomplete="off" data-i18n-attr="placeholder:ftFormPh">
+        <label for="ft-heroes" data-i18n="ftHeroes">Heroes</label>
+        <input type="text" id="ft-heroes" maxlength="120" autocomplete="off" data-i18n-attr="placeholder:ftHeroesPh">
+        <label for="ft-opp" data-i18n="ftOpp">Opponent / note (optional)</label>
+        <input type="text" id="ft-opp" maxlength="80" autocomplete="off" data-i18n-attr="placeholder:ftOppPh">
+        <label data-i18n="ftRuns">How many runs? (5 to 10)</label>
+        <div class="ft-chips" id="ft-runs"></div>
+      </div>
+      <div class="fl-card">
+        <div class="ft-th"><span data-i18n="ftColRun">Run</span><span data-i18n="ftColKill">Enemy killed / wounded</span><span data-i18n="ftColLoss">Your casualties</span><span data-i18n="ftColEi">EI</span></div>
+        <div id="ft-rows"></div>
+        <p class="fl-hint" data-i18n="ftFormula"></p>
+      </div>
+      <div class="ft-res" id="ft-res"></div>
+      <button class="fl-sec ft-clear" type="button" id="ft-clear" data-i18n="ftClear">Clear everything</button>
+      <div class="fl-card">
+        <b data-i18n="ftSaveTitle">Save this result</b>
+        <p class="fl-hint" data-i18n="ftSaveNote"></p>
+        <div class="ft-two"><input type="text" id="ft-user" maxlength="24" autocomplete="username" data-i18n-attr="placeholder:ftPlayer"><input type="password" id="ft-pass" maxlength="40" autocomplete="current-password" data-i18n-attr="placeholder:ftPass"></div>
+        <p class="fl-msg" id="ft-save-msg" hidden></p>
+        <button class="fl-send" type="button" id="ft-save" data-i18n="ftSave">Save result</button>
+      </div>
+    </div>
+
+    <div id="ft-mine" hidden>
+      <form class="fl-card" id="ft-login" autocomplete="on">
+        <b data-i18n="ftMineLogin">Log in to see your saved tests</b>
+        <div class="ft-two"><input type="text" id="ft-user2" maxlength="24" autocomplete="username" data-i18n-attr="placeholder:ftPlayer"><input type="password" id="ft-pass2" maxlength="40" autocomplete="current-password" data-i18n-attr="placeholder:ftPass"></div>
+        <p class="fl-msg" id="ft-login-msg" hidden></p>
+        <button class="fl-send" type="submit" id="ft-login-btn" data-i18n="ftLogin">Log in</button>
+      </form>
+      <div id="ft-mine-on" hidden>
+        <div class="fl-card ft-who"><b id="ft-who"></b><button type="button" class="linkbtn" id="ft-logout" data-i18n="ftLogout">Log out</button></div>
+        <div id="ft-hist"></div>
+        <div class="fl-card" id="ft-cmp"></div>
+      </div>
+    </div>
+
+    <div id="ft-an" hidden>
+      <div class="fl-card" id="ft-an-login" hidden><p data-i18n="ftAnLogin"></p><button type="button" class="fl-sec" id="ft-an-go" data-i18n="ftAnGo">Go to My results</button></div>
+      <div id="ft-an-on" hidden></div>
+    </div>
+
+    <div id="ft-rules" hidden>
+      <div class="fl-card">
+        <b data-i18n="ftRulesTitle">Decision rule</b>
+        <p data-i18n="ftRules1"></p><p data-i18n="ftRules2"></p><p data-i18n="ftRulesRuns"></p>
+      </div>
+    </div>
+
+    <div class="lead fl-lead">
+      <button type="button" class="linkbtn" id="ft-lead-toggle" data-i18n="leadership">Leadership</button>
+      <form class="form" id="ft-lead-form" hidden autocomplete="off">
+        <label for="ft-lead-code" data-i18n="leadCode">Leadership code</label>
+        <input type="password" id="ft-lead-code" autocomplete="off">
+        <button class="btn center" type="submit" id="ft-lead-btn" data-i18n="unlock">Unlock</button>
+      </form>
+      <p class="fl-msg" id="ft-lead-msg" hidden></p>
+      <div id="ft-lead-on" hidden>
+        <p class="sub" data-i18n="ftLeadNote"></p>
+        <div class="fl-card" id="ft-rp">
+          <b data-i18n="ftRpTitle">Reset a player's password</b>
+          <p class="fl-hint" data-i18n="ftRpNote"></p>
+          <div class="ft-two ft-rp-row"><input type="text" id="ft-rp-q" maxlength="24" autocomplete="off" data-i18n-attr="placeholder:ftPlayer"><button type="button" class="fl-sec" id="ft-rp-find" data-i18n="ftRpSearch">Search</button></div>
+          <div id="ft-rp-list" class="ft-rp-list"></div>
+          <p class="fl-msg" id="ft-rp-msg" hidden></p>
+          <button type="button" class="fl-sec" id="ft-rp-do" disabled data-i18n="ftRpDo">Reset password</button>
+        </div>
+        <input type="text" id="ft-lead-q" autocomplete="off" data-i18n-attr="placeholder:ftSearch">
+        <p class="fl-hint" id="ft-lead-count"></p>
+        <div id="ft-lead-list"></div>
+        <button type="button" class="linkbtn" id="ft-lead-lock" data-i18n="lockLead">Lock leadership mode</button>
+      </div>
+    </div>
   </section>
 
   <section id="view-rallycd" hidden>
     <button class="back" type="button" data-go="tools" data-i18n="back">← Back</button>
     <header>
       <h2 data-i18n="rcName">Rally Countdown</h2>
-      <p class="sub" data-i18n="rcIntro"></p>
+      <p class="sub" data-i18n="rcIntro2"></p>
     </header>
-    <div class="fl-card" id="rc-setup">
-      <div class="rc-gap">
-        <label for="rc-gap" data-i18n="rcArrival">Arrival</label>
-        <select id="rc-gap"></select>
-      </div>
-      <div class="rc-row rc-hd"><span data-i18n="rcPlayer">Player</span><span data-i18n="rcMarch">March (m:ss)</span><span data-i18n="rcRally">Rally</span><span></span></div>
-      <div id="rc-rows" class="rc-rows"></div>
-      <button class="rc-add" type="button" id="rc-add" data-i18n="rcAdd">+ Add player</button>
-      <p class="fl-hint" data-i18n="rcHint"></p>
-      <p class="fl-msg err" id="rc-err" hidden></p>
-      <button class="fl-send" type="button" id="rc-start" data-i18n="rcStart">Start</button>
-    </div>
-    <div id="rc-live" hidden>
-      <div class="rc-big"><div class="rc-l" data-i18n="rcLand">First rally lands in</div><div class="rc-t" id="rc-land">0:00</div><div class="rc-l" id="rc-gapnote"></div></div>
-      <div class="rc-run" id="rc-run"></div>
-      <button class="fl-sec" type="button" id="rc-stop" data-i18n="rcStop">Stop</button>
-    </div>
+    <div class="rg-top" id="rc-top" hidden><span id="rc-runcount"></span><button class="rc-stopall" type="button" id="rc-stopall" data-i18n="rcStopAll">Stop all</button></div>
+    <div id="rc-groups"></div>
+    <button class="rg-add" type="button" id="rc-addgroup" data-i18n="rcAddGroup">+ Add group</button>
   </section>
 
   <section id="view-swordland" hidden>
@@ -437,6 +519,15 @@
           <button class="btn center" type="button" id="week-save" data-i18n="bwSave">Save week type</button>
           <p class="msg" id="week-msg" role="status" aria-live="polite"></p>
         </div>
+        <div id="rulebox" class="picks">
+          <h3 data-i18n="ruTitle">Last week's rule</h3>
+          <p class="sub" data-i18n="ruNote"></p>
+          <label class="chk rule-all"><input type="checkbox" id="rule-all"><span data-i18n="ruAll">Switch the rule off</span></label>
+          <p class="sub" id="rule-title"></p>
+          <div id="rule-list"></div>
+          <button class="btn center" type="button" id="rule-save" data-i18n="ruSave">Save rule settings</button>
+          <p class="msg" id="rule-msg" role="status" aria-live="polite"></p>
+        </div>
         <button class="linkbtn" type="button" id="lead-lock" data-i18n="lockLead">Lock leadership mode</button>
       </div>
       <p class="msg" id="lead-msg" role="status" aria-live="polite"></p>
@@ -474,28 +565,29 @@
 
 <!-- Settings you edit: links (config.js) and pictures (config-images.js). -->
 <script src="config.js"></script>
-<script src="config-images.js?v=20261210a"></script>
+<script src="config-images.js?v=20261211b"></script>
 <!-- The code, one file per theme. -->
 <!-- Languages: one file per language (texts), then the small engine. -->
-<script src="lang/en.js?v=20261210a"></script>
-<script src="lang/it.js?v=20261210a"></script>
-<script src="lang/es.js?v=20261210a"></script>
-<script src="lang/de.js?v=20261210a"></script>
-<script src="lang/th.js?v=20261210a"></script>
-<script src="lang/zh.js?v=20261210a"></script>
-<script src="lang/ar.js?v=20261210a"></script>
-<script src="js/i18n.js?v=20261210a"></script>
-<script src="js/core.js?v=20261210a"></script>
-<script src="js/swordland.js?v=20261210a"></script>
-<script src="js/kvk.js?v=20261210a"></script>
-<script src="js/flame.js?v=20261210a"></script>
-<script src="js/swadmin.js?v=20261210a"></script>
-<script src="js/tools.js?v=20261210a"></script>
-<script src="js/buffs.js?v=20261210a"></script>
-<script src="js/schedule.js?v=20261210a"></script>
-<script src="js/guide-content.js?v=20261210a"></script>
-<script src="js/guide.js?v=20261210a"></script>
-<script src="js/main.js?v=20261210a"></script>
+<script src="lang/en.js?v=20261211b"></script>
+<script src="lang/it.js?v=20261211b"></script>
+<script src="lang/es.js?v=20261211b"></script>
+<script src="lang/de.js?v=20261211b"></script>
+<script src="lang/th.js?v=20261211b"></script>
+<script src="lang/zh.js?v=20261211b"></script>
+<script src="lang/ar.js?v=20261211b"></script>
+<script src="js/i18n.js?v=20261211b"></script>
+<script src="js/core.js?v=20261211b"></script>
+<script src="js/swordland.js?v=20261211b"></script>
+<script src="js/kvk.js?v=20261211b"></script>
+<script src="js/flame.js?v=20261211b"></script>
+<script src="js/swadmin.js?v=20261211b"></script>
+<script src="js/tools.js?v=20261211b"></script>
+<script src="js/ftest.js?v=20261211b"></script>
+<script src="js/buffs.js?v=20261211b"></script>
+<script src="js/schedule.js?v=20261211b"></script>
+<script src="js/guide-content.js?v=20261211b"></script>
+<script src="js/guide.js?v=20261211b"></script>
+<script src="js/main.js?v=20261211b"></script>
 
 </body>
 </html>

@@ -4,7 +4,7 @@
 /* ---------------- Buffs Poll ---------------- */
 const ERRORS = {   // server error code -> text key in lang/*.js
   closed: 'err_closed', empty: 'err_empty', too_long: 'err_too_long', full: 'err_full', no_poll: 'err_no_poll',
-  bad_code: 'err_bad_code', locked: 'err_locked', no_code: 'err_no_code', server: 'err_server', too_many: 'err_too_many', old_script: 'err_old_script'
+  bad_code: 'err_bad_code', locked: 'err_locked', no_code: 'err_no_code', server: 'err_server', too_many: 'err_too_many', old_script: 'err_old_script', duplicate: 'err_duplicate', not_found: 'err_not_found'
 };
 function errText(code, vars) { return t(ERRORS[code] || ERRORS.server, vars); }
 let pollTimer = null;
@@ -65,7 +65,8 @@ function renderVotes(res) {
   res.names.forEach(function (n, i) {
     const tr = document.createElement('tr');
     const a = document.createElement('td'); a.className = 'n'; a.textContent = String(i + 1);
-    const b = document.createElement('td'); b.textContent = n.name;
+    const b = document.createElement('td');
+    if (leadCode) { b.appendChild(nameCell(n.name)); } else b.textContent = n.name;
     const c = document.createElement('td'); c.className = 't';
     if (leadCode) {
       const lab = document.createElement('label'); lab.className = 'chk';
@@ -79,6 +80,50 @@ function renderVotes(res) {
     tr.appendChild(a); tr.appendChild(b); tr.appendChild(c); tbl.appendChild(tr);
   });
   box.appendChild(tbl);
+}
+
+/* Leadership: change a name (typing mistake) or remove it from this week's list */
+function nameCell(name) {
+  const w = document.createElement('div'); w.className = 'namecell';
+  const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = name; w.appendChild(nm);
+  const act = document.createElement('div'); act.className = 'nameact';
+  const ed = document.createElement('button'); ed.type = 'button'; ed.className = 'linkbtn'; ed.textContent = t('nmEdit');
+  const rm = document.createElement('button'); rm.type = 'button'; rm.className = 'linkbtn'; rm.textContent = t('nmRemove');
+  ed.addEventListener('click', function () { startRename(w, name); });
+  rm.addEventListener('click', function () { removeName(name); });
+  act.appendChild(ed); act.appendChild(rm); w.appendChild(act);
+  return w;
+}
+function startRename(w, name) {
+  dirty = true;   // keeps the 30 second refresh from erasing what is being typed
+  w.textContent = '';
+  const inp = document.createElement('input'); inp.type = 'text'; inp.maxLength = 40; inp.value = name; inp.autocomplete = 'off'; inp.autocapitalize = 'off'; inp.spellcheck = false;
+  inp.setAttribute('aria-label', t('nmEdit'));
+  const act = document.createElement('div'); act.className = 'nameact';
+  const ok = document.createElement('button'); ok.type = 'button'; ok.className = 'linkbtn'; ok.textContent = t('nmSave');
+  const no = document.createElement('button'); no.type = 'button'; no.className = 'linkbtn'; no.textContent = t('nmCancel');
+  const done = function () { dirty = false; if (current) renderVotes(current); };
+  no.addEventListener('click', done);
+  const save = function () {
+    const to = inp.value.trim();
+    if (!to || to === name) { done(); return; }
+    ok.disabled = true; setMsg('lead-msg', t('saving'));
+    pollCall({ action: 'rename', code: leadCode, from: name, to: to }).then(function (res) {
+      if (res && res.ok) { setMsg('lead-msg', t('saved'), 'ok'); renderVotes(res); }
+      else { setMsg('lead-msg', errText(res && res.error), 'err'); ok.disabled = false; }
+    }).catch(function () { setMsg('lead-msg', errText('server'), 'err'); ok.disabled = false; });
+  };
+  ok.addEventListener('click', save);
+  inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); save(); } else if (e.key === 'Escape') done(); });
+  act.appendChild(ok); act.appendChild(no); w.appendChild(inp); w.appendChild(act); inp.focus(); inp.select();
+}
+function removeName(name) {
+  if (!window.confirm(t('nmRemoveAsk', { name: name }))) return;
+  setMsg('lead-msg', t('saving'));
+  pollCall({ action: 'remove', code: leadCode, name: name }).then(function (res) {
+    if (res && res.ok) { setMsg('lead-msg', t('saved'), 'ok'); renderVotes(res); }
+    else setMsg('lead-msg', errText(res && res.error), 'err');
+  }).catch(function () { setMsg('lead-msg', errText('server'), 'err'); });
 }
 
 function loadVotes() {
@@ -145,6 +190,7 @@ document.getElementById('lead-form').addEventListener('submit', function (e) {
       setMsg('lead-msg', '');
       leadUi(true);
       loadPicks();
+      loadRule();
       if (current) renderVotes(current);
     } else {
       setMsg('lead-msg', errText(res && res.error), 'err');
@@ -152,7 +198,7 @@ document.getElementById('lead-form').addEventListener('submit', function (e) {
   }).catch(function () { setMsg('lead-msg', errText('server'), 'err'); }).then(function () { btn.disabled = !POLL_URL; });
 });
 document.getElementById('lead-lock').addEventListener('click', function () {
-  leadCode = ''; dirty = false; picks = null; renderPicks(); leadUi(false); setMsg('lead-msg', '');
+  leadCode = ''; dirty = false; picks = null; ruleData = null; renderRule(); renderPicks(); leadUi(false); setMsg('lead-msg', '');
   if (current) renderVotes(current);
 });
 document.getElementById('lead-save').addEventListener('click', function () {
@@ -250,3 +296,40 @@ document.getElementById('week-save').addEventListener('click', function () {
   }).catch(function () { setMsg('week-msg', errText('server'), 'err'); }).then(function () { btn.disabled = false; });
 });
 LANG_HOOKS.push(drawWeek);
+
+
+/* Leadership: the "travelled last week" rule. Switch it off for this week, or allow single players. Ends by itself on Monday. */
+let ruleData = null;   // { all, blocked:[{name, why, allowed}] }
+function renderRule() {
+  const list = document.getElementById('rule-list'); list.textContent = '';
+  const title = document.getElementById('rule-title');
+  if (!ruleData) { title.textContent = ''; return; }
+  document.getElementById('rule-all').checked = !!ruleData.all;
+  title.textContent = ruleData.blocked.length ? t('ruBlocked', { n: ruleData.blocked.length }) : t('ruNone');
+  ruleData.blocked.forEach(function (b) {
+    const row = document.createElement('label'); row.className = 'chk ruleitem';
+    const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = !!b.allowed; cb.setAttribute('data-name', b.name);
+    const tx = document.createElement('span'); tx.className = 'rn'; tx.textContent = b.name;
+    const why = document.createElement('span'); why.className = 'rw'; why.textContent = t(b.why === 'pick' ? 'ruWhyPick' : 'ruWhyPoll');
+    const lab = document.createElement('span'); lab.className = 'ra'; lab.textContent = t('ruAllow');
+    row.appendChild(cb); row.appendChild(tx); row.appendChild(lab); row.appendChild(why); list.appendChild(row);
+  });
+}
+function loadRule() {
+  pollCall({ action: 'rule', code: leadCode }).then(function (res) {
+    if (res && res.ok && res.rule === true) { ruleData = { all: res.all, blocked: res.blocked || [] }; renderRule(); }
+    else if (res && res.ok) setMsg('rule-msg', errText('old_script'), 'err');
+    else setMsg('rule-msg', errText(res && res.error), 'err');
+  }).catch(function () { setMsg('rule-msg', errText('server'), 'err'); });
+}
+document.getElementById('rule-save').addEventListener('click', function () {
+  const btn = document.getElementById('rule-save');
+  const allow = Array.prototype.map.call(document.querySelectorAll('#rule-list input:checked'), function (c) { return c.getAttribute('data-name'); });
+  btn.disabled = true; setMsg('rule-msg', t('saving'));
+  pollCall({ action: 'setrule', code: leadCode, all: document.getElementById('rule-all').checked ? '1' : '0', allow: JSON.stringify(allow) }).then(function (res) {
+    if (res && res.ok && res.rule === true) { ruleData = { all: res.all, blocked: res.blocked || [] }; renderRule(); setMsg('rule-msg', res.all ? t('ruOff') : t('saved'), 'ok'); }
+    else if (res && res.ok) setMsg('rule-msg', errText('old_script'), 'err');
+    else setMsg('rule-msg', errText(res && res.error), 'err');
+  }).catch(function () { setMsg('rule-msg', errText('server'), 'err'); }).then(function () { btn.disabled = !POLL_URL; });
+});
+LANG_HOOKS.push(function () { if (ruleData) renderRule(); });
