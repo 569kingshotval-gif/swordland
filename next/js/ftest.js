@@ -90,7 +90,7 @@ function ftCalcDraw() {
 }
 function ftSave() {
   const name = document.getElementById('ft-user').value.trim(), pass = document.getElementById('ft-pass').value;
-  const formation = document.getElementById('ft-form').value.trim(), heroes = document.getElementById('ft-heroes').value.trim();
+  const formation = document.getElementById('ft-form').value.trim(), heroes = document.getElementById('ft-heroes').value.trim(), note = document.getElementById('ft-opp').value.trim();
   const c = ftCalc(ftVals.slice(0, ftN));
   if (!FTEST_URL) { ftMsg('ft-save-msg', t('ftNotSet'), 'err'); return; }
   if (c.avg === null) { ftMsg('ft-save-msg', t('ftNeedRuns'), 'err'); return; }
@@ -98,7 +98,7 @@ function ftSave() {
   if (name.length < 2 || pass.length < 4) { ftMsg('ft-save-msg', t('ftNeedName'), 'err'); return; }
   const btn = document.getElementById('ft-save'); btn.disabled = true; ftMsg('ft-save-msg', t('checking'), '');
   const runs = ftVals.slice(0, ftN).map(function (p) { return p[0] + ':' + p[1]; }).join(',');
-  ftCall({ action: 'save', name: name, pass: pass, formation: formation, heroes: heroes, runs: runs }).then(function (res) {
+  ftCall({ action: 'save', name: name, pass: pass, formation: formation, heroes: heroes, note: note, runs: runs }).then(function (res) {
     if (res && res.ok) {
       ftUser = { name: res.name || name, pass: pass };
       try { localStorage.setItem('ftName', ftUser.name); } catch (e) { /* ignore */ }
@@ -124,6 +124,7 @@ function ftCard(x, pickable, del) {
   const mid = el('div', 'mid');
   mid.appendChild(el('div', 'nm', x.formation));
   if (x.heroes) mid.appendChild(el('div', 'm', t('ftHeroesIs', { h: x.heroes })));
+  if (x.note) mid.appendChild(el('div', 'm', t('ftOppIs', { o: x.note })));
   mid.appendChild(el('div', 'm', (x.player ? x.player + ' · ' : '') + ftDate(x.date) + ' · ' + t('ftRunsN', { n: x.n })));
   if (x.runs) {
     const d = document.createElement('details'); d.appendChild(el('summary', 'm', t('ftDetails'))); d.appendChild(ftRunsDetail(x.runs));
@@ -242,8 +243,9 @@ function ftRpFind2() {   // refresh the list after a reset but keep the "done" m
 function ftSetTab(tab) {
   ftTab = tab;
   Array.prototype.forEach.call(document.querySelectorAll('#ft-tabs button'), function (b) { b.setAttribute('aria-selected', String(b.dataset.t === tab)); });
-  ['new', 'mine', 'rules'].forEach(function (x) { document.getElementById('ft-' + x).hidden = x !== tab; });
+  ['new', 'mine', 'an', 'rules'].forEach(function (x) { document.getElementById('ft-' + x).hidden = x !== tab; });
   if (tab === 'mine') { ftShowMine(); if (ftUser) ftLoadMine(); }
+  if (tab === 'an') ftShowAn();
 }
 document.getElementById('ft-tabs').addEventListener('click', function (e) { const b = e.target.closest('button'); if (b) ftSetTab(b.dataset.t); });
 document.getElementById('ft-save').addEventListener('click', ftSave);
@@ -259,6 +261,111 @@ document.getElementById('ft-login').addEventListener('submit', function (e) {
 document.getElementById('ft-logout').addEventListener('click', function () {
   ftUser = null; ftHist = []; document.getElementById('ft-pass2').value = ''; document.getElementById('ft-pass').value = ''; ftShowMine();
 });
+/* ---------- analysis: worked out in the page from the player's own saved tests ---------- */
+function ftSplitHeroes(s) { return String(s || '').split(/[,;/+]/).map(function (x) { return x.trim(); }).filter(Boolean); }
+/* per test: average EI, enemy killed and own losses of the runs that count (highest and lowest run left out), and how much the EI moves */
+function ftStats(x) {
+  const pairs = ftPairsFromString(x.runs); if (pairs.length < 5) return null;
+  const c = ftCalc(pairs); if (c.avg === null) return null;
+  const use = []; pairs.forEach(function (p, i) { if (i !== c.hi && i !== c.lo) use.push(i); });
+  const mean = function (f) { return use.reduce(function (s, i) { return s + f(i); }, 0) / use.length; };
+  const avg = c.avg, sd = Math.sqrt(mean(function (i) { return Math.pow(c.eis[i] - avg, 2); }));
+  return { ei: avg, kill: mean(function (i) { return Number(pairs[i][0]); }), loss: mean(function (i) { return Number(pairs[i][1]); }), cv: sd / avg, runs: pairs.length };
+}
+/* tests with the same formation and heroes are one setup: their numbers are averaged */
+function ftGroups(list) {
+  const g = {}, order = [];
+  list.forEach(function (x) {
+    const st = ftStats(x); if (!st) return;
+    const k = norm(x.formation) + '|' + ftSplitHeroes(x.heroes).map(norm).sort().join(',');
+    if (!g[k]) { g[k] = { f: x.formation, h: x.heroes, items: [] }; order.push(k); }
+    g[k].items.push(st);
+  });
+  return order.map(function (k) {
+    const a = g[k], m = function (f) { return a.items.reduce(function (s, i) { return s + f(i); }, 0) / a.items.length; };
+    return { f: a.f, h: a.h, n: a.items.length, ei: m(function (i) { return i.ei; }), kill: m(function (i) { return i.kill; }), loss: m(function (i) { return i.loss; }), cv: m(function (i) { return i.cv; }) };
+  });
+}
+function ftBestOf(G, f, hi) { return G.slice().sort(function (a, b) { return hi ? f(b) - f(a) : f(a) - f(b); })[0]; }
+function ftNum(n) { return Math.round(n).toLocaleString(LANG === 'zh' ? 'zh-CN' : LANG); }
+function ftShowAn() {
+  const lg = document.getElementById('ft-an-login'), on = document.getElementById('ft-an-on');
+  lg.hidden = !!ftUser; on.hidden = !ftUser;
+  if (!ftUser) return;
+  ftLoadMine().then(ftDrawAn);
+  ftDrawAn();
+}
+function ftDrawAn() {
+  const box = document.getElementById('ft-an-on'); box.textContent = '';
+  if (!ftUser) return;
+  const G = ftGroups(ftHist), tests = ftHist.filter(function (x) { return ftStats(x); });
+  if (!G.length) { box.appendChild(el('p', 'muted', t('ftAnEmpty'))); return; }
+  const nRuns = tests.reduce(function (s, x) { return s + ftPairsFromString(x.runs).length; }, 0);
+  box.appendChild(el('p', 'muted', t('ftAnBasis', { t: tests.length, r: nRuns })));
+  box.appendChild(el('p', 'ft-hintbox', t('ftAnHint')));
+  const all = tests.reduce(function (s, x) { return s + ftStats(x).ei; }, 0) / tests.length;
+  const bE = ftBestOf(G, function (g) { return g.ei; }, true), bK = ftBestOf(G, function (g) { return g.kill; }, true);
+  const bL = ftBestOf(G, function (g) { return g.loss; }, false), bC = ftBestOf(G, function (g) { return g.cv; }, false);
+  // best choices
+  box.appendChild(el('h3', '', t('ftAnBest')));
+  const aw = el('div', 'ft-awards');
+  [['a1', 'ftAwBest', bE, ftFmt(bE.ei)], ['a2', 'ftAwHit', bK, t('ftAwKilled', { n: ftNum(bK.kill) })], ['a3', 'ftAwLoss', bL, t('ftAwLost', { n: ftNum(bL.loss) })], ['a4', 'ftAwCons', bC, '±' + (bC.cv * 100).toFixed(1) + '%']].forEach(function (a) {
+    const c = el('div', 'ft-aw ' + a[0]); c.appendChild(el('span', 't', t(a[1]))); c.appendChild(el('span', 'v', a[3])); c.appendChild(el('span', 'f', a[2].f)); if (a[2].h) c.appendChild(el('span', 'hs', a[2].h)); aw.appendChild(c);
+  });
+  box.appendChild(aw);
+  // formations compared
+  box.appendChild(el('h3', '', t('ftAnForms'))); box.appendChild(el('p', 'fl-hint', t('ftAnFormsNote')));
+  const mk = Math.max.apply(null, G.map(function (g) { return g.kill; })), ml = Math.max.apply(null, G.map(function (g) { return g.loss; }));
+  G.slice().sort(function (a, b) { return b.ei - a.ei; }).forEach(function (g) {
+    const c = el('div', 'ft-fm' + (g === bE ? ' best' : '')), h = el('div', 'h'), l = el('div');
+    l.appendChild(el('div', 'nm', g.f)); if (g.h) l.appendChild(el('div', 'hs', g.h)); if (g.n > 1) l.appendChild(el('div', 'hs', t('ftAnTimes', { n: g.n })));
+    h.appendChild(l); h.appendChild(el('div', 'ei ' + (g.ei >= 1 ? 'good' : 'bad'), ftFmt(g.ei))); c.appendChild(h);
+    [['d', g.kill / mk, g.kill], ['l', g.loss / ml, g.loss]].forEach(function (b) {
+      const r = el('div', 'bar'), tr = el('div', 'tr'), i = el('i', b[0]); i.style.width = Math.max(2, b[1] * 100) + '%'; tr.appendChild(i); r.appendChild(tr); r.appendChild(el('span', '', ftNum(b[2]))); c.appendChild(r);
+    });
+    box.appendChild(c);
+  });
+  const lgd = el('div', 'ft-legend'); lgd.appendChild(el('span', 'k d')); lgd.appendChild(document.createTextNode(t('ftLegD') + ' ')); lgd.appendChild(el('span', 'k l')); lgd.appendChild(document.createTextNode(t('ftLegL') + ' ')); lgd.appendChild(el('span', 'muted', t('ftLegAvg')));
+  box.appendChild(lgd);
+  // heroes (tests where each hero was used; each test counts once)
+  const H = {}, names = {};
+  tests.forEach(function (x) {
+    const st = ftStats(x), seen = {};
+    ftSplitHeroes(x.heroes).forEach(function (n) { const k = norm(n); if (!k || seen[k]) return; seen[k] = 1; names[k] = names[k] || n; (H[k] = H[k] || []).push(st); });
+  });
+  const rows = Object.keys(H).map(function (k) {
+    const a = H[k], e = a.reduce(function (s, i) { return s + i.ei; }, 0) / a.length, kl = a.reduce(function (s, i) { return s + i.kill; }, 0) / a.length;
+    return { n: names[k], c: a.length, e: e, k: kl, d: e - all };
+  }).sort(function (a, b) { return b.e - a.e; });
+  if (rows.length) {
+    box.appendChild(el('h3', '', t('ftAnHeroes'))); box.appendChild(el('p', 'fl-hint', t('ftAnHeroesNote', { a: ftFmt(all) })));
+    rows.forEach(function (r) {
+      const c = el('div', 'ft-hr');
+      c.appendChild(el('span', 'nm', r.n)); c.appendChild(el('span', 'e ' + (r.e >= 1 ? 'good' : 'bad'), ftFmt(r.e)));
+      c.appendChild(el('span', 'm', t('ftAnHeroLine', { n: r.c, k: ftNum(r.k) })));
+      const few = r.c < 3, near = Math.abs(r.d) < 0.03;
+      c.appendChild(el('span', 'chip ' + (few ? 'few' : near ? '' : r.d > 0 ? 'up' : 'dn'), few ? t('ftAnFew') : near ? t('ftAnAvg') : t(r.d > 0 ? 'ftAnAbove' : 'ftAnBelow', { d: ftFmt(Math.abs(r.d)) })));
+      box.appendChild(c);
+    });
+  }
+  // what the numbers say
+  box.appendChild(el('h3', '', t('ftAnSays')));
+  const ul = el('ul', 'ft-says'), say = function (x) { ul.appendChild(el('li', '', x)); };
+  say(t('ftSayBest', { ei: ftFmt(bE.ei), f: bE.f, h: bE.h ? ' (' + bE.h + ')' : '' }));
+  if (bK === bE) { if (G.length > 1) say(t('ftSaySame')); }
+  else {
+    const a = Math.round((bK.kill / bE.kill - 1) * 100), b = Math.round((bK.loss / bE.loss - 1) * 100);
+    if (a > 0) say(t(b >= 0 ? 'ftSayMore' : 'ftSayLess', { f: bK.f, a: a, b: Math.abs(b) }));
+  }
+  const up = rows.filter(function (r) { return r.c >= 3 && r.d >= 0.03; }).map(function (r) { return r.n; }), dn = rows.filter(function (r) { return r.c >= 3 && r.d <= -0.03; }).map(function (r) { return r.n; });
+  if (up.length) say(t(up.length > 1 ? 'ftSayUp' : 'ftSayUp1', { names: up.join(', ') }));
+  if (dn.length) say(t(dn.length > 1 ? 'ftSayDown' : 'ftSayDown1', { names: dn.join(', ') }));
+  if (bK !== bE && bK.h) say(t('ftSayNext', { f: bE.f, h: bK.h }));
+  if (tests.length < 3) say(t('ftSayFew', { n: tests.length }));
+  box.appendChild(ul);
+}
+document.getElementById('ft-an-go').addEventListener('click', function () { ftSetTab('mine'); });
+
 function startFtest() {
   if (!ftReady) {
     ftReady = true; ftDrawChecklist(); ftDrawRuns(); ftDrawRows();
@@ -267,4 +374,4 @@ function startFtest() {
   }
   ftSetTab(ftTab);
 }
-LANG_HOOKS.push(function () { if (ftReady) { ftDrawChecklist(); ftDrawRows(); ftCalcDraw(); if (ftUser && ftTab === 'mine') ftDrawHist(); if (ftLeadCode) ftDrawLead(); } });
+LANG_HOOKS.push(function () { if (ftReady) { ftDrawChecklist(); ftDrawRows(); ftCalcDraw(); if (ftUser && ftTab === 'mine') ftDrawHist(); if (ftTab === 'an') ftDrawAn(); if (ftLeadCode) ftDrawLead(); } });

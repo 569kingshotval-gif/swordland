@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kingshot Sign-up</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Arabic:wght@500;700&family=Noto+Sans+Thai:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap">
-<link rel="stylesheet" href="css/base.css?v=20261210d">
-<link rel="stylesheet" href="css/kvk.css?v=20261210d">
-<link rel="stylesheet" href="css/flame.css?v=20261210d">
-<link rel="stylesheet" href="css/tools.css?v=20261210d">
-<link rel="stylesheet" href="css/swordland.css?v=20261210d">
-<link rel="stylesheet" href="css/buffs.css?v=20261210d">
-<link rel="stylesheet" href="css/schedule.css?v=20261210d">
-<link rel="stylesheet" href="css/guide.css?v=20261210d">
+<link rel="stylesheet" href="css/base.css?v=20261210f">
+<link rel="stylesheet" href="css/kvk.css?v=20261210f">
+<link rel="stylesheet" href="css/flame.css?v=20261210f">
+<link rel="stylesheet" href="css/tools.css?v=20261210f">
+<link rel="stylesheet" href="css/swordland.css?v=20261210f">
+<link rel="stylesheet" href="css/buffs.css?v=20261210f">
+<link rel="stylesheet" href="css/schedule.css?v=20261210f">
+<link rel="stylesheet" href="css/guide.css?v=20261210f">
 </head>
 <body>
 
@@ -242,6 +242,7 @@
     <div class="seg ft-tabs" role="tablist" id="ft-tabs">
       <button type="button" role="tab" data-t="new" aria-selected="true" data-i18n="ftTabNew">New test</button>
       <button type="button" role="tab" data-t="mine" aria-selected="false" data-i18n="ftTabMine">My results</button>
+      <button type="button" role="tab" data-t="an" aria-selected="false" data-i18n="ftTabAn">Analysis</button>
       <button type="button" role="tab" data-t="rules" aria-selected="false" data-i18n="ftTabRules">Rules</button>
     </div>
 
@@ -254,6 +255,8 @@
         <input type="text" id="ft-form" maxlength="80" autocomplete="off" data-i18n-attr="placeholder:ftFormPh">
         <label for="ft-heroes" data-i18n="ftHeroes">Heroes</label>
         <input type="text" id="ft-heroes" maxlength="120" autocomplete="off" data-i18n-attr="placeholder:ftHeroesPh">
+        <label for="ft-opp" data-i18n="ftOpp">Opponent / note (optional)</label>
+        <input type="text" id="ft-opp" maxlength="80" autocomplete="off" data-i18n-attr="placeholder:ftOppPh">
         <label data-i18n="ftRuns">How many runs? (5 to 10)</label>
         <div class="ft-chips" id="ft-runs"></div>
       </div>
@@ -284,6 +287,11 @@
         <div id="ft-hist"></div>
         <div class="fl-card" id="ft-cmp"></div>
       </div>
+    </div>
+
+    <div id="ft-an" hidden>
+      <div class="fl-card" id="ft-an-login" hidden><p data-i18n="ftAnLogin"></p><button type="button" class="fl-sec" id="ft-an-go" data-i18n="ftAnGo">Go to My results</button></div>
+      <div id="ft-an-on" hidden></div>
     </div>
 
     <div id="ft-rules" hidden>
@@ -561,29 +569,29 @@
 
 <!-- Settings you edit: links (config.js) and pictures (config-images.js). -->
 <script src="config.js"></script>
-<script src="config-images.js?v=20261210d"></script>
+<script src="config-images.js?v=20261210f"></script>
 <!-- The code, one file per theme. -->
 <!-- Languages: one file per language (texts), then the small engine. -->
-<script src="lang/en.js?v=20261210d"></script>
-<script src="lang/it.js?v=20261210d"></script>
-<script src="lang/es.js?v=20261210d"></script>
-<script src="lang/de.js?v=20261210d"></script>
-<script src="lang/th.js?v=20261210d"></script>
-<script src="lang/zh.js?v=20261210d"></script>
-<script src="lang/ar.js?v=20261210d"></script>
-<script src="js/i18n.js?v=20261210d"></script>
-<script src="js/core.js?v=20261210d"></script>
-<script src="js/swordland.js?v=20261210d"></script>
-<script src="js/kvk.js?v=20261210d"></script>
-<script src="js/flame.js?v=20261210d"></script>
-<script src="js/swadmin.js?v=20261210d"></script>
-<script src="js/tools.js?v=20261210d"></script>
-<script src="js/ftest.js?v=20261210d"></script>
-<script src="js/buffs.js?v=20261210d"></script>
-<script src="js/schedule.js?v=20261210d"></script>
-<script src="js/guide-content.js?v=20261210d"></script>
-<script src="js/guide.js?v=20261210d"></script>
-<script src="js/main.js?v=20261210d"></script>
+<script src="lang/en.js?v=20261210f"></script>
+<script src="lang/it.js?v=20261210f"></script>
+<script src="lang/es.js?v=20261210f"></script>
+<script src="lang/de.js?v=20261210f"></script>
+<script src="lang/th.js?v=20261210f"></script>
+<script src="lang/zh.js?v=20261210f"></script>
+<script src="lang/ar.js?v=20261210f"></script>
+<script src="js/i18n.js?v=20261210f"></script>
+<script src="js/core.js?v=20261210f"></script>
+<script src="js/swordland.js?v=20261210f"></script>
+<script src="js/kvk.js?v=20261210f"></script>
+<script src="js/flame.js?v=20261210f"></script>
+<script src="js/swadmin.js?v=20261210f"></script>
+<script src="js/tools.js?v=20261210f"></script>
+<script src="js/ftest.js?v=20261210f"></script>
+<script src="js/buffs.js?v=20261210f"></script>
+<script src="js/schedule.js?v=20261210f"></script>
+<script src="js/guide-content.js?v=20261210f"></script>
+<script src="js/guide.js?v=20261210f"></script>
+<script src="js/main.js?v=20261210f"></script>
 
 </body>
 </html>
