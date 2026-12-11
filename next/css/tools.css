@@ -138,3 +138,42 @@ html .ft-del { box-shadow: none; }
 .rc-stopall { min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--err); background: none; color: var(--err); font: inherit; font-weight: 700; cursor: pointer; }
 #view-rallycd .rc-gap { margin-top: 6px; }
 .ft-clear { width: 100%; margin-bottom: 12px; }
+
+/* Formation Test: Rules tab (accordion) */
+.ru-badge{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--gold-soft);color:var(--gold);border:1px solid var(--gold)}
+.ru-purpose{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--gold);border-radius:14px;padding:14px;margin-bottom:12px}
+.ru-purpose p{margin:2px 0 0;line-height:1.45}
+.ru{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.ru summary{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;min-height:56px}
+.ru summary::-webkit-details-marker{display:none}
+.ru .tt{flex:1;font-weight:700;font-size:1.02rem}
+.ru .ch{width:10px;height:10px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin-inline-end:4px;transition:transform .2s}
+.ru[open] .ch{transform:rotate(-135deg)}
+.ru[open] summary{border-bottom:1px solid var(--line)}
+.ru-b{padding:12px 14px 14px}
+.ru-b p{margin:0 0 8px;line-height:1.45}
+.ru-chk,.ru-steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ru-chk li{display:flex;gap:10px;align-items:flex-start}
+.ru-chk .ck{flex:none;width:20px;height:20px;padding:2px;border-radius:50%;background:var(--ok-soft);color:var(--ok);margin-top:1px}
+.ru-steps li{display:flex;gap:12px;align-items:flex-start;line-height:1.4}
+.ru-steps .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--accent-fg);font-weight:800;font-size:.85rem;display:grid;place-items:center}
+.ru-formula{font-weight:800;font-size:1.1rem;text-align:center;background:var(--surface-2);border-radius:10px;padding:10px}
+.ru-scale{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.ru-scale .s{border-radius:10px;padding:10px 6px;text-align:center;display:grid;gap:2px;font-size:.8rem;border:1px solid var(--line)}
+.ru-scale .s b{font-size:.95rem}
+.ru-scale .g{border-color:var(--ok);background:var(--ok-soft)}.ru-scale .g b{color:var(--ok)}
+.ru-scale .b{border-color:var(--err);background:var(--bad-soft)}.ru-scale .b b{color:var(--err)}
+.ru-scale .e{background:var(--surface-2)}
+.ru-ex{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0 4px}
+.ru-ex span{text-align:center;font-weight:800;font-variant-numeric:tabular-nums;background:var(--surface-2);border-radius:8px;padding:9px 0}
+.ru-ex .x{text-decoration:line-through;opacity:.55}
+.ru-cap{display:grid;grid-template-columns:1fr 1fr 1fr;font-size:.7rem;color:var(--muted);text-align:center;gap:4px}
+.ru-cap .mid{color:var(--fg);font-weight:700}
+.ru-final{margin-top:12px;text-align:center;border:1px solid var(--ok);background:var(--ok-soft);border-radius:12px;padding:10px;font-weight:700}
+.ru-final b{font-size:1.6rem;color:var(--ok);margin-left:8px;font-variant-numeric:tabular-nums}
+.ru-key{background:var(--gold-soft);border:1px solid var(--gold);border-radius:12px;padding:12px 14px;margin:14px 0 0;line-height:1.45}
+.ru-key b{font-weight:700}
+#ft-rules .ru-chk li,#ft-rules .ru-steps li{overflow-wrap:anywhere}
+#ft-rules .small{font-size:.85rem}
+#ft-rules .mut{color:var(--muted)}
+.ru .ch{flex:none}
