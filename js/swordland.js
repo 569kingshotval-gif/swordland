@@ -224,6 +224,7 @@ function applyForms() {
   plan.querySelector('.nm').textContent = t('planName');
   plan.classList.toggle('on', published);
   document.getElementById('forms-note').hidden = !published;
+  if (typeof suSync === 'function') suSync();
   Array.prototype.forEach.call(document.querySelectorAll('#list-swordland a, #list-swordlandIce a'), function (a) {
     const url = LINKS[a.closest('ul').id === 'list-swordlandIce' ? 'swordlandIce' : 'swordland'][a.getAttribute('data-key')];
     const go = a.querySelector('.go');

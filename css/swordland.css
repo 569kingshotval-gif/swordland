@@ -87,3 +87,42 @@
 .btn.planbtn[aria-disabled="true"] .nm { color: #ffd75a; }
 .tile[aria-disabled="true"] { pointer-events: none; }
 #list-swordlandIce { grid-template-columns: repeat(3, 1fr); }   /* ICE has three languages */
+
+/* ---- Swordland sign-up on the site ---- */
+#su { display: grid; gap: 14px; }
+#su-form { display: grid; gap: 14px; }
+.su-f { display: grid; gap: 6px; }
+.su-q { font-weight: 600; font-size: .95rem; }
+.su-opt { font-weight: 400; color: var(--muted); font-size: .85rem; }
+.su-note { margin: 0; font-size: .85rem; color: var(--muted); line-height: 1.4; }
+.su-hp { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.su-sug { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); overflow: hidden; margin-top: -2px; }
+.su-s { display: block; width: 100%; text-align: start; padding: 10px 14px; border: 0; border-bottom: 1px solid var(--line); background: var(--surface); color: var(--fg); font: inherit; cursor: pointer; min-height: 48px; }
+.su-s:last-child { border-bottom: 0; }
+.su-s:hover, .su-s:focus-visible { background: var(--accent-soft); }
+.su-s small { display: block; color: var(--muted); font-size: .8rem; }
+.su-tiles { display: grid; gap: 8px; }
+.su-tile { display: flex; gap: 12px; align-items: center; text-align: start; border: 2px solid var(--line); border-radius: 12px; padding: 12px; background: var(--surface); color: var(--fg); font: inherit; cursor: pointer; min-height: 52px; }
+.su-tile .r { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--muted); }
+.su-tile .tx b { display: block; }
+.su-tile .tx small { color: var(--muted); }
+.su-tile.on { border-color: var(--gold); background: var(--gold-soft); }
+.su-tile.on .r { border-color: var(--gold); background: radial-gradient(var(--gold) 45%, transparent 50%); }
+.su-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.su-chip { border: 2px solid var(--line); border-radius: 999px; padding: 10px 16px; min-height: 44px; background: var(--surface); color: var(--fg); font: inherit; font-weight: 600; cursor: pointer; }
+.su-chip.on { border-color: var(--gold); background: var(--gold-soft); color: var(--gold); }
+.su-tile:focus-visible, .su-chip:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.su-done { display: grid; gap: 10px; }
+.su-ok { border-color: var(--ok); background: var(--ok-soft); }
+.su-ok > b { color: var(--ok); font-size: 1.1rem; }
+.su-sum { display: grid; gap: 4px; }
+.su-sum div { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.su-sum div:last-child { border-bottom: 0; }
+.su-bk { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 0 12px; }
+.su-bk > summary { cursor: pointer; padding: 12px 0; font-weight: 600; color: var(--muted); }
+.su-bk[open] > summary { border-bottom: 1px solid var(--line); margin-bottom: 10px; }
+.su-bk > .su-note { margin-bottom: 10px; }
+.su-bk.plain { background: none; border: 0; padding: 0; }
+.su-bk.plain > summary, .su-bk.plain > .su-note { display: none; }
+#su-more { display: grid; gap: 14px; }
+#su .fl-card p { margin: 0; }

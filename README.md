@@ -95,6 +95,7 @@ Event titles and descriptions are shown exactly as leadership writes them (they 
 - Rally Countdown saves nothing. Arrival option: same time or 1, 2, 3 seconds apart. Pictures in `config-images.js` (`tools`, `rallycd`, buttons `tools`, `tools-rally`); the pages use the first page background.
 - Rally groups: up to 4 independent groups (own name, colour, arrival gap, players, Start/Stop and landing timer). Each group has a different beep pitch. "Stop all" stops every group. Nothing is saved.
 - Formation Test: the "Clear everything" button empties formation, heroes, note and run numbers (keeps name, password and the 7 conditions); it asks to confirm only if typed data was not saved.
+- Formation Test Rules tab: accordion with icons (texts in lang/*.js, keys ru*; generated from /tmp/i18n/ru_keys.py). The "Before you start" list reuses the 7 condition texts (ftChk1-7).
 - Buffs Poll week type (leadership mode, below the chosen players): Normal week / Busy week / No buffs. It is written in cell B3 of the "Buffs Poll" tab (Normal / Busy / No buffs). No buffs = the poll stays closed and the site says so. It stays until changed. Needs the new `Buffs_Poll.gs` deployed as a new version.
 
 ## Tools > Formation Test (1v1 tests)
@@ -108,3 +109,9 @@ Event titles and descriptions are shown exactly as leadership writes them (they 
 ## Buffs Poll: last week's rule and names (leadership mode)
 - "Last week's rule" box: shows who cannot vote this week (travelled last week, from Poll History or Buff Picks). You can switch the rule off for everyone this week, or tick "Allow" for single players. It ends by itself on Monday.
 - Each name in the list has Edit and Remove (leadership mode only). Remove frees the place. Needs the new `Buffs_Poll.gs` deployed as a new version.
+
+## Swordland sign-up on the site (VAL)
+- VAL > Swordland now shows the sign-up form itself (name, previous name, legion, teleports, squad power) instead of the Google Form buttons. The Google Forms stay under "Google Form (backup)". ICE is unchanged. Files: `js/signup.js`, styles at the end of `css/swordland.css`, texts `su*` in `lang/*.js`.
+- Needs the new `Swordland_Planner.gs` deployed as a new version (pencil > New version) and `TEAMS_URL` in config.js. Answers go to the same Players tab; every answer is also written in a new tab "Signup log" (time, name, legion, teleports, replaced yes/no; keeps the last 3000).
+- Spam protection (in the script, settings in `SIGNUP` at the top of that section): hidden field for robots; answers faster than 1.2 s refused; 6 answers per name per 10 min; 80 answers per minute overall; 25 brand-new names per 10 min; Players tab never grows past 600 rows from the site; names with links, symbols or starting with = + - @ are refused (spreadsheet formulas); squad power must be numbers. Menu Swordland > "Pause / resume sign-up on the site" is the emergency switch. The site form closes by itself when teams are published.
+- The browser remembers only the player's last answer (to prefill "Change my answer").
