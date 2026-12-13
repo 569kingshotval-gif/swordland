@@ -51,6 +51,7 @@ function applySaState(res, redrawForm) {
     saLegionsKey = JSON.stringify(saLegionsNow());
   }
   drawInfo();
+  if (typeof ssSync === 'function') ssSync();
 }
 function saLoad(extra) {
   return saCall(Object.assign({ action: 'state' }, extra || {})).then(function (res) {

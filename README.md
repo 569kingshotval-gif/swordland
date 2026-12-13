@@ -115,3 +115,15 @@ Event titles and descriptions are shown exactly as leadership writes them (they 
 - Needs the new `Swordland_Planner.gs` deployed as a new version (pencil > New version) and `TEAMS_URL` in config.js. Answers go to the same Players tab; every answer is also written in a new tab "Signup log" (time, name, legion, teleports, replaced yes/no; keeps the last 3000).
 - Spam protection (in the script, settings in `SIGNUP` at the top of that section): hidden field for robots; answers faster than 1.2 s refused; 6 answers per name per 10 min; 80 answers per minute overall; 25 brand-new names per 10 min; Players tab never grows past 600 rows from the site; names with links, symbols or starting with = + - @ are refused (spreadsheet formulas); squad power must be numbers. Menu Swordland > "Pause / resume sign-up on the site" is the emergency switch. The site form closes by itself when teams are published.
 - The browser remembers only the player's last answer (to prefill "Change my answer").
+
+## Flamedragon plan notes
+- Leadership mode (Flamedragon page) > "Plan notes": one general note and one note per rally leader (heroes, tips; plain text, up to 400 characters, new lines kept). Saved in a new tab "Plan notes" of the Flamedragon sheet (you can also edit it there). Notes can be changed after publishing; players see them within a minute (no republish needed).
+- Players see them in "My rallies" (under each hour's rally), in "By hour" (inside each rally card) and the general note at the top of the plan. Rallies without a note show nothing. Texts are shown as plain text (links are not clickable).
+- Needs the new `Flamedragon_Planner.gs` deployed as a new version. "Start new event" in the script clears the notes.
+
+## Swordland team setup on the site (VAL only)
+After "Build teams", the leadership panel shows a **Teams, buildings and notes** card (js/swsetup.js):
+- **Buildings**: Plan A / Plan B and legion tabs; tap the teams that hit each building. Green = exactly one team, yellow = nobody or several. Plan B has no Swordshrine row (final rally).
+- **Rally leads**: tap players; several leads per team are allowed.
+- **Notes**: a general note per legion plus one per team, **separate for Plan A and Plan B** (400 characters each). Players see them on the Plan page.
+Buildings and rally leads need **Publish teams** again; notes show within about a minute. Needs the new `Swordland_Planner.gs` deployed as a new version (the "Plan notes" tab is created automatically). ICE is unchanged.

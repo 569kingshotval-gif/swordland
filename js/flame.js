@@ -131,6 +131,15 @@ function initFlameForm() {
 }
 
 /* ---------------- the plan ---------------- */
+/* notes written by leadership (general + one per rally leader) */
+function flNoteFor(name) {
+  const r = (fl && fl.notes && fl.notes.r) || {}, k = norm(name);
+  for (const n in r) if (norm(n) === k) return r[n];
+  return '';
+}
+function flNoteBox(text, labelKey, vars, gen) {
+  const b = el('div', 'fn-note' + (gen ? ' gen' : '')); b.appendChild(el('b', '', t(labelKey, vars))); b.appendChild(el('span', '', text)); return b;
+}
 function fpWhere(name, h) {
   const d = flData(), k = norm(name);
   const lead = d.rallies.filter(function (r) { return norm(r.name) === k; })[0];
@@ -166,7 +175,7 @@ function drawFpMine() {
   for (let h = 0; h < d.hours; h++) {
     const w = fpWhere(known.n, h); const row = el('div', 'row'); row.appendChild(el('b', '', t('hourN', { n: h + 1 })));
     const c = el('div', 'wrap'); c.style.alignItems = 'center'; c.appendChild(fpCell(w));
-    if (w.r) { c.appendChild(el('span', '', t(w.lead ? 'kvkYouLead' : 'kvkJoin', { name: w.r.name }))); c.appendChild(el('span', 'chip ' + (w.r.type === 'TG8T11' ? 'gold' : ''), fpRallyType(w.r))); }
+    if (w.r) { c.appendChild(el('span', '', t(w.lead ? 'kvkYouLead' : 'kvkJoin', { name: w.r.name }))); c.appendChild(el('span', 'chip ' + (w.r.type === 'TG8T11' ? 'gold' : ''), fpRallyType(w.r))); const rn = flNoteFor(w.r.name); if (rn) c.appendChild(flNoteBox(rn, 'flnHeroesFor', { name: w.r.name })); }
     else if (w.reserve) c.appendChild(el('span', '', t('kvkReserveMe')));
     else c.appendChild(el('span', 'muted', t(w.off || 'kvkNotAvail')));
     row.appendChild(c); box.appendChild(row);
@@ -186,6 +195,7 @@ function drawFpHour() {
     const c = el('div', 'rc'); const hd = el('h3', '', r.name + ' · ' + fpRallyType(r));
     if (!r.run[fpHour]) { hd.appendChild(el('span', 'chip bad', t('notRunning'))); c.appendChild(hd); cards.appendChild(c); return; }
     const m = d.plan[fpHour].slots[r.name] || []; hd.appendChild(el('span', 'chip ok', t('nJoiners', { n: m.length }))); c.appendChild(hd);
+    const rn = flNoteFor(r.name); if (rn) c.appendChild(flNoteBox(rn, 'flnHeroes'));
     const ul = el('ul'); const l = el('li'); l.appendChild(el('span', '', r.name)); l.appendChild(el('span', 'chip gold', t('leaderStar'))); ul.appendChild(l);
     m.forEach(function (n) {
       const li = el('li'); li.appendChild(el('span', '', n));
@@ -233,6 +243,8 @@ function renderFlamePlan() {
   const m = !fl ? flMsgKey : (!d ? 'fNoPlan' : '');
   msg.hidden = !m; msg.textContent = m ? t(m) : '';
   document.getElementById('fp-plan').hidden = !d;
+  const gn = (fl && fl.notes && fl.notes.g) || '';
+  document.getElementById('fp-gnote').hidden = !d || !gn; document.getElementById('fp-gnote-t').textContent = gn;
   document.getElementById('fp-stamp').textContent = d ? t('kvkPublished', { t: d.published }) + ' · ' + t('checkingEvery') + (flChecked ? ' · ' + t('lastChecked', { t: flChecked.toUTCString().slice(17, 22) }) : '') : '';
   if (!d) return;
   const seg = document.getElementById('fp-tabs'); seg.textContent = '';
@@ -309,6 +321,7 @@ function applyAdmin(res, keepRules) {
   // the public part of the page follows too
   if (fl) { fl.status = res.status; fl.opens = res.opens; fl.closes = res.closes; renderFlame(); }
   drawAdminList();
+  drawNotes();
 }
 function flAdminDo(params, okKey, keepRules) {
   flBusy(true); flAMsg('');
@@ -341,7 +354,7 @@ document.getElementById('fl-lead-form').addEventListener('submit', function (e) 
   }).catch(function () { flCode = ''; flAMsg(errText('server'), 'err', 'fl-lead-msg'); }).then(function () { btn.disabled = false; });
 });
 document.getElementById('fl-lead-lock').addEventListener('click', function () {
-  flCode = ''; flAdmin = null; flRules = {}; flLeadUi(false); flAMsg('');
+  flCode = ''; flAdmin = null; flRules = {}; flDraft = {}; flLeadUi(false); flAMsg('');
   document.getElementById('fl-a-report').textContent = '';
 });
 document.getElementById('fl-a-q').addEventListener('input', drawAdminList);
@@ -384,5 +397,33 @@ document.getElementById('fl-publish').addEventListener('click', function () { fl
 document.getElementById('fl-unpublish').addEventListener('click', function () {
   if (!window.confirm(t('flConfirmUnpub'))) return;
   flAdminDo({ action: 'unpublish' }, 'flUnpublished', true);
+});
+
+/* ---- plan notes (leadership): a general note and one note per rally leader; saved in the sheet, shown in the plan ---- */
+let flDraft = {};      // text typed but not saved yet: key '' = general note, otherwise the leader name
+function flNoteSaved(key) { const n = (flAdmin && flAdmin.notes) || { g: '', r: {} }; if (!key) return n.g || ''; const k = norm(key); for (const x in (n.r || {})) if (norm(x) === k) return n.r[x]; return ''; }
+function flNoteVal(key) { return Object.prototype.hasOwnProperty.call(flDraft, key) ? flDraft[key] : flNoteSaved(key); }
+function fnCount(ta, out) { out.textContent = ta.value.length + ' / 400'; }
+function drawNotes() {
+  if (!flAdmin) return;
+  const g = document.getElementById('fn-general'); g.value = flNoteVal(''); fnCount(g, document.getElementById('fn-general-c'));
+  const box = document.getElementById('fn-rallies'); box.textContent = '';
+  const leaders = flAdmin.players.filter(function (p) { return p.lead; });
+  if (!leaders.length) { box.appendChild(el('p', 'fl-hint', t('flnNoLeaders'))); return; }
+  leaders.forEach(function (p) {
+    const lab = el('div', 'fn-lab'); lab.appendChild(el('span', '', t('flnRallyLabel', { name: p.n })));
+    lab.appendChild(el('span', 'chip' + (p.lead === 'tg8' ? ' gold' : ''), p.lead === 'tg8' ? 'TG8 T11' : t('fAnyChip')));
+    const ta = el('textarea', 'fn-ta'); ta.rows = 3; ta.maxLength = 400; ta.value = flNoteVal(p.n); ta.placeholder = t('flnPlaceholder'); ta.setAttribute('aria-label', t('flnRallyLabel', { name: p.n }));
+    const cnt = el('div', 'fn-cnt'); fnCount(ta, cnt);
+    ta.addEventListener('input', function () { flDraft[p.n] = ta.value; fnCount(ta, cnt); });
+    box.appendChild(lab); box.appendChild(ta); box.appendChild(cnt);
+  });
+}
+document.getElementById('fn-general').addEventListener('input', function (e) { flDraft[''] = e.target.value; fnCount(e.target, document.getElementById('fn-general-c')); });
+document.getElementById('fn-save').addEventListener('click', function () {
+  const rallies = flAdmin.players.filter(function (p) { return p.lead; }).map(function (p) { return { n: p.n, t: flNoteVal(p.n) }; });
+  flAdminDo({ action: 'setnotes', general: flNoteVal(''), rallies: JSON.stringify(rallies) }, '', true).then(function (res) {
+    if (res && res.ok) { flDraft = {}; drawNotes(); flAMsg(t('flnSaved'), 'ok'); }
+  });
 });
 LANG_HOOKS.push(function () { if (flAdmin) applyAdmin(flAdmin, true); });

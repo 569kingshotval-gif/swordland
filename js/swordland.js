@@ -65,6 +65,15 @@ function buildingChips(lg, plan, key) {
   });
   return box;
 }
+function planNote(lg, view, g) {
+  const n = ((teams.notes || {})[lg.name] || {})[view] || {};
+  return n[g] || '';
+}
+function noteBox(text, cls) {
+  const b = el('div', 'nt' + (cls ? ' ' + cls : ''));
+  if (cls !== 'gen') b.appendChild(el('b', '', t('ssNoteLabel')));
+  b.appendChild(el('p', '', text)); return b;
+}
 function isCart(lg, name) { return lg.carts.some(function (n) { return norm(n) === norm(name); }); }
 
 function renderStamp() {
@@ -147,6 +156,7 @@ function renderPlan() {
     : t('planNoteB', { n: teams.times.b });
 
   const grid = document.getElementById('plan-groups'); grid.textContent = '';
+  const gen = planNote(lg, view, '(General)'); if (gen) grid.appendChild(noteBox(gen, 'gen'));
   if (view === 'B' && (lg.finalRally || []).length) {
     const fc = el('div', 'card strike'); const fh = el('h3', '', t('finalRallyTitle')); fh.appendChild(el('span', '', t('openLast', { n: teams.times.b }))); fc.appendChild(fh);
     fc.appendChild(el('p', 'muted wait', t('finalRallyText')));
@@ -159,6 +169,7 @@ function renderPlan() {
     if (g.key !== 'strike' || buildings(lg, view, g.key).length) card.appendChild(el('p', 'muted wait', t('firstCaptureOf')));
     card.appendChild(buildingChips(lg, view, g.key));
     if (g.key === 'strike') card.appendChild(el('p', 'muted wait', t(buildings(lg, view, g.key).length ? 'waitsAt' : 'holds', { w: teams.wait })));
+    const gn = planNote(lg, view, g.key === 'strike' ? 'Strike' : 'Team ' + g.key.slice(1)); if (gn) card.appendChild(noteBox(gn));
     const ul = el('ul');
     g.members.forEach(function (m) {
       const li = el('li'); li.appendChild(el('span', '', m.n));
