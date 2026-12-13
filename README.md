@@ -127,3 +127,10 @@ After "Build teams", the leadership panel shows a **Teams, buildings and notes**
 - **Rally leads**: tap players; several leads per team are allowed.
 - **Notes**: a general note per legion plus one per team, **separate for Plan A and Plan B** (400 characters each). Players see them on the Plan page.
 Buildings and rally leads need **Publish teams** again; notes show within about a minute. Needs the new `Swordland_Planner.gs` deployed as a new version (the "Plan notes" tab is created automatically). ICE is unchanged.
+
+## Flamedragon registration: Availability + Objective
+The form has two sections: **Availability** (All the time, Hour 1 to 6, Available on Teleport Time; "All the time" and Teleport are separate choices) and **Objective** (Maximum Rewards / Only for Minimum, required). "Only for Minimum" players are listed under "For points", never put in rallies, and do not have to choose hours. The Registrations sheet gets two columns, Teleport and Objective (created automatically at the first registration). Leadership's player list shows the objective and Teleport. Needs the new `Flamedragon_Planner.gs` deployed as a new version.
+
+## Flamedragon: edit the plan on the site (leadership)
+Leadership mode > **Edit the plan** (js/flameedit.js): pick an hour (H1 to H6); each rally shows its players and free seats. Tap ⇄ to move a player (to another rally, swap with a player of a full rally, or reserve), or "Add a player" on a free seat. "Do the same in the other hours" applies the move to every possible hour. Nothing is saved until **Save plan** (writes the Join columns in the Sheet); then press **Publish plan**.
+Rules: players not available at teleport time, "Only for Minimum" players and players not available that hour can never be placed (the script refuses). A weaker player in a "TG8 T11 only" rally is allowed (shown in orange, listed in the checks) for when there are not enough TG8 T11 players. Rally capacity is enforced. Generate rallies and Publish ask first if there are unsaved edits. Players without teleport time are listed under "For points".

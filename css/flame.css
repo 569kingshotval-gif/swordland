@@ -109,3 +109,39 @@
 .fn-note span { white-space: pre-wrap; overflow-wrap: anywhere; }
 .fn-note.gen { border-inline-start-color: var(--accent); background: var(--accent-soft); }
 .fn-note.gen b { color: var(--accent); }
+
+/* leadership: edit the plan */
+#fe-card .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 4px; gap: 4px; }
+#fe-card .seg button { border: 0; background: none; color: var(--muted); font: inherit; font-weight: 600; font-size: .85rem; padding: 10px 2px; border-radius: 9px; cursor: pointer; min-height: 44px; }
+#fe-card .seg button[aria-selected="true"] { background: var(--accent); color: var(--accent-fg); }
+#fe-body { display: grid; gap: 10px; }
+.fe-rc { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--surface); display: grid; gap: 4px; }
+.fe-rh { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.fe-tag { margin-inline-start: 6px; font-size: .72rem; font-weight: 700; color: var(--gold); background: var(--gold-soft); border-radius: 6px; padding: 1px 6px; }
+.fe-cnt { font-size: .8rem; font-weight: 700; border-radius: 999px; padding: 3px 9px; background: var(--ok-soft); color: var(--ok); }
+.fe-cnt.w { background: var(--gold-soft); color: var(--warn); }
+.fe-pl { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 48px; border-top: 1px solid var(--line); }
+.fe-rh + .fe-pl { border-top: 0; }
+.fe-m { font-size: .78rem; color: var(--muted); }
+.fe-m.warn { color: var(--warn); font-weight: 600; }
+.fe-mv { flex: none; min-width: 48px; min-height: 44px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); color: var(--accent); font: inherit; font-weight: 700; font-size: 1.1rem; cursor: pointer; }
+.fe-free { border: 2px dashed var(--line); border-radius: 10px; min-height: 48px; background: none; color: var(--muted); font: inherit; font-weight: 600; cursor: pointer; margin-top: 4px; }
+.fe-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.fe-pill { border: 1px solid var(--line); background: var(--surface-2); color: var(--fg); border-radius: 999px; padding: 8px 12px; min-height: 40px; font: inherit; font-weight: 600; cursor: pointer; }
+.fe-ok { color: var(--ok); font-weight: 600; margin: 0; }
+.fe-chk { margin: 0; padding-inline-start: 18px; color: var(--warn); font-size: .88rem; display: grid; gap: 3px; }
+.fe-bar { position: sticky; bottom: 0; display: flex; gap: 8px; align-items: center; background: var(--surface); border-top: 1px solid var(--line); padding: 10px 0 2px; }
+.fe-bar > span { flex: 1; font-size: .82rem; color: var(--warn); font-weight: 600; }
+.fe-bar button { width: auto; flex: none; }
+.fe-modal { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: flex-end; justify-content: center; }
+.fe-veil { position: absolute; inset: 0; background: rgba(15, 23, 34, .55); }
+.fe-sheet { position: relative; width: 100%; max-width: 520px; max-height: 85vh; overflow-y: auto; background: var(--surface); color: var(--fg); border-radius: 20px 20px 0 0; padding: 14px 14px 18px; display: grid; gap: 8px; box-shadow: 0 -8px 30px rgba(0, 0, 0, .3); }
+.fe-sheet h4 { margin: 0; font-size: 1.05rem; }
+.fe-sheet p { margin: 0; }
+.fe-opt { display: flex; justify-content: space-between; align-items: center; gap: 10px; text-align: start; border: 2px solid var(--line); border-radius: 12px; padding: 10px 12px; min-height: 48px; background: var(--surface); color: var(--fg); font: inherit; font-weight: 600; cursor: pointer; }
+.fe-opt small { font-weight: 600; color: var(--ok); text-align: end; }
+.fe-opt.full small, .fe-opt.weak small { color: var(--warn); }
+.fe-opt.full { border-color: var(--gold); }
+.fe-all { display: flex; gap: 8px; align-items: center; font-size: .88rem; color: var(--muted); min-height: 44px; }
+.fe-all input { width: 22px; height: 22px; flex: none; }
+.fe-opt:focus-visible, .fe-mv:focus-visible, .fe-free:focus-visible, .fe-pill:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }

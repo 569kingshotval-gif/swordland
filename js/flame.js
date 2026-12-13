@@ -45,29 +45,38 @@ function renderFlame() {
 }
 
 /* ---------------- the registration form ---------------- */
-let flAvail = [];     // 'all' | 'points' | 1..6
+let flAvail = [];     // 'all' | 1..6
+let flTele = false, flObj = '';     // teleport time yes/no, objective 'max' | 'min'
 function flAvailOptions() {
   const o = [['all', t('fAll')]];
   for (let h = 1; h <= FL_HOURS; h++) o.push([h, t('hourN', { n: h })]);
-  o.push(['points', t('fPoints')]);
+  o.push(['tele', t('fTeleport')]);
   return o;
 }
 function drawAvail() {
   const box = document.getElementById('fl-avail'); box.textContent = '';
   flAvailOptions().forEach(function (o) {
+    const isTele = o[0] === 'tele';
+    const on = isTele ? flTele : flAvail.indexOf(o[0]) !== -1;
     const b = el('button', 'fl-chip', o[1]); b.type = 'button'; b.setAttribute('role', 'checkbox');
-    b.setAttribute('aria-checked', String(flAvail.indexOf(o[0]) !== -1));
+    b.setAttribute('aria-checked', String(on));
     b.addEventListener('click', function () {
-      const i = flAvail.indexOf(o[0]);
-      if (i !== -1) flAvail.splice(i, 1);
-      else {
-        if (o[0] === 'all' || o[0] === 'points') flAvail = [o[0]];
-        else flAvail = flAvail.filter(function (x) { return typeof x === 'number'; }).concat([o[0]]);
-      }
+      if (isTele) { flTele = !flTele; if (flTele) flAvail = flAvail.filter(function (x) { return x !== 'all'; }); }   // "All the time" and "Teleport time" stay separate
+      else if (on) flAvail.splice(flAvail.indexOf(o[0]), 1);
+      else if (o[0] === 'all') { flAvail = ['all']; flTele = false; }
+      else flAvail = flAvail.filter(function (x) { return typeof x === 'number'; }).concat([o[0]]);
       drawAvail();
     });
     box.appendChild(b);
   });
+}
+function drawObj() {
+  const box = document.getElementById('fl-obj'); box.textContent = '';
+  [['max', t('fObjMax')], ['min', t('fObjMin')]].forEach(function (o) {
+    const b = el('button', 'fl-chip', o[1]); b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', String(flObj === o[0]));
+    b.addEventListener('click', function () { flObj = o[0]; drawObj(); }); box.appendChild(b);
+  });
+  document.getElementById('fl-obj-hint').hidden = flObj !== 'min';
 }
 function drawTroops() {
   const box = document.getElementById('fl-troops');
@@ -84,7 +93,7 @@ function drawTroops() {
     [['tg', FL_TG.map(function (x, i) { return [i, x]; }), 'fTG'], ['tier', FL_ROMAN.map(function (x, i) { return [i + 1, 'T ' + x]; }), 'fTier']].forEach(function (c) {
       const s = document.createElement('select'); s.id = 'fl-' + c[0] + k;
       s.setAttribute('aria-label', t(ty[0]) + ' · ' + t(c[2]));
-      const first = document.createElement('option'); first.value = ''; first.textContent = t('fChoose') + ' · ' + t(c[2]); s.appendChild(first);
+      const first = document.createElement('option'); first.value = ''; first.textContent = t(c[2]); s.appendChild(first);
       c[1].forEach(function (o) { const op = document.createElement('option'); op.value = String(o[0]); op.textContent = o[1]; s.appendChild(op); });
       s.value = keep[s.id] || '';
       pair.appendChild(s);
@@ -100,14 +109,15 @@ function flResult(key, kind) {
   const m = document.getElementById('fl-result');
   m.hidden = !key; m.className = 'fl-msg' + (kind ? ' ' + kind : ''); m.textContent = key ? t(key) : '';
 }
-const FL_ERR = { closed: 'fErrClosed', not_open: 'fErrNotOpen', no_name: 'fErrName', no_alliance: 'fErrAlliance', no_avail: 'fErrAvail', no_troops: 'fErrTroops' };
+const FL_ERR = { closed: 'fErrClosed', not_open: 'fErrNotOpen', no_name: 'fErrName', no_alliance: 'fErrAlliance', no_avail: 'fErrAvail', no_objective: 'fErrObjective', no_troops: 'fErrTroops' };
 function submitFlame(ev) {
   ev.preventDefault();
   if (!FLAME_URL) { flResult('fNotSet', 'err'); return; }
   const name = document.getElementById('fl-name').value.replace(/\s+/g, ' ').trim();
   if (!name) { flResult('fErrName', 'err'); return; }
   if (!flAlly) { flResult('fErrAlliance', 'err'); return; }
-  if (!flAvail.length) { flResult('fErrAvail', 'err'); return; }
+  if (!flObj) { flResult('fErrObjective', 'err'); return; }
+  if (!flAvail.length && flObj !== 'min') { flResult('fErrAvail', 'err'); return; }   // hours are optional for "Only for Minimum"
   const troops = [];
   for (let k = 0; k < 3; k++) {
     const tg = document.getElementById('fl-tg' + k).value, tier = document.getElementById('fl-tier' + k).value;
@@ -115,7 +125,7 @@ function submitFlame(ev) {
     troops.push([Number(tg), Number(tier)]);
   }
   const url = FLAME_URL + (FLAME_URL.indexOf('?') === -1 ? '?' : '&') + 'action=register&name=' + encodeURIComponent(name) + '&alliance=' + flAlly +
-    '&avail=' + encodeURIComponent(JSON.stringify(flAvail)) + '&troops=' + encodeURIComponent(JSON.stringify(troops)) + '&t=' + Date.now();
+    '&avail=' + encodeURIComponent(JSON.stringify(flAvail)) + '&obj=' + flObj + (flTele && flAvail.indexOf('all') === -1 ? '&tele=1' : '') + '&troops=' + encodeURIComponent(JSON.stringify(troops)) + '&t=' + Date.now();
   const btn = document.getElementById('fl-send'); btn.disabled = true; btn.textContent = t('fSending'); flResult('');
   fetch(url).then(function (r) { return r.json(); }).then(function (res) {
     if (res && res.ok) { flResult('fOk', 'ok'); try { localStorage.setItem('flame-name', name); localStorage.setItem('flame-ally', flAlly); } catch (e) { /* ignore */ } }
@@ -127,7 +137,7 @@ function initFlameForm() {
   if (flAlly !== 'VAL' && flAlly !== 'ICE') flAlly = '';
   Array.prototype.forEach.call(document.querySelectorAll('#fl-ally .fl-chip'), function (b) { b.addEventListener('click', function () { flAlly = b.getAttribute('data-v'); drawAlly(); }); });
   document.getElementById('flame-form').addEventListener('submit', submitFlame);
-  drawAlly(); drawAvail(); drawTroops();
+  drawAlly(); drawAvail(); drawObj(); drawTroops();
 }
 
 /* ---------------- the plan ---------------- */
@@ -233,7 +243,7 @@ function drawFpPoints() {
   const list = (d.points || []).slice().sort(function (a, b) { return a.n.localeCompare(b.n); });
   if (!list.length) w.appendChild(el('span', 'muted', t('reserveNobody')));
   list.forEach(function (x) {
-    const s = el('span', 'pill', x.n + (x.a ? ' · ' + x.a : '') + (x.w === 't' ? ' · ' + t('fPtsPartial') : ''));
+    const s = el('span', 'pill', x.n + (x.a ? ' · ' + x.a : '') + (x.w === 't' ? ' · ' + t('fPtsPartial') : x.w === 'n' ? ' · ' + t('fePtsNoTele') : x.w === 'p' ? ' · ' + t('fObjMin') : ''));
     w.appendChild(s);
   });
 }
@@ -271,7 +281,7 @@ function loadFlame() {
 }
 function startFlame() { loadFlame(); if (!flTimer) flTimer = setInterval(function () { if (!document.hidden) loadFlame(); }, 60000); }
 function stopFlame() { if (flTimer) { clearInterval(flTimer); flTimer = null; } }
-LANG_HOOKS.push(function () { drawAvail(); drawTroops(); renderFlameAll(); const b = document.getElementById('fl-send'); if (b) b.textContent = t('fSend'); });
+LANG_HOOKS.push(function () { drawAvail(); drawObj(); drawTroops(); renderFlameAll(); const b = document.getElementById('fl-send'); if (b) b.textContent = t('fSend'); });
 document.getElementById('fp-mine').addEventListener('input', function () { if (flData()) drawFpMine(); });
 initFlameForm();
 
@@ -301,7 +311,7 @@ function drawAdminList() {
   }).forEach(function (p) {
     const row = el('div', 'fl-prow' + (flRules[p.n] ? ' on' : ''));
     const left = el('div'); left.appendChild(el('div', 'nm', p.n));
-    left.appendChild(el('div', 'meta', p.a + ' · ' + (p.ty === 'F' ? t('fAll') : p.ty === 'P' ? t('fPtsPartial') : t('fPoints')) + (p.ok8 ? ' · TG8 T11' : '')));
+    left.appendChild(el('div', 'meta', p.a + ' · ' + (p.mn ? t('fObjMin') : p.ty === 'F' ? t('fAll') : p.ty === 'P' ? t('fPtsPartial') : t('fPoints')) + (p.tl ? ' · ' + t('fTeleport') : '') + (p.ok8 ? ' · TG8 T11' : '')));
     row.appendChild(left);
     const s = document.createElement('select'); s.setAttribute('aria-label', p.n);
     [['', t('flRuleNone')], ['any', t('flRuleAny')], ['tg8', t('flRuleTg8')]].forEach(function (o) { const op = document.createElement('option'); op.value = o[0]; op.textContent = o[1]; s.appendChild(op); });
@@ -322,6 +332,7 @@ function applyAdmin(res, keepRules) {
   if (fl) { fl.status = res.status; fl.opens = res.opens; fl.closes = res.closes; renderFlame(); }
   drawAdminList();
   drawNotes();
+  if (typeof feSync === 'function') feSync();
 }
 function flAdminDo(params, okKey, keepRules) {
   flBusy(true); flAMsg('');
@@ -380,12 +391,14 @@ function flReport(res) {
 }
 document.getElementById('fl-generate').addEventListener('click', function () {
   if (!Object.keys(flRules).length || (flAdmin && !flAdmin.players.some(function (p) { return p.lead; }))) { flAMsg(t('flNoLeaders'), 'err'); return; }
+  if (typeof feDirty === 'function' && feDirty() && !window.confirm(t('feUnsavedAsk'))) return;
   flBusy(true); flAMsg('');
   flCall({ action: 'generate' }).then(function (res) {
-    if (res && res.ok) { flAMsg(t('flGenerated'), 'ok'); flReport(res); } else flAMsg(flErrText(res && res.error), 'err');
+    if (res && res.ok) { if (typeof feLoad === 'function') feLoad(); flAMsg(t('flGenerated'), 'ok'); flReport(res); } else flAMsg(flErrText(res && res.error), 'err');
   }).catch(function () { flAMsg(errText('server'), 'err'); }).then(function () { flBusy(false); });
 });
 function flPublishCall(force) {
+  if (!force && typeof feDirty === 'function' && feDirty() && !window.confirm(t('feUnsavedAsk'))) return;
   flBusy(true); flAMsg('');
   flCall(force ? { action: 'publish', force: '1' } : { action: 'publish' }).then(function (res) {
     if (res && res.ok) { flAMsg(t('flPublished') + ' ' + res.stamp, 'ok'); document.getElementById('fl-a-report').textContent = ''; loadFlame(); return; }

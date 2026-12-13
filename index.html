@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kingshot Sign-up</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Arabic:wght@500;700&family=Noto+Sans+Thai:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap">
-<link rel="stylesheet" href="css/base.css?v=20261213a">
-<link rel="stylesheet" href="css/kvk.css?v=20261213a">
-<link rel="stylesheet" href="css/flame.css?v=20261213a">
-<link rel="stylesheet" href="css/tools.css?v=20261213a">
-<link rel="stylesheet" href="css/swordland.css?v=20261213a">
-<link rel="stylesheet" href="css/buffs.css?v=20261213a">
-<link rel="stylesheet" href="css/schedule.css?v=20261213a">
-<link rel="stylesheet" href="css/guide.css?v=20261213a">
+<link rel="stylesheet" href="css/base.css?v=20261213c">
+<link rel="stylesheet" href="css/kvk.css?v=20261213c">
+<link rel="stylesheet" href="css/flame.css?v=20261213c">
+<link rel="stylesheet" href="css/tools.css?v=20261213c">
+<link rel="stylesheet" href="css/swordland.css?v=20261213c">
+<link rel="stylesheet" href="css/buffs.css?v=20261213c">
+<link rel="stylesheet" href="css/schedule.css?v=20261213c">
+<link rel="stylesheet" href="css/guide.css?v=20261213c">
 </head>
 <body>
 
@@ -151,6 +151,15 @@
           <div id="fn-rallies"></div>
           <button class="fl-send" type="button" id="fn-save" data-i18n="flnSave">Save notes</button>
         </div>
+        <div class="fl-card" id="fe-card" hidden>
+          <h3 data-i18n="feTitle">Edit the plan</h3>
+          <p class="fl-hint" data-i18n="feHelp"></p>
+          <div class="seg fe-seg" role="tablist" id="fe-hours" aria-label="Hour" data-i18n-attr="aria-label:ariaHour"></div>
+          <div id="fe-body"></div>
+          <div id="fe-checks"></div>
+          <button class="fl-sec" type="button" id="fe-clear" data-i18n="feClearHour">Clear this hour</button>
+          <div class="fe-bar" id="fe-bar"><span id="fe-n"></span><button class="fl-sec" type="button" id="fe-undo" data-i18n="feUndo">Undo</button><button class="fl-send" type="button" id="fe-save" data-i18n="feSave">Save plan</button></div>
+        </div>
         <div class="fl-card">
           <h3 data-i18n="flPlanT">Plan</h3>
           <button class="fl-send" type="button" id="fl-generate" data-i18n="flGenerate">Generate rallies</button>
@@ -186,6 +195,13 @@
         <label data-i18n="fAvail">Availability</label>
         <p class="fl-hint" data-i18n="fAvailHint">Choose every hour you can play.</p>
         <div class="fl-chips" id="fl-avail"></div>
+        <p class="fl-hint" data-i18n="fTeleHint">Only players available at teleport time can join rallies.</p>
+      </div>
+      <div class="fl-card">
+        <label data-i18n="fObjective">Objective</label>
+        <p class="fl-hint" data-i18n="fObjHint">Choose one.</p>
+        <div class="fl-chips" id="fl-obj" role="radiogroup" data-i18n-attr="aria-label:fObjective"></div>
+        <p class="fl-hint" id="fl-obj-hint" data-i18n="fObjMinHint" hidden></p>
       </div>
       <div class="fl-card">
         <label data-i18n="fTroops">Your troops</label>
@@ -624,31 +640,32 @@
 
 <!-- Settings you edit: links (config.js) and pictures (config-images.js). -->
 <script src="config.js"></script>
-<script src="config-images.js?v=20261213a"></script>
+<script src="config-images.js?v=20261213c"></script>
 <!-- The code, one file per theme. -->
 <!-- Languages: one file per language (texts), then the small engine. -->
-<script src="lang/en.js?v=20261213a"></script>
-<script src="lang/it.js?v=20261213a"></script>
-<script src="lang/es.js?v=20261213a"></script>
-<script src="lang/de.js?v=20261213a"></script>
-<script src="lang/th.js?v=20261213a"></script>
-<script src="lang/zh.js?v=20261213a"></script>
-<script src="lang/ar.js?v=20261213a"></script>
-<script src="js/i18n.js?v=20261213a"></script>
-<script src="js/core.js?v=20261213a"></script>
-<script src="js/swordland.js?v=20261213a"></script>
-<script src="js/signup.js?v=20261213a"></script>
-<script src="js/kvk.js?v=20261213a"></script>
-<script src="js/flame.js?v=20261213a"></script>
-<script src="js/swadmin.js?v=20261213a"></script>
-<script src="js/swsetup.js?v=20261213a"></script>
-<script src="js/tools.js?v=20261213a"></script>
-<script src="js/ftest.js?v=20261213a"></script>
-<script src="js/buffs.js?v=20261213a"></script>
-<script src="js/schedule.js?v=20261213a"></script>
-<script src="js/guide-content.js?v=20261213a"></script>
-<script src="js/guide.js?v=20261213a"></script>
-<script src="js/main.js?v=20261213a"></script>
+<script src="lang/en.js?v=20261213c"></script>
+<script src="lang/it.js?v=20261213c"></script>
+<script src="lang/es.js?v=20261213c"></script>
+<script src="lang/de.js?v=20261213c"></script>
+<script src="lang/th.js?v=20261213c"></script>
+<script src="lang/zh.js?v=20261213c"></script>
+<script src="lang/ar.js?v=20261213c"></script>
+<script src="js/i18n.js?v=20261213c"></script>
+<script src="js/core.js?v=20261213c"></script>
+<script src="js/swordland.js?v=20261213c"></script>
+<script src="js/signup.js?v=20261213c"></script>
+<script src="js/kvk.js?v=20261213c"></script>
+<script src="js/flame.js?v=20261213c"></script>
+<script src="js/flameedit.js?v=20261213c"></script>
+<script src="js/swadmin.js?v=20261213c"></script>
+<script src="js/swsetup.js?v=20261213c"></script>
+<script src="js/tools.js?v=20261213c"></script>
+<script src="js/ftest.js?v=20261213c"></script>
+<script src="js/buffs.js?v=20261213c"></script>
+<script src="js/schedule.js?v=20261213c"></script>
+<script src="js/guide-content.js?v=20261213c"></script>
+<script src="js/guide.js?v=20261213c"></script>
+<script src="js/main.js?v=20261213c"></script>
 
 </body>
 </html>
